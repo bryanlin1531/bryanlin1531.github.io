@@ -1768,7 +1768,7 @@ const SKILLS=[
  ['整裝','馬上解除暈眩，再小衝一段',12],
  ['平衡','拖慢第一名，自己加速',11],
  ['毒針','刺暈前面最近的兩個人',7],
- ['連射','丟出三顆星星，自己加速',7],
+ ['連射','丟出三顆星星，自己加速',10],
  ['攀登','超高跳，一口氣跳很遠',6],
  ['水流','把後面的人沖回去，自己順流',9],
  ['滑游','小加速，還能穿過別人',15]];
@@ -1792,7 +1792,7 @@ function useSkill(c){
   else if(si===5){c.stun=0;c.fxSlow=0;c.fxSpeed=Math.max(c.fxSpeed,1.2)}
   else if(si===6){const t=standings().find(o=>o!==c&&!o.finished&&!(o.fxShield>0));if(t){skSlow(c,t,2.5,'被天秤拖慢！');c.fxSpeed=Math.max(c.fxSpeed,1.6)}else ok=false}
   else if(si===7){const L=ahead(0,300,70).sort((a,b)=>a.x-b.x);if(L[0]){for(const o of L.slice(0,2))skHit(c,o,1.1,140,'中毒針！');c.fxSpeed=Math.max(c.fxSpeed,1.2)}else ok=false}
-  else if(si===8){for(const dz of[-46,0,46])S.stars.push({x:c.x+(H+6),z:Math.max(0,Math.min(ZMAX,c.z+dz)),h:c.h+30,vx:STAR_SPEED+Math.max(0,c.vx)*.3,t:0,rot:dz,owner:c});c.look=1;c.fxSpeed=Math.max(c.fxSpeed,1.2)}
+  else if(si===8){for(const dz of[-46,0,46])S.stars.push({x:c.x+(H+6),z:Math.max(0,Math.min(ZMAX,c.z+dz)),h:c.h+30,vx:STAR_SPEED+Math.max(0,c.vx)*.3,t:0,rot:dz,owner:c,vol:1});c.look=1;c.fxSpeed=Math.max(c.fxSpeed,1.2)}
   else if(si===9){if(c.on){c.vh=JUMP*1.5;c.on=false;c.kx+=330}else c.vh=Math.max(c.vh,JUMP*1.15);c.look=1;c.squash=-.3}
   else if(si===10){for(const o of skFoes(c,o=>{const dx=c.x-o.x;return dx>0&&dx<340&&Math.abs(o.z-c.z)<200})){o.kx-=320;o.fxSlow=Math.max(o.fxSlow,1.5);c.skHits++;S.pops.push({x:o.x,y:o.y-50,t:.9,txt:'被沖走！',me:o.me});if(o.me)S.shake=Math.max(S.shake,5)}S.rings.push({x:c.x-120,z:c.z,t:.55,col:sgCol(si),big:1});c.fxSpeed=Math.max(c.fxSpeed,1.3)}
   else if(si===11){c.fxSpeed=Math.max(c.fxSpeed,1.6);c.fxGhost=2}
@@ -2039,15 +2039,15 @@ function stepChar(c,mv,mz,jump,dt){
 }
 
 // ================= 星星飛鏢：路上撿、按鍵丟，丟中別人得分 =================
-const ITEM_RESPAWN=3,STAR_SPEED=980,STAR_LIFE=.6,HIT_SCORE=10;
+const ITEM_RESPAWN=3,STAR_SPEED=980,STAR_LIFE=.6,HIT_SCORE=10,VOLLEY_SCORE=3;
 function updateItems(dt){
   for(const it of S.items){if(it.t>0){it.t-=dt;continue}
     for(const c of S.chars){if(c.item||c.fallT>0||c.finished||c.stun>0||c.h-elevAt(it.x)>60)continue;if(Math.abs(c.x-it.x)<H+14&&Math.abs(c.z-it.z)<26){c.item=true;it.t=ITEM_RESPAWN;if(c.me)sfx('pickup',.6);if(!c.me)c.ai.holdT=0;break}}}
   for(const st of S.stars){st.t+=dt;st.x+=st.vx*dt;st.rot+=dt*18;
     for(const c of S.chars){if(c===st.owner||ghost(c)||c.stun>0||c.fxShield>0)continue;if(Math.abs(c.x-st.x)<H+12&&Math.abs(c.z-st.z)<26&&st.h>c.h-10&&st.h<c.h+80){
       const dir=Math.sign(st.vx);c.stun=.6;c.inv=1.2;c.kx+=dir*170;if(c.on){c.vh=320;c.on=false}c.gotHit++;
-      st.owner.score+=HIT_SCORE;st.owner.landed++;st.dead=true;
-      S.pops.push({x:c.x,y:c.y-50,t:.9,txt:'被丟中！',me:c.me});S.pops.push({x:st.owner.x,y:st.owner.y-70,t:.9,txt:'+'+HIT_SCORE,me:st.owner.me});
+      const pts=st.vol?VOLLEY_SCORE:HIT_SCORE;st.owner.score+=pts;st.owner.landed++;st.dead=true;
+      S.pops.push({x:c.x,y:c.y-50,t:.9,txt:'被丟中！',me:c.me});S.pops.push({x:st.owner.x,y:st.owner.y-70,t:.9,txt:'+'+pts,me:st.owner.me});
       if(c.me||st.owner.me){sfx(st.owner.me?'starhit':'ouch',.7);if(c.me)S.shake=Math.max(S.shake,6)}break}}}
   S.stars=S.stars.filter(st=>!st.dead&&st.t<STAR_LIFE);
 }
@@ -2401,7 +2401,7 @@ function drawConv(cv,T){
   zoneLabel(x0,cv.name+'：綠色往前送、紅色往後拉');
 }
 // 區域說明：放在角色頭上更高的地方，深色底框，免得跟名字疊在一起
-function zoneLabel(x,txt){ctx.font='900 24px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(txt).width,y=RTOP-118,L=S.cam+12;if(x<L)x=Math.min(L,x+w+24);ctx.fillStyle='rgba(15,12,36,.78)';rr(ctx,x+2,y-28,w+24,38,19);ctx.fill();ctx.strokeStyle='rgba(242,193,78,.55)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f6efe0';ctx.fillText(txt,x+14,y)}
+function zoneLabel(x,txt){if(WATCH)return;ctx.font='900 24px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(txt).width,y=RTOP-118,L=S.cam+12;if(x<L)x=Math.min(L,x+w+24);ctx.fillStyle='rgba(15,12,36,.78)';rr(ctx,x+2,y-28,w+24,38,19);ctx.fill();ctx.strokeStyle='rgba(242,193,78,.55)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f6efe0';ctx.fillText(txt,x+14,y)}
 function drawMazeFloor(M,T){const TT=THEMES[themeAtX(M.x0+10)];
   // 地上淡淡的格線＋入口、出口的箭頭
   ctx.strokeStyle=hexA(TT.rim,.16);ctx.lineWidth=1.5;for(let j=0;j<TROWS;j++){const y=feetY((j+.5)*TD);ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(M.x0,y);ctx.lineTo(M.x1,y);ctx.stroke()}ctx.setLineDash([]);
@@ -2600,7 +2600,7 @@ function drawHUD(){
   if(S.tut)return drawTutHUD();
   if(S.p2)return drawDuoHUD();
   const p=S.player,place=p.finished?p.rank:placeOf(p);
-  if(WATCH)drawLive();else{
+  if(WATCH){if(S.phase!=='count')drawLive()}else{
   // 左上：名次
   ctx.textAlign='left';ctx.font='900 64px '+fontSerif();ctx.lineWidth=8;ctx.strokeStyle='#0f0c24';const ptxt=`第 ${place} 名`;ctx.strokeText(ptxt,36,82);ctx.fillStyle=place===1?'#f2c14e':'#f6efe0';ctx.fillText(ptxt,36,82);
   ctx.font='700 22px '+fontSans();ctx.fillStyle='#cfc4e8';const si2=sectionAt(p.x),sec=SECTIONS[si2];ctx.fillText(`${raceTag()}・第 ${sec.lvl} 關 ${THEMES[sec.th].name}・${sec.name}${sec.name==='起跑'||sec.name==='終點'?'':'區'}　${S.race.toFixed(1)} 秒`,40,116);
@@ -2623,17 +2623,17 @@ function drawHUD(){
   for(const c of S.chars){if(c.me)continue;const sp=sprite(c.si,false,1);const x=bx+bw*prog(c);ctx.drawImage(sp,x-15,by-26,30,30*sp.height/sp.width)}
   {const sp=sprite(p.si,false,1);const x=bx+bw*prog(p);ctx.strokeStyle='#f2c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,by+2,22,0,7);ctx.stroke();ctx.drawImage(sp,x-20,by-33,40,40*sp.height/sp.width)}
   // 區段提示
-  const sc=S.secShown;if(S.phase==='race'&&sc>0&&S.secT<2.6){const a=Math.min(1,S.secT*4,(2.6-S.secT)*2);ctx.globalAlpha=a;const TT=THEMES[SECTIONS[sc].th],bg=ctx.createLinearGradient(0,0,W,0);bg.addColorStop(0,'rgba(10,8,26,0)');bg.addColorStop(.2,'rgba(10,8,26,.78)');bg.addColorStop(.8,'rgba(10,8,26,.78)');bg.addColorStop(1,'rgba(10,8,26,0)');ctx.fillStyle=bg;ctx.fillRect(0,160,W,108);ctx.fillStyle=hexA(TT.rim,.7);ctx.fillRect(W*.2,160,W*.6,2);ctx.fillRect(W*.2,266,W*.6,2);ctx.textAlign='center';ctx.font='900 50px '+fontSerif();ctx.fillStyle=TT.rim;ctx.fillText(`第 ${SECTIONS[sc].lvl} 關　${TT.name}`,W/2,216);ctx.font='700 26px '+fontSans();ctx.fillStyle='#f6efe0';ctx.fillText(SECTIONS[sc].name+(SECTIONS[sc].name==='終點'?'':'區')+'：'+SECTIONS[sc].hint,W/2,252);ctx.globalAlpha=1}
-  if(S.phase==='count'){const n=Math.ceil(3-S.pt);ctx.textAlign='center';ctx.font='900 56px '+fontSerif();ctx.lineWidth=9;ctx.strokeStyle='#0f0c24';const rt=`${raceTag()}　${COURSE.name}`;ctx.strokeText(rt,W/2,210);ctx.fillStyle='#f6efe0';ctx.fillText(rt,W/2,210);ctx.font='900 160px '+fontSerif();ctx.lineWidth=10;ctx.strokeStyle='#0f0c24';ctx.strokeText(n,W/2,360);ctx.fillStyle='#f2c14e';ctx.fillText(n,W/2,360);ctx.font='700 30px '+fontSans();ctx.fillStyle='#f6efe0';ctx.fillText(keyHint(),W/2,420);ctx.font='700 26px '+fontSans();ctx.fillStyle='#cfc4e8';ctx.fillText('先過終點的拿第一！',W/2,462)}
+  const sc=S.secShown;if(S.phase==='race'&&sc>0&&S.secT<2.6){const a=Math.min(1,S.secT*4,(2.6-S.secT)*2);ctx.save();if(WATCH){ctx.beginPath();ctx.rect(370,0,W,HH);ctx.clip();ctx.translate(190,0)}ctx.globalAlpha=a;const TT=THEMES[SECTIONS[sc].th],bg=ctx.createLinearGradient(0,0,W,0);bg.addColorStop(0,'rgba(10,8,26,0)');bg.addColorStop(.2,'rgba(10,8,26,.78)');bg.addColorStop(.8,'rgba(10,8,26,.78)');bg.addColorStop(1,'rgba(10,8,26,0)');ctx.fillStyle=bg;ctx.fillRect(0,160,W,108);ctx.fillStyle=hexA(TT.rim,.7);ctx.fillRect(W*.2,160,W*.6,2);ctx.fillRect(W*.2,266,W*.6,2);ctx.textAlign='center';ctx.font='900 50px '+fontSerif();ctx.fillStyle=TT.rim;ctx.fillText(`第 ${SECTIONS[sc].lvl} 關　${TT.name}`,W/2,216);ctx.font='700 26px '+fontSans();ctx.fillStyle='#f6efe0';ctx.fillText(SECTIONS[sc].name+(SECTIONS[sc].name==='終點'?'':'區')+'：'+SECTIONS[sc].hint,W/2,252);ctx.globalAlpha=1;ctx.restore()}
+  if(S.phase==='count'){const n=Math.ceil(3-S.pt);ctx.textAlign='center';ctx.font='900 56px '+fontSerif();ctx.lineWidth=9;ctx.strokeStyle='#0f0c24';const rt=`${raceTag()}　${COURSE.name}`;ctx.strokeText(rt,W/2,210);ctx.fillStyle='#f6efe0';ctx.fillText(rt,W/2,210);ctx.font='900 160px '+fontSerif();ctx.lineWidth=10;ctx.strokeStyle='#0f0c24';ctx.strokeText(n,W/2,360);ctx.fillStyle='#f2c14e';ctx.fillText(n,W/2,360);ctx.font='700 30px '+fontSans();if(!WATCH){ctx.fillStyle='#f6efe0';ctx.fillText(keyHint(),W/2,420);ctx.font='700 26px '+fontSans();ctx.fillStyle='#cfc4e8';ctx.fillText('先過終點的拿第一！',W/2,462)}}
   if(S.phase==='race'&&S.race<1){ctx.globalAlpha=1-S.race;ctx.textAlign='center';ctx.font='900 150px '+fontSerif();ctx.fillStyle='#f2c14e';ctx.fillText('衝！',W/2,360);ctx.globalAlpha=1}
   if(S.phase==='race'&&S.race>TIME_LIMIT-15&&!p.finished){ctx.textAlign='center';ctx.font='900 34px '+fontSans();ctx.fillStyle='#ff4d5e';ctx.fillText(`剩 ${Math.ceil(TIME_LIMIT-S.race)} 秒`,W/2,150)}
   if(S.speed>1&&S.phase!=='over'){ctx.textAlign='right';ctx.font='900 26px '+fontSans();ctx.fillStyle='#f7dc95';ctx.fillText(`快轉 ×${S.speed}`,W-30,700)}
 }
 // 觀戰模式左上：賽名＋即時前五名
-function drawLive(){const nm=c=>T(SIGNS[c.si][1]+'座');ctx.textAlign='left';ctx.font='900 44px '+fontSerif();ctx.lineWidth=8;ctx.strokeStyle='#0f0c24';const t1=T(raceTag())+'・'+T(COURSE.name);ctx.strokeText(t1,36,72);ctx.fillStyle='#f6efe0';ctx.fillText(t1,36,72);
+function drawLive(){const nm=c=>T(SIGNS[c.si][1]+'座');ctx.textAlign='left';ctx.font='900 44px '+fontSerif();ctx.lineWidth=8;ctx.strokeStyle='#0f0c24';const t1=T(raceTag())+'・'+T(COURSE.name);ctx.strokeText(t1,36,118);ctx.fillStyle='#f6efe0';ctx.fillText(t1,36,118);
   const ord=S.chars.slice().sort((a,b)=>(a.finished&&b.finished)?a.rank-b.rank:a.finished?-1:b.finished?1:b.x-a.x).slice(0,5);
-  ctx.font='800 22px '+fontSans();ctx.fillStyle='#f2c14e';ctx.fillText(LANG==='en'?'LIVE TOP 5':'即時前五名',40,116);
-  ord.forEach((c,i)=>{const y=130+i*50;ctx.fillStyle=i===0?'rgba(242,193,78,.94)':'rgba(15,12,36,.84)';rr(ctx,36,y,300,42,21);ctx.fill();
+  ctx.font='800 22px '+fontSans();ctx.fillStyle='#f2c14e';ctx.fillText(LANG==='en'?'LIVE TOP 5':'即時前五名',40,160);
+  ord.forEach((c,i)=>{const y=174+i*50;ctx.fillStyle=i===0?'rgba(242,193,78,.94)':'rgba(15,12,36,.84)';rr(ctx,36,y,300,42,21);ctx.fill();
     ctx.font='900 26px '+fontSerif();ctx.fillStyle=i===0?'#1a1230':'#f2c14e';ctx.textAlign='center';ctx.fillText(String(i+1),62,y+31);
     const sp=sprite(c.si,false,1);ctx.drawImage(sp,84,y+3,36,36*sp.height/sp.width);ctx.textAlign='left';ctx.font='800 24px '+fontSans();ctx.fillStyle=i===0?'#1a1230':'#f6efe0';ctx.fillText(nm(c),130,y+30);
     if(c.finished){ctx.textAlign='right';ctx.font='700 20px '+fontSans();ctx.fillText(c.finishT.toFixed(1)+'s',324,y+29)}});ctx.textAlign='left'}
