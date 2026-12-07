@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-ui="gem">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>星座對戰</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
@@ -343,6 +343,20 @@ input.touchA::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:2
 .useg button{padding:.35em .9em;border-radius:10px;background:none;color:var(--paper-dim);font:900 clamp(15px,1.4vw,18px)/1.2 inherit}
 .useg button[aria-pressed="true"]{background:linear-gradient(180deg,#ffe28f,#d79a2c);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 #8a5d17}
 .useg button:not([aria-pressed="true"]):hover{color:var(--paper);background:rgba(242,193,78,.1)}
+/* 手機操作 v028：防連點放大、按鍵縮小、圓形搖桿 */
+html,body{touch-action:manipulation}
+#app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.playing #app{touch-action:none}
+#touch{top:0}
+#touch .tb{width:clamp(48px,6.4vw,64px);height:clamp(48px,6.4vw,64px)}
+#touch .tb.jump{width:clamp(60px,8.4vw,80px);height:clamp(60px,8.4vw,80px)}
+#touch .dpad.joy{display:block;width:clamp(100px,14vw,128px);height:clamp(100px,14vw,128px);border-radius:50%;touch-action:none;opacity:var(--ta);background:radial-gradient(circle,rgba(20,14,50,.18) 0 52%,rgba(20,14,50,.5) 53% 100%);box-shadow:inset 0 0 0 2.5px rgba(242,193,78,.65),inset 0 0 0 9px rgba(242,193,78,.08),0 6px 16px rgba(0,0,0,.3)}
+.joy::before{content:"";position:absolute;inset:10%;border-radius:50%;background:conic-gradient(from -8deg,rgba(255,224,138,.55) 0 16deg,transparent 0 90deg,rgba(255,224,138,.55) 0 106deg,transparent 0 180deg,rgba(255,224,138,.55) 0 196deg,transparent 0 270deg,rgba(255,224,138,.55) 0 286deg,transparent 0);-webkit-mask:radial-gradient(circle,transparent 0 80%,#000 81%);mask:radial-gradient(circle,transparent 0 80%,#000 81%)}
+.joy .knob{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#fff6d0,#f2c14e 55%,#b07818);box-shadow:inset 0 -3px 6px rgba(90,55,10,.5),0 3px 0 rgba(70,42,8,.85),0 6px 12px rgba(0,0,0,.4);will-change:transform}
+html[data-ui="candy"] .joy .knob{background:radial-gradient(circle at 40% 32%,#ffffff,#b9a8ff 50%,#6a4ee0)}
+#touch .joy.act{opacity:1}
+#joyzone{position:absolute;bottom:0;top:30%;width:46%;pointer-events:auto;touch-action:none}
+body.tedit #joyzone{display:none}
 .tposrow{display:none;justify-content:center;margin-top:10px}
 @media (pointer:coarse){.tposrow{display:flex}}
 #tedit{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:8px;padding:10px 20px 12px;border-radius:18px;background:rgba(14,10,36,.85);box-shadow:inset 0 0 0 2px rgba(242,193,78,.5),0 10px 30px rgba(0,0,0,.4);z-index:40;text-align:center}
@@ -508,7 +522,7 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
     <div class="card rules">
       <p class="big">遊戲規則</p>
       <div class="keys" id="keyLegend"></div>
-      <p class="mid touchhelp">手機：左邊方向鍵跑、換前後排；右邊大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式</p>
+      <p class="mid touchhelp">手機：左下搖桿拖著走、往上下換前後排（左半邊任何地方按住都能拖）；右下大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式</p>
       <ul>
         <li>錦標賽每次從 13 條賽道（含 3 條迷宮、2 條攀爬關、1 條滑雪道、1 條夜間賽道）抽 6 場、順序打散。同一場大家跑同一條路，機關節奏對每個人都一樣。「選地圖」可以只跑一場，不算錦標賽分。</li>
         <li>每場照名次拿分：第 1～12 名依序 100、85、72、61、52、44、37、31、25、20、15、10 分；丟中別人一次再加 10 分。6 場加總，分數最高的拿總冠軍，同分並列。</li>
@@ -604,13 +618,9 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
   </div>
   <div id="tedit"><p class="tl">拖動按鍵，放到順手的位置</p><div class="row"><button class="btn sm" id="teditDone">完成</button><button class="btn ghost sm" id="teditReset">恢復預設位置</button></div></div>
   <div id="touch">
+    <div id="joyzone"></div>
     <div class="grp">
-      <div class="dpad">
-        <div class="tb" data-k="up" aria-label="往後" style="grid-area:u"><svg viewBox="0 0 24 24"><path d="M4 15 12 7l8 8"/></svg></div>
-        <div class="tb" data-k="left" aria-label="往左" style="grid-area:l"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></div>
-        <div class="tb" data-k="right" aria-label="往右" style="grid-area:r"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></div>
-        <div class="tb" data-k="down" aria-label="往前" style="grid-area:d"><svg viewBox="0 0 24 24"><path d="M4 9l8 8 8-8"/></svg></div>
-      </div>
+      <div class="dpad joy" aria-label="移動搖桿"><div class="knob"></div></div>
     </div>
     <div class="grp">
       <div class="tb sk" data-k="skill" aria-label="星座招式"><svg viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M19 5l-3.5 3.5M8.5 15.5 5 19"/></svg></div>
@@ -740,9 +750,9 @@ const EN={'雪峰滑道':'Snowpeak Chute','暗夜雷雲':'Thunder Night','滑雪
  // 介面
  '星座對戰':'Zodiac Dash','成就':'Awards','按鍵':'Keys','規則':'Rules','簡單':'Easy','困難':'Hard','開始錦標賽':'Start Tournament','開始困難錦標賽':'Start Hard Tournament','選地圖':'Maps',
  '只跑一場，不算錦標賽分':"Single race — doesn't count toward the tournament",'拿總冠軍解鎖':'Win a tournament to unlock','開始這場':'Race!','本屆賽程':'This Tournament','困難錦標賽・本屆賽程':'Hard Tournament · Lineup','出發！':'GO!',
- '遊戲規則':'How to Play','知道了':'Got it','快轉看完':'Fast-forward','直接看結果':'Skip to results','暫停中':'Paused','繼續':'Resume','重新開始':'Restart','換星座':'Change sign','按鍵設定':'Key Settings','操作設定':'Controls','設定':'Settings','按鈕風格':'Button style','金邊寶石':'Gold gem','彩色果凍':'Candy jelly','操作按鈕透明度':'Button opacity','大箭頭鍵':'Jump button','拳頭鍵':'Fist button','星星鍵':'Star button','閃光鍵':'Flash button','手機：左邊方向鍵跑、換前後排；右邊大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式':'On phones: left pad runs and changes lanes; on the right, the big arrow jumps, the fist punches, the star throws, the flash uses your skill','手把':'Gamepad','比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停':'Race: A jump · X punch · B throw · Y skill · Start pause','選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座':'Menus: D-pad move · A OK · B back · LB/RB sign',
+ '遊戲規則':'How to Play','知道了':'Got it','快轉看完':'Fast-forward','直接看結果':'Skip to results','暫停中':'Paused','繼續':'Resume','重新開始':'Restart','換星座':'Change sign','按鍵設定':'Key Settings','操作設定':'Controls','設定':'Settings','按鈕風格':'Button style','金邊寶石':'Gold gem','彩色果凍':'Candy jelly','操作按鈕透明度':'Button opacity','大箭頭鍵':'Jump button','拳頭鍵':'Fist button','星星鍵':'Star button','閃光鍵':'Flash button','手機：左下搖桿拖著走、往上下換前後排（左半邊任何地方按住都能拖）；右下大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式':'On phones: drag the stick at bottom left to run, up/down to change lanes (press anywhere on the left half); bottom right: the big arrow jumps, the fist punches, the star throws, the flash uses your skill','手把':'Gamepad','比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停':'Race: A jump · X punch · B throw · Y skill · Start pause','選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座':'Menus: D-pad move · A OK · B back · LB/RB sign',
  '點一個動作，再按你想用的鍵（Esc 取消）。設定存在這台裝置。':'Click an action, then press the key you want (Esc to cancel). Saved on this device.',
- '完成，回選單':'Done','恢復預設':'Reset to default','調整按鍵位置':'Move buttons','拖動按鍵，放到順手的位置':'Drag the buttons where they feel right','恢復預設位置':'Reset positions','完成':'Done','成就與收藏':'Awards & Unlocks','外觀':'Looks','參賽人數':'Racers','重抽對手':'Reroll rivals','重抽':'Reroll','本屆對手':'Rivals this tournament','每日挑戰':'Daily Challenge','今天還沒挑戰':'Not played today','每日挑戰總冠軍':'Daily Challenge champion','總時間':'Total time','今日最佳':'Best today','新紀錄！':'New record!','複製成績':'Copy result','已複製！':'Copied!','已複製，可以貼到群組或留言':'Copied! Paste it anywhere','再挑戰一次今天':'Try today again','重新開始今天的挑戰':"Restart today's challenge",'每日挑戰只限單人':'Daily Challenge is 1P only','每天同一組 6 張地圖，跟自己的紀錄比':'Same 6 maps for everyone each day — beat your own record','配件':'Accessories','（只有你穿，對手看得出是你）':'(only you wear it, so you stand out)','不戴':'None','上一個星座':'Previous sign','下一個星座':'Next sign','派對帽':'Party hat','棒球帽':'Cap','花圈':'Flower crown','皇冠':'Crown','天使翅膀':'Angel wings','巫師帽':'Wizard hat','拳擊頭帶':'Headband','牛仔帽':'Cowboy hat','蝴蝶結':'Bow','英雄披風':'Hero cape','解鎖':'Unlocks','回選單':'Back to menu','冠軍':'Winner','下一場':'Next race','重新開始錦標賽':'Restart tournament','再玩一次錦標賽':'Play again','再跑一次這場':'Race again','恢復正常速度':'Normal speed',
+ '完成，回選單':'Done','恢復預設':'Reset to default','調整按鍵位置':'Move buttons','搖桿':'Stick','移動搖桿':'Move stick','拖動按鍵，放到順手的位置':'Drag the buttons where they feel right','恢復預設位置':'Reset positions','完成':'Done','成就與收藏':'Awards & Unlocks','外觀':'Looks','參賽人數':'Racers','重抽對手':'Reroll rivals','重抽':'Reroll','本屆對手':'Rivals this tournament','每日挑戰':'Daily Challenge','今天還沒挑戰':'Not played today','每日挑戰總冠軍':'Daily Challenge champion','總時間':'Total time','今日最佳':'Best today','新紀錄！':'New record!','複製成績':'Copy result','已複製！':'Copied!','已複製，可以貼到群組或留言':'Copied! Paste it anywhere','再挑戰一次今天':'Try today again','重新開始今天的挑戰':"Restart today's challenge",'每日挑戰只限單人':'Daily Challenge is 1P only','每天同一組 6 張地圖，跟自己的紀錄比':'Same 6 maps for everyone each day — beat your own record','配件':'Accessories','（只有你穿，對手看得出是你）':'(only you wear it, so you stand out)','不戴':'None','上一個星座':'Previous sign','下一個星座':'Next sign','派對帽':'Party hat','棒球帽':'Cap','花圈':'Flower crown','皇冠':'Crown','天使翅膀':'Angel wings','巫師帽':'Wizard hat','拳擊頭帶':'Headband','牛仔帽':'Cowboy hat','蝴蝶結':'Bow','英雄披風':'Hero cape','解鎖':'Unlocks','回選單':'Back to menu','冠軍':'Winner','下一場':'Next race','重新開始錦標賽':'Restart tournament','再玩一次錦標賽':'Play again','再跑一次這場':'Race again','恢復正常速度':'Normal speed',
  '想看 12 星座自己闖關？YouTube 頻道':'Watch all 12 signs race on YouTube:',
  '把手機橫過來玩':'Turn your phone sideways','橫放畫面比較大，按鈕也不會擋住角色':"Landscape gives a bigger view and the buttons won't cover your racer",
  '星座對戰遊戲畫面':'Zodiac Dash game screen','主選單':'Main menu','選單':'Menu','上一個星座':'Previous sign','下一個星座':'Next sign','選你的星座':'Pick your sign','難度':'Difficulty','地圖':'Maps','抽地圖':'Draw maps','暫停':'Pause','金色光環':'Golden halos','比賽結果':'Results','往後':'Back lane','往左':'Left','往右':'Right','往前':'Front lane','出拳':'Punch','丟星星':'Throw star','跳':'Jump',
@@ -1499,8 +1509,8 @@ const TUT_COURSE={name:'新手教學',finish:2760,holes:[FULL(1060,1170)],items:
 const TUT_RUN_X=640,TUT_CIR={x:820,z:162},TUT_HOLE_END=1240;
 const TUT_DUM=[{x:1460,z:ZC},{x:2000,z:ZC},{x:2330,z:ZC}];
 const TUTS=[
- {id:'run',  keys:['right'],     gate:null,zh:['往前跑','按住 {right} 往右跑，跑過發光的線'],en:['Run','Hold {right} to run right, past the glowing line']},
- {id:'lane', keys:['up','down'], gate:960, zh:['換前後排','按 {up} {down} 換排，走進前排發光的圈圈'],en:['Change lanes','Press {up} {down} to change lanes and step into the glowing circle']},
+ {id:'run',  keys:['right'],     gate:null,zh:['往前跑','按住 {right} 往右跑，跑過發光的線'],en:['Run','Hold {right} to run right, past the glowing line'],zht:['往前跑','把左下搖桿往右推，跑過發光的線'],ent:['Run','Push the stick right to run past the glowing line']},
+ {id:'lane', keys:['up','down'], gate:960, zh:['換前後排','按 {up} {down} 換排，走進前排發光的圈圈'],en:['Change lanes','Press {up} {down} to change lanes and step into the glowing circle'],zht:['換前後排','搖桿往上、往下推換排，走進前排發光的圈圈'],ent:['Change lanes','Push the stick up or down to change lanes and step into the glowing circle']},
  {id:'jump', keys:['jump'],      gate:null,zh:['跳','跑到洞前按 {jump} 跳過去（掉下去會在旁邊重來）'],en:['Jump','Run to the gap and press {jump} to jump over it']},
  {id:'atk',  keys:['atk'],       gate:1560,zh:['出拳','走到陪練前面、站同一排，按 {atk} 推開他（空中按是飛踢）'],en:['Punch','Get in the same lane as the sparring partner and press {atk} (in the air it is a flying kick)']},
  {id:'star', keys:['throw'],     gate:2130,zh:['撿星星、丟星星','踩到星星就撿起來，跟陪練站同一排再按 {throw} 丟，丟中加 10 分'],en:['Grab & throw a star','Step on the star to pick it up, line up with the partner, then press {throw}. A hit is +10 pts']},
@@ -1530,7 +1540,7 @@ function tutDummy(c){if(c.stun>0||!c.on)return{mv:0,mz:0,jump:false};const dx=c.
 function tutTick(dt){const T=S.tut,p=S.player;T.doneT=Math.max(0,T.doneT-dt);T.arrowT+=dt;
   const st=TUTS[T.step];if(st.gate!=null&&p.x>st.gate-H){p.x=st.gate-H;if(p.kx>0)p.kx=0}
   if(st.id!=='goal'&&tutDone()){T.step++;T.doneT=1;hype(LANG==='en'?'Nice!':'做得好！','#7cf2a0');sfx('pickup',.8);tutBase()}}
-function tutText(st){const L=LANG==='en'?st.en:st.zh,k=a=>ctlName(a);
+function tutText(st){const tc=INSRC==='touch'&&st.zht,L=LANG==='en'?(tc?st.ent:st.en):(tc?st.zht:st.zh),k=a=>ctlName(a);
   return[L[0],L[1].replace(/\{(\w+)\}/g,(m,a)=>a==='sk'?T(SKILLS[S.player.si][0]):k(a))]}
 function tutFinish(){if(S.tut.fin)return;S.tut.fin=true;S.phase='tutend';if(!TEST){SAVE.tut=1;saveNow()}hype(LANG==='en'?'Tutorial done!':'教學完成！','#f2c14e');
   setTimeout(()=>{if(S&&S.tut){show('corner',false);show('tutDone',true);$('tutGo').focus({preventScroll:true})}},1300)}
@@ -1556,7 +1566,7 @@ function drawTutHUD(){const t=S.tut,st=TUTS[Math.min(t.step,TUTS.length-1)],[ti,
   // 左：第幾步
   ctx.textAlign='center';ctx.fillStyle='#f2c14e';ctx.beginPath();ctx.arc(X+84,Y+Hd/2,52,0,7);ctx.fill();ctx.fillStyle='#191623';ctx.font='900 44px '+fontSerif();ctx.fillText(`${t.step+1}`,X+84,Y+Hd/2+8);ctx.font='900 18px '+fontSans();ctx.fillText(`/ ${TUTS.length}`,X+84,Y+Hd/2+32);
   // 中：標題＋說明
-  const kx=X+Wd-34,keys=st.keys.map(a=>ctlName(a));ctx.font='900 34px '+fontSans();const kws=keys.map(k=>Math.max(76,ctx.measureText(k).width+40)),kw=kws.reduce((a,b)=>a+b+14,-14);
+  const kx=X+Wd-34,keys=(INSRC==='touch'&&st.keys.some(a=>/^(left|right|up|down)$/.test(a)))?[T('搖桿')]:st.keys.map(a=>ctlName(a));ctx.font='900 34px '+fontSans();const kws=keys.map(k=>Math.max(76,ctx.measureText(k).width+40)),kw=kws.reduce((a,b)=>a+b+14,-14);
   const tx0=X+160,tmax=kx-kw-30-tx0;ctx.textAlign='left';ctx.font='900 54px '+fontSerif();ctx.fillStyle='#f6efe0';ctx.fillText(ti,tx0,Y+72);
   let fs=28;ctx.font=`700 ${fs}px `+fontSans();while(ctx.measureText(sub).width>tmax&&fs>18){fs--;ctx.font=`700 ${fs}px `+fontSans()}ctx.fillStyle='#d9cff2';
   if(ctx.measureText(sub).width<=tmax)ctx.fillText(sub,tx0,Y+124);else{const cut=Math.ceil(sub.length/2);let i=sub.indexOf('，',cut-8);if(i<0||i>cut+8)i=sub.lastIndexOf(' ',cut+6);if(i<0)i=cut;ctx.fillText(sub.slice(0,i+1).trim(),tx0,Y+112);ctx.fillText(sub.slice(i+1).trim(),tx0,Y+146)}
@@ -2975,18 +2985,42 @@ document.querySelectorAll('.useg button').forEach(b=>b.onclick=()=>{SAVE.ui=b.da
 const TUNITS=()=>[document.querySelector('#touch .dpad'),...document.querySelectorAll('#touch .grp>.tb')];
 const tkey=el=>el.classList.contains('dpad')?'dpad':el.dataset.k;
 let TDRAFT=null,TDIRTY=false;
-function setTPos(P){$('touch').classList.toggle('custom',!!P);for(const el of TUNITS()){const p=P&&P[tkey(el)];el.style.left=p?(p[0]*100).toFixed(2)+'%':'';el.style.top=p?(p[1]*100).toFixed(2)+'%':''}}
+function setTPos(P){P=P||measureTPos();$('touch').classList.add('custom');for(const el of TUNITS()){const p=P&&P[tkey(el)];el.style.left=p?(p[0]*100).toFixed(2)+'%':'';el.style.top=p?(p[1]*100).toFixed(2)+'%':''}}
 function applyTPos(){setTPos(SAVE.tpos||null)}
-function measureTPos(){setTPos(null);const A=$('app').getBoundingClientRect(),o={};for(const el of TUNITS()){const r=el.getBoundingClientRect();o[tkey(el)]=[(r.left+r.width/2-A.left)/A.width,(r.top+r.height/2-A.top)/A.height]}return o}
-function openTEdit(){show('keysPanel',false);document.body.classList.add('tedit');$('touch').classList.add('on');TDIRTY=!!SAVE.tpos;TDRAFT=SAVE.tpos?JSON.parse(JSON.stringify(SAVE.tpos)):measureTPos();setTPos(TDRAFT);show('tedit',true)}
-function closeTEdit(save){if(save){SAVE.tpos=TDIRTY?TDRAFT:null;saveNow()}TDRAFT=null;document.body.classList.remove('tedit');show('tedit',false);$('touch').classList.remove('on');applyTPos();show('keysPanel',true);$('tposBtn').focus({preventScroll:true})}
+function safeIn(){const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(d);const c=getComputedStyle(d),o={l:parseFloat(c.paddingLeft)||0,r:parseFloat(c.paddingRight)||0,b:parseFloat(c.paddingBottom)||0};d.remove();return o}
+function measureTPos(){const W=innerWidth,H=innerHeight,vw=W/100,cl=(a,v,b)=>Math.max(a,Math.min(b,v*vw)),sa=safeIn(),m=14;
+  const rj=cl(60,8.4,80)/2,rs=cl(48,6.4,64)/2,rk=cl(100,14,128)/2,g=rj+rs+16;
+  const jx=W-sa.r-m-rj-4,jy=H-sa.b-m-rj,P=(a)=>[jx+Math.cos(a)*g,jy-Math.sin(a)*g],f=([x,y])=>[x/W,y/H];
+  return {jump:f([jx,jy]),atk:f(P(Math.PI)),throw:f(P(Math.PI*.73)),skill:f(P(Math.PI*.46)),dpad:f([sa.l+m+rk+6,H-sa.b-m-rk])}}
+function openTEdit(){show('keysPanel',false);document.body.classList.add('tedit');$('touch').classList.add('on');TDIRTY=!!SAVE.tpos;TDRAFT=SAVE.tpos?JSON.parse(JSON.stringify(SAVE.tpos)):measureTPos();setTPos(TDRAFT);show('tedit',true);placeZone()}
+function closeTEdit(save){if(save){SAVE.tpos=TDIRTY?TDRAFT:null;saveNow()}TDRAFT=null;document.body.classList.remove('tedit');show('tedit',false);$('touch').classList.remove('on');applyTPos();placeZone();show('keysPanel',true);$('tposBtn').focus({preventScroll:true})}
 $('tposBtn').onclick=openTEdit;$('teditDone').onclick=()=>closeTEdit(true);$('teditReset').onclick=()=>{TDRAFT=measureTPos();TDIRTY=false;setTPos(TDRAFT)};
 for(const el of TUNITS())el.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('tedit'))return;e.preventDefault();e.stopImmediatePropagation();
   try{el.setPointerCapture(e.pointerId)}catch(_){}const A=$('app').getBoundingClientRect(),r=el.getBoundingClientRect(),k=tkey(el),ox=e.clientX-(r.left+r.width/2),oy=e.clientY-(r.top+r.height/2),hw=r.width/2/A.width,hh=r.height/2/A.height;
   const mv=ev=>{let x=(ev.clientX-ox-A.left)/A.width,y=(ev.clientY-oy-A.top)/A.height;x=Math.max(hw,Math.min(1-hw,x));y=Math.max(hh,Math.min(1-hh,y));TDRAFT[k]=[x,y];TDIRTY=true;el.style.left=(x*100).toFixed(2)+'%';el.style.top=(y*100).toFixed(2)+'%'};
   const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up)};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)},true);
-applyTPos();
+applyTPos();addEventListener('resize',()=>{if(!document.body.classList.contains('tedit'))applyTPos();placeZone()});
+// 移動搖桿（12/07 v028）：拖著走，8 方向；左半邊（搖桿那一側）任何地方按住，搖桿就移到手指下
+function placeZone(){const J=document.querySelector('#touch .joy'),Z=$('joyzone'),P=(SAVE.tpos&&SAVE.tpos.dpad)||measureTPos().dpad,left=P[0]<.5;Z.style.left=left?'0':'';Z.style.right=left?'':'0'}
+(()=>{const J=document.querySelector('#touch .joy'),K=J.querySelector('.knob'),Z=$('joyzone');let pid=null,cx=0,cy=0,R=50;
+  const set=(l,r,u,d)=>{input.left=l;input.right=r;input.up=u;input.down=d};
+  const reset=()=>{pid=null;set(false,false,false,false);J.style.transform='';K.style.transform='';J.classList.remove('act')};
+  const move=e=>{if(e.pointerId!==pid)return;e.preventDefault();const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),m=Math.min(d,R*.62),kx=d?dx/d*m:0,ky=d?dy/d*m:0;
+    K.style.transform=`translate(${kx.toFixed(1)}px,${ky.toFixed(1)}px)`;if(d<R*.2){set(false,false,false,false);return}const nx=dx/d,ny=dy/d;set(nx<-.38,nx>.38,ny<-.38,ny>.38)};
+  const start=(e,zone)=>{if(document.body.classList.contains('tedit')||pid!==null)return;e.preventDefault();pid=e.pointerId;try{e.currentTarget.setPointerCapture(pid)}catch(_){}
+    J.style.transform='';const r=J.getBoundingClientRect();R=r.width/2;cx=r.left+R;cy=r.top+R;
+    if(zone&&Math.hypot(e.clientX-cx,e.clientY-cy)>R*1.05){J.style.transform=`translate(${(e.clientX-cx).toFixed(1)}px,${(e.clientY-cy).toFixed(1)}px)`;cx=e.clientX;cy=e.clientY}
+    J.classList.add('act');move(e)};
+  J.addEventListener('pointerdown',e=>start(e,false));Z.addEventListener('pointerdown',e=>start(e,true));
+  for(const el of[J,Z]){el.addEventListener('pointermove',move);el.addEventListener('pointerup',e=>{if(e.pointerId===pid)reset()});el.addEventListener('pointercancel',e=>{if(e.pointerId===pid)reset()})}
+  addEventListener('blur',reset);
+})();
+placeZone();
+// 防 iPhone 連點放大、雙指縮放（比賽中）
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+{let lastTE=0;document.addEventListener('touchend',e=>{const n=e.timeStamp;if(n-lastTE<380&&document.body.classList.contains('playing')&&!e.target.closest('button'))e.preventDefault();lastTE=n},{passive:false})}
 // 觸控鍵透明度（12/07 v025）：20%～100%，存在這台裝置
 function applyTouchA(){const v=Math.max(20,Math.min(100,+SAVE.touchA||100));document.documentElement.style.setProperty('--ta',v/100);document.querySelectorAll('input.touchA').forEach(r=>r.value=v);document.querySelectorAll('.touchAv').forEach(b=>b.textContent=v+'%')}
 document.querySelectorAll('input.touchA').forEach(r=>{r.addEventListener('input',()=>{SAVE.touchA=+r.value;applyTouchA()});r.addEventListener('change',()=>saveNow())});applyTouchA();
