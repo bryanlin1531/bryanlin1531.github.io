@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IG 七步策略師｜Bryan 的 AI 工作流</title>
+<meta name="description" content="一段貼上，AI 先幫你建好 IG 檔案，複盤、選題、開頭、腳本、7 天測試日曆 7 步全自動讀，一格都不用填。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:40em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15px;color:var(--ink)}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:transparent;color:var(--gold-deep);font-weight:700;text-decoration:underline;padding:4px 0;font-size:15px}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+  .faq{margin-top:6px}
+  .faq .q{font-weight:900;color:var(--ink);margin:16px 0 2px;font-size:16.5px}
+  .faq .q:first-child{margin-top:0}
+  .faq .a{color:var(--sub);font-size:15px;margin:0}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">一段貼上，<em>AI 幫你跑完 IG 七步</em></h1>
+    <p class="lead">複盤、選題、收藏轉發、開頭、腳本、7 天測試日曆——原本要填 7 組表，現在收成一段指令。AI 先幫你建好「我的 IG 檔案」，之後每一步都自己讀，一格都不用再填。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+    <section class="action">
+      <h2 class="serif">用法：複製，貼給你的 AI</h2>
+      <div class="steps"><span>1　按複製指令</span><span>2　開新對話整段貼上</span><span>3　一次做一步，說「下一步」</span></div>
+      <ul class="use">
+        <li>用 <b>ChatGPT 或 Claude</b> 都行，開一個新對話整段貼上。</li>
+        <li>先準備最近 <b>5～10 支 Reels 數據</b>：每支 Reel →「查看洞察報告」，記觀看、留言、收藏、分享、平均觀看秒數；沒有就寫「沒有」。</li>
+        <li>新帳號沒數據照樣能用——第 1 步會標「沒資料」，直接說「下一步」跳到選題。</li>
+        <li>第 0 步問完，把它整理的「<b>我的 IG 檔案</b>」存起來；下次開新對話連檔案一起貼，直接從第 1 步開始。</li>
+        <li>一次只做一步，看完再說「下一步」。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製指令</button>
+      <pre id="aiPrompt" hidden>你是我的 IG Reels 策略師。照順序做，一次只做一步，做完等我說「下一步」。
+
+【第 0 步：建檔】一次問我一題，問完整理成「我的 IG 檔案」給我存：
+我的領域／受眾是誰、他們最常問的 3 個問題／現在粉絲數、這 7 天的目標／我能拍的形式／一段我平常講話的文字／最近 5～10 支 Reels 的觀看、留言、收藏、分享、平均觀看秒數（我沒有的就寫「沒有」）。
+之後每一步都只從這份檔案讀，不要再叫我填空。
+
+【第 1 步：複盤】從數據找出表現最好和最差的各一支，說清楚原因。分成「數字看得出的」和「還不能判斷的」，給我下一支最該改的 3 件事。
+【第 2 步：選題】給 7 個這週拍得出來的點子，每個都要用到我做過的真實經驗，不要大家都在拍的題目。
+【第 3 步：收藏轉發】從實用、身分認同、情緒共鳴、意外感、解決問題各給 1 個企劃。
+【第 4 步：開頭】挑我選的點子寫 20 個 15 字內的開頭，用我講話的口吻，挑前 5 名說理由。
+【第 5 步：腳本】寫成 30～45 秒腳本：每段秒數、口白、畫面上的字。重點早點給。
+【第 6 步：測試日曆】排 7 天，每支只換一個變數，寫清楚驗證什麼、主要看哪個數字。第 7 天叫我把數據貼回來重做第 1 步。
+
+規則：數字只用我給的，沒給的寫「沒資料」，不要自己編。推論要標「推論」。
+
+（存起來，下次直接從第 1 步開始跑。）</pre>
+      <p class="sub" style="margin:14px 0 0">想要離線版：<a class="dl" href="指令.md" download>⬇ 下載指令（.md）</a></p>
+    </section>
+    <section>
+      <h2><span class="n serif">7</span>這 7 步在做什麼</h2>
+      <p class="sub">貼上後它會照這個順序帶你跑，一次一步。</p>
+      <ol class="check">
+        <li><span class="st">0</span><b>建檔</b><span class="tip">一題一題問你，整理成「我的 IG 檔案」存起來，之後都從這份讀，不再叫你填空。</span></li>
+        <li><span class="st">1</span><b>複盤</b><span class="tip">從數據挑最好和最差各一支，分「看得出的」和「還不能判斷的」，給下一支最該改的 3 件事。</span></li>
+        <li><span class="st">2</span><b>選題</b><span class="tip">7 個這週拍得出來、用得到你真實經驗的點子，避開大家都在拍的。</span></li>
+        <li><span class="st">3</span><b>收藏轉發</b><span class="tip">從實用、身分認同、情緒共鳴、意外感、解決問題各給 1 個企劃。</span></li>
+        <li><span class="st">4</span><b>開頭</b><span class="tip">20 個 15 字內的開頭，用你的口吻，挑前 5 名說理由。</span></li>
+        <li><span class="st">5</span><b>腳本</b><span class="tip">30～45 秒腳本：每段秒數、口白、畫面上的字，重點早點給。</span></li>
+        <li><span class="st">6</span><b>測試日曆</b><span class="tip">排 7 天，每支只換一個變數，寫清楚驗證什麼、看哪個數字；第 7 天把數據貼回來重跑第 1 步。</span></li>
+      </ol>
+      <div class="note">規則內建：數字只用你給的，沒給的寫「沒資料」，不自己編；它的推測會標「推論」。</div>
+    </section>
+    <section>
+      <h2><span class="n serif">?</span>常見問題</h2>
+      <div class="faq">
+        <p class="q">一定要用 Claude 嗎？ChatGPT 可以嗎？</p>
+        <p class="a">都可以，ChatGPT、Claude 都行。開新對話整段貼上就能跑。</p>
+        <p class="q">我是新帳號，沒什麼數據怎麼辦？</p>
+        <p class="a">沒有的就寫「沒有」。第 1 步它會標「沒資料」，你直接說「下一步」跳到選題即可。</p>
+        <p class="q">數據去哪裡看？</p>
+        <p class="a">點進每支 Reel，下面有「查看洞察報告」，觀看、留言、收藏、分享、平均觀看秒數都在那。</p>
+        <p class="q">每次都要重貼一次嗎？</p>
+        <p class="a">不用。第 0 步問完把「我的 IG 檔案」存起來，下次開新對話連那份檔案一起貼，直接從第 1 步開始。</p>
+      </div>
+    </section>
+    <section class="cta">
+      <h2 class="serif">想要一整套 AI 學習助手？</h2>
+      <p class="sub">這只是其中一招。我把「從零打造你的 AI 學習助手」整包做成免費入門包了。</p>
+      <a class="btn" href="https://bryanlin1531.github.io/ai-assistant/">免費拿入門包 →</a>
+    </section>
+    <footer>喜歡這套做法就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var b=document.getElementById('copyBtn');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('aiPrompt').textContent;function d(){b.textContent='✓ 已複製，去貼給你的 AI';setTimeout(function(){b.textContent='📋 複製指令';},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});})();
+</script>
+</body></html>
