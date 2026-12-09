@@ -332,7 +332,7 @@ html[lang=en] .ri .nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:el
 .tconly{display:none}
 .vset{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:10px auto 0;padding:4px 18px;border-radius:16px;background:rgba(0,0,0,.28);width:max-content;max-width:100%}
 .vset label{display:flex;align-items:center;gap:10px;white-space:nowrap}#keysPanel .card{max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}.vset .tl{font-weight:900;color:var(--paper);font-size:calc(clamp(15px,1.5vw,19px)*var(--fz,1))}
-.vset input.vol{width:clamp(110px,13vw,190px)}.vshk{display:flex;align-items:center;gap:10px}/*V039*/.fxinfo{flex-basis:100%;text-align:center;min-height:1.3em;margin-top:-4px;font-weight:700;font-size:calc(14px*var(--fz,1));color:var(--paper-dim);font-variant-numeric:tabular-nums}#fpsq{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:999px;background:rgba(15,12,36,.8);color:#7cf2a0;font:700 14px/1.4 monospace;pointer-events:none}.vshk .useg button{padding:.3em .8em}.vset b{min-width:3.2em;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-size:calc(clamp(15px,1.5vw,19px)*var(--fz,1))}
+.vset input.vol{width:clamp(110px,13vw,190px)}.vshk{display:flex;align-items:center;gap:10px}/*V039*//*V040*/#updBar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9000;padding:10px 24px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe28f,#f2c14e);color:#1a1230;font:900 calc(16px*var(--fz,1))/1.2 "Noto Sans TC","Microsoft JhengHei",sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap}.fxver{flex-basis:100%;text-align:center;margin-top:-6px;font-size:12px;color:var(--paper-dim);opacity:.7;font-variant-numeric:tabular-nums}#board .card{width:min(780px,94vw);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;text-align:center}#board .big{margin:0}#bdSub{margin:4px 0 0}#bdList{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:4px;text-align:left}#bdList li{display:grid;grid-template-columns:2.4em 40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:3px 14px;border-radius:12px;background:rgba(15,12,36,.55);font-weight:800;font-size:calc(clamp(15px,1.6vw,19px)*var(--fz,1))}#bdList li.me{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}#bdList li b{color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}#bdList canvas{width:40px;height:40px}#bdList .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bdList .t{font-variant-numeric:tabular-nums;color:var(--paper-dim)}#bdList li.gap{display:block;text-align:center;background:none;padding:0;color:var(--paper-dim)}.bdnick{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0 2px}.bdnick label{display:flex;gap:8px;align-items:center;font-weight:900;font-size:calc(clamp(15px,1.6vw,19px)*var(--fz,1))}#bdName{font:700 calc(18px*var(--fz,1))/1.2 "Noto Sans TC","Microsoft JhengHei",sans-serif;padding:.35em .7em;border-radius:10px;border:2px solid rgba(242,193,78,.6);background:rgba(15,12,36,.75);color:var(--paper);width:11em}#bdMsg{min-height:1.3em;margin:4px 0}#board .row{justify-content:center}.fxinfo{flex-basis:100%;text-align:center;min-height:1.3em;margin-top:-4px;font-weight:700;font-size:calc(14px*var(--fz,1));color:var(--paper-dim);font-variant-numeric:tabular-nums}#fpsq{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:999px;background:rgba(15,12,36,.8);color:#7cf2a0;font:700 14px/1.4 monospace;pointer-events:none}.vshk .useg button{padding:.3em .8em}.vset b{min-width:3.2em;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-size:calc(clamp(15px,1.5vw,19px)*var(--fz,1))}
 @media (pointer:coarse){.tset{display:flex}.tconly{display:inline}.kbonly{display:none}#keysGrid,#keysReset,#keysPanel .card>.mid:not(.touchhelp){display:none}}
 :is(input.touchA,input.touchS,input.vol){-webkit-appearance:none;appearance:none;width:clamp(140px,22vw,260px);height:28px;background:none;cursor:pointer}
 :is(input.touchA,input.touchS,input.vol)::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,rgba(242,193,78,.25),#f2c14e);box-shadow:inset 0 2px 3px rgba(0,0,0,.45)}
@@ -601,7 +601,7 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
         <button class="btn ghost" id="tutSkipBtn" hidden>跳過教學</button>
         <button class="btn ghost" id="menuBtn">換星座</button>
       </div>
-      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div><div class="vshk vfx"><span class="tl">特效</span><div class="useg" role="group" aria-label="特效"><button type="button" data-fx="auto">自動</button><button type="button" data-fx="full">完整</button><button type="button" data-fx="lite">省電</button></div></div><div class="fxinfo" translate="no"></div></div>
+      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div><div class="vshk vfx"><span class="tl">特效</span><div class="useg" role="group" aria-label="特效"><button type="button" data-fx="auto">自動</button><button type="button" data-fx="full">完整</button><button type="button" data-fx="lite">省電</button></div></div><div class="fxinfo" translate="no"></div><div class="fxver" data-notr>Zodiac Dash v040</div></div>
       <div class="tset"><span class="tl">操作按鈕透明度</span><input type="range" class="touchA" id="touchA1" min="20" max="100" step="5" aria-label="操作按鈕透明度"><b class="touchAv">100%</b><span class="tb tprev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div>
     </div>
   </section>
@@ -611,7 +611,7 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
       <p class="big"><span class="kbonly">按鍵設定</span><span class="tconly">操作設定</span></p>
       <p class="mid">點一個動作，再按你想用的鍵（Esc 取消）。設定存在這台裝置。</p>
       <div id="keysGrid"></div>
-      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div><div class="vshk vfx"><span class="tl">特效</span><div class="useg" role="group" aria-label="特效"><button type="button" data-fx="auto">自動</button><button type="button" data-fx="full">完整</button><button type="button" data-fx="lite">省電</button></div></div><div class="fxinfo" translate="no"></div></div>
+      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div><div class="vshk vfx"><span class="tl">特效</span><div class="useg" role="group" aria-label="特效"><button type="button" data-fx="auto">自動</button><button type="button" data-fx="full">完整</button><button type="button" data-fx="lite">省電</button></div></div><div class="fxinfo" translate="no"></div><div class="fxver" data-notr>Zodiac Dash v040</div></div>
       <div class="tset"><span class="tl">操作按鈕透明度</span><input type="range" class="touchA" id="touchA2" min="20" max="100" step="5" aria-label="操作按鈕透明度"><b class="touchAv">100%</b><span class="tb tprev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div>
       <div class="tset tsz"><span class="tl">操作按鈕大小</span><input type="range" class="touchS" min="70" max="140" step="5" aria-label="操作按鈕大小"><b class="touchSv">100%</b><button class="btn ghost sm" id="tposBtn">調整按鍵位置</button></div>
       <div class="padhelp"><b>手把</b><span>比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停</span><span>選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座</span></div>
@@ -646,13 +646,20 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
       <div class="row">
         <button class="btn" id="nextBtn" hidden>下一場</button>
         <button class="btn ghost" id="againBtn">重新開始錦標賽</button>
-        <button class="btn ghost" id="copyBtn" hidden>複製成績</button>
+        <button class="btn ghost" id="copyBtn" hidden>複製成績</button><button class="btn ghost" id="cardBtn" hidden>存成績圖</button><button class="btn ghost" id="boardBtn" hidden>今日排行榜</button>
         <button class="btn ghost" id="pickBtn">換星座</button>
       </div>
       <p class="mid" id="copyHint" hidden></p>
     </div>
   </section>
 
+  <section id="board" class="screen veil" aria-label="今日排行榜">
+    <div class="card"><p class="big" id="bdTitle">今日排行榜</p><p class="mid" id="bdSub"></p>
+      <ol id="bdList" data-notr></ol>
+      <div class="bdnick" id="bdNick"><label><span>你的暱稱</span><input id="bdName" maxlength="12" autocomplete="off" enterkeyhint="done" spellcheck="false"></label><button class="btn sm" id="bdSave" type="button">上榜</button></div>
+      <p class="mid" id="bdMsg" data-notr></p>
+      <div class="row"><button class="btn" id="bdBack" type="button">回到結果</button></div></div>
+  </section>
   <div id="rotate"><svg viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="34" rx="4"/><path d="M40 30a16 16 0 0 1-16 14"/><path d="m27 41-3 3 3 3"/></svg><p class="big">把手機橫過來玩</p><p class="mid">橫放畫面比較大，按鈕也不會擋住角色</p></div>
   <div id="corner">
     <button class="cb" id="pauseCb" aria-label="暫停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
@@ -796,7 +803,7 @@ const EN={'雪峰滑道':'Snowpeak Chute','暗夜雷雲':'Thunder Night','滑雪
  // 介面
  '星座對戰':'Zodiac Dash','成就':'Awards','按鍵':'Keys','規則':'Rules','簡單':'Easy','困難':'Hard','開始錦標賽':'Start Tournament','開始困難錦標賽':'Start Hard Tournament','選地圖':'Maps',
  '只跑一場，不算錦標賽分':"Single race — doesn't count toward the tournament",'拿總冠軍解鎖':'Win a tournament to unlock','開始這場':'Race!','本屆賽程':'This Tournament','困難錦標賽・本屆賽程':'Hard Tournament · Lineup','出發！':'GO!',
- '點一下開始':'Tap to start','按任意鍵開始':'Press any key','點一下跳過':'Tap to skip','按任意鍵跳過':'Press any key to skip','12 星座，誰先衝過終點？':'12 signs. One finish line.','畫面震動':'Screen shake','特效':'Effects','自動':'Auto','完整':'Full','省電':'Lite','要繼續剛才的錦標賽嗎？':'Continue your tournament?','要繼續今天的每日挑戰嗎？':'Continue today\'s Daily Challenge?','繼續比賽':'Continue','繼續錦標賽':'Continue tournament','不用了，回選單':'No, back to menu','載入中':'Loading','字體大小':'Text size','標準':'Standard','大':'Large','特大':'Extra large','拿總冠軍解鎖':'Win a cup to unlock','開':'On','弱':'Low','關':'Off','遊戲規則':'How to Play','知道了':'Got it','快轉看完':'Fast-forward','直接看結果':'Skip to results','暫停中':'Paused','繼續':'Resume','重新開始':'Restart','換星座':'Change sign','按鍵設定':'Key Settings','操作設定':'Controls','設定':'Settings','按鈕風格':'Button style','金邊寶石':'Gold gem','彩色果凍':'Candy jelly','操作按鈕透明度':'Button opacity','音樂音量':'Music volume','音效音量':'Sound volume','音樂':'Music','音效':'Sound','大箭頭鍵':'Jump button','拳頭鍵':'Fist button','星星鍵':'Star button','閃光鍵':'Flash button','手機：左下搖桿拖著走、往上下換前後排（左半邊任何地方按住都能拖）；右下大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式':'On phones: drag the stick at bottom left to run, up/down to change lanes (press anywhere on the left half); bottom right: the big arrow jumps, the fist punches, the star throws, the flash uses your skill','手把':'Gamepad','比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停':'Race: A jump · X punch · B throw · Y skill · Start pause','選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座':'Menus: D-pad move · A OK · B back · LB/RB sign',
+ '點一下開始':'Tap to start','按任意鍵開始':'Press any key','點一下跳過':'Tap to skip','按任意鍵跳過':'Press any key to skip','12 星座，誰先衝過終點？':'12 signs. One finish line.','畫面震動':'Screen shake','存成績圖':'Save score card','今日排行榜':'Today\'s leaderboard','你的暱稱':'Nickname','上榜':'Submit','回到結果':'Back to results','特效':'Effects','自動':'Auto','完整':'Full','省電':'Lite','要繼續剛才的錦標賽嗎？':'Continue your tournament?','要繼續今天的每日挑戰嗎？':'Continue today\'s Daily Challenge?','繼續比賽':'Continue','繼續錦標賽':'Continue tournament','不用了，回選單':'No, back to menu','載入中':'Loading','字體大小':'Text size','標準':'Standard','大':'Large','特大':'Extra large','拿總冠軍解鎖':'Win a cup to unlock','開':'On','弱':'Low','關':'Off','遊戲規則':'How to Play','知道了':'Got it','快轉看完':'Fast-forward','直接看結果':'Skip to results','暫停中':'Paused','繼續':'Resume','重新開始':'Restart','換星座':'Change sign','按鍵設定':'Key Settings','操作設定':'Controls','設定':'Settings','按鈕風格':'Button style','金邊寶石':'Gold gem','彩色果凍':'Candy jelly','操作按鈕透明度':'Button opacity','音樂音量':'Music volume','音效音量':'Sound volume','音樂':'Music','音效':'Sound','大箭頭鍵':'Jump button','拳頭鍵':'Fist button','星星鍵':'Star button','閃光鍵':'Flash button','手機：左下搖桿拖著走、往上下換前後排（左半邊任何地方按住都能拖）；右下大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式':'On phones: drag the stick at bottom left to run, up/down to change lanes (press anywhere on the left half); bottom right: the big arrow jumps, the fist punches, the star throws, the flash uses your skill','手把':'Gamepad','比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停':'Race: A jump · X punch · B throw · Y skill · Start pause','選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座':'Menus: D-pad move · A OK · B back · LB/RB sign',
  '點一個動作，再按你想用的鍵（Esc 取消）。設定存在這台裝置。':'Click an action, then press the key you want (Esc to cancel). Saved on this device.',
  '完成，回選單':'Done','恢復預設':'Reset to default','調整按鍵位置':'Move buttons','操作按鈕大小':'Button size','搖桿':'Stick','移動搖桿':'Move stick','拖動按鍵，放到順手的位置':'Drag the buttons where they feel right','恢復預設位置':'Reset positions','完成':'Done','成就與收藏':'Awards & Unlocks','外觀':'Looks','參賽人數':'Racers','重抽對手':'Reroll rivals','重抽':'Reroll','本屆對手':'Rivals this tournament','每日挑戰':'Daily Challenge','今天還沒挑戰':'Not played today','每日挑戰總冠軍':'Daily Challenge champion','總時間':'Total time','今日最佳':'Best today','新紀錄！':'New record!','複製成績':'Copy result','已複製！':'Copied!','已複製，可以貼到群組或留言':'Copied! Paste it anywhere','再挑戰一次今天':'Try today again','重新開始今天的挑戰':"Restart today's challenge",'每日挑戰只限單人':'Daily Challenge is 1P only','每天同一組 6 張地圖，跟自己的紀錄比':'Same 6 maps for everyone each day — beat your own record','配件':'Accessories','（只有你穿，對手看得出是你）':'(only you wear it, so you stand out)','不戴':'None','上一個星座':'Previous sign','下一個星座':'Next sign','派對帽':'Party hat','棒球帽':'Cap','花圈':'Flower crown','皇冠':'Crown','天使翅膀':'Angel wings','巫師帽':'Wizard hat','拳擊頭帶':'Headband','牛仔帽':'Cowboy hat','蝴蝶結':'Bow','英雄披風':'Hero cape','解鎖':'Unlocks','回選單':'Back to menu','冠軍':'Winner','下一場':'Next race','重新開始錦標賽':'Restart tournament','再玩一次錦標賽':'Play again','再跑一次這場':'Race again','恢復正常速度':'Normal speed',
  '想看 12 星座自己闖關？YouTube 頻道':'Watch all 12 signs race on YouTube:',
@@ -3022,7 +3029,7 @@ function showResult(){
     if(last){grant('tour1');const tt=TOUR.total;if(tt[p.si]===Math.max(...tt)){const first=!SAVE.champ,newHalo=!SAVE.halo[p.si];SAVE.champ=true;SAVE.halo[p.si]=true;saveNow();grant('champ');if(TOUR.hard)grant('hard');if(SIGNS.every((_,i)=>SAVE.halo[i]))grant('all12');
       const u=[];if(first)u.push('困難難度','隱藏地圖「混沌星門」');if(newHalo)u.push(nm(p)+'的金色光環');if(u.length)S.unlockTxt='解鎖：'+u.join('、')}}
   }
-  $('dailyLine').hidden=true;$('copyBtn').hidden=true;$('copyHint').hidden=true;
+  $('dailyLine').hidden=true;$('copyBtn').hidden=true;$('copyHint').hidden=true;$('cardBtn').hidden=true;$('boardBtn').hidden=true;
   {const t=[S.newAch.length?'新成就：'+S.newAch.join('、'):'',S.unlockTxt||''].filter(Boolean).join('　｜　');$('achLine').textContent=t;$('achLine').hidden=!t}
   const champs=S.chars.filter(c=>c.rank===1),raceTxt=`第 ${k+1} 場 ${COURSE.name}`;
   const top=Math.max(...S.chars.map(c=>c.score)),aces=S.chars.filter(c=>c.score===top&&top>0);
@@ -3039,9 +3046,9 @@ function showResult(){
     $('meLine').textContent=S.p2?humans().map(c=>`${c.pn}P ${nm(c)}：總排名第 ${place(c)} 名・${tot(c)} 分`).join('｜'):`你的${nm(p)}：總排名第 ${place(p)} 名・${tot(p)} 分`;
     $('raceLine').textContent='';
     for(const c of list){const R0=TOUR.rows[c.si],st=R0.reduce((a,x)=>a+(x?x.star:0),0);row(c,place(c),`<span class="rs" title="各場名次">${R0.map(x=>`<i${x&&x.rank===1?' class="w"':''}>${x?x.rank:'–'}</i>`).join('')}</span>${st?`<span class="g">★${st}</span>`:''}<span class="tot">${tot(c)}<small>分</small></span>`)}
-    $('nextBtn').hidden=true;$('againBtn').textContent=TOUR.daily?'再挑戰一次今天':'再玩一次錦標賽';$('againBtn').className='btn';
+    $('nextBtn').hidden=true;$('cardBtn').hidden=!!S.p2;$('againBtn').textContent=TOUR.daily?'再挑戰一次今天':'再玩一次錦標賽';$('againBtn').className='btn';
     if(TOUR.daily&&!S.p2){if(!S.dailyR)S.dailyR=dailyRecord(p,place(p));const r=S.dailyR;SHARE_TXT=dailyShare(p,r);
-      const dl=$('dailyLine');dl.innerHTML='';dl.append([`每日挑戰 ${dayShort(TOUR.daily)}`,`總時間 ${r.tt.toFixed(1)} 秒`,r.first?'':`今日最佳 ${r.best.toFixed(1)} 秒`,`第 ${r.tries} 次挑戰`,r.streak>1?`連續 ${r.streak} 天`:''].filter(Boolean).join('　｜　'));if(r.nr&&!r.first){const b=document.createElement('b');b.className='nr';b.textContent='　新紀錄！';dl.append(b)}dl.hidden=false;$('copyBtn').hidden=false}
+      const dl=$('dailyLine');dl.innerHTML='';dl.append([`每日挑戰 ${dayShort(TOUR.daily)}`,`總時間 ${r.tt.toFixed(1)} 秒`,r.first?'':`今日最佳 ${r.best.toFixed(1)} 秒`,`第 ${r.tries} 次挑戰`,r.streak>1?`連續 ${r.streak} 天`:''].filter(Boolean).join('　｜　'));if(r.nr&&!r.first){const b=document.createElement('b');b.className='nr';b.textContent='　新紀錄！';dl.append(b)}dl.hidden=false;$('copyBtn').hidden=false;$('boardBtn').hidden=!LB_ON;lbAuto()}
   }else{
     thumb($('champCv'),champs[0].si);startPodium(S.chars.slice().sort((a,b)=>a.rank-b.rank||a.si-b.si).slice(0,3).map(c=>({si:c.si,place:c.rank,name:nm(c),sub:c.dnf?'':c.finishT.toFixed(1)+' 秒',me:c.me?(S.p2?c.pn+'P':'你'):''})),SECTIONS[SECTIONS.length-1].th);
     $('champSub').textContent=champs.length>1?`${raceTxt}　並列第一（${champs.length} 個）`:`${raceTxt}　第一名　${champs[0].finishT?champs[0].finishT.toFixed(1)+' 秒':''}`;
@@ -3093,8 +3100,8 @@ document.querySelectorAll('.tb').forEach(b=>{
 let last=performance.now(),acc=0;
 const PADPREV=[{},{}];
 // 手把操作選單（12/07 v023）：十字鍵／左搖桿移動焦點、A 確認、B 返回、LB／RB 換星座、Start 開始或暫停
-const PADUI={back:{maps:'mapsBack',drawScr:'drawBack',rulesPanel:'rulesBack',keysPanel:'keysBack',collect:'collectBack',pause:'resumeBtn',result:'pickBtn'},
-  def:{menu:'startBtn',maps:'mapGo',drawScr:'goBtn',rulesPanel:'rulesBack',tutDone:'tutGo',runAsk:'runGo',pause:'resumeBtn',keysPanel:'keysBack',collect:'collectBack',result:'nextBtn',out:'ffBtn'},rep:[{},{}]};
+const PADUI={back:{maps:'mapsBack',drawScr:'drawBack',rulesPanel:'rulesBack',keysPanel:'keysBack',collect:'collectBack',pause:'resumeBtn',result:'pickBtn',board:'bdBack'},
+  def:{menu:'startBtn',maps:'mapGo',drawScr:'goBtn',rulesPanel:'rulesBack',tutDone:'tutGo',runAsk:'runGo',board:'bdBack',pause:'resumeBtn',keysPanel:'keysBack',collect:'collectBack',result:'nextBtn',out:'ffBtn'},rep:[{},{}]};
 function uiScreen(){const on=[...document.querySelectorAll('.screen.on')];if(!on.length)return null;const v=on.filter(x=>x.classList.contains('veil'));return (v.length?v:on).pop()}
 function uiVisible(el){if(el.disabled||el.closest('[hidden]'))return false;const r=el.getBoundingClientRect();if(r.width<4||r.height<4)return false;const cs=getComputedStyle(el);return cs.visibility!=='hidden'&&el.offsetParent!==null}
 function uiItems(scr){return [...scr.querySelectorAll('button,summary,[tabindex]:not([tabindex="-1"])')].filter(uiVisible)}
@@ -3270,6 +3277,76 @@ function perfEnd(){if(WATCH||TEST||!PF||PF.S!==S||PF.sum<3000){PF=null;return}co
   SAVE.perf=[{fps,jank:PF.jank,lite:LITE?1:0,auto:PF.auto,w:innerWidth,h:innerHeight,dpr:Math.round((devicePixelRatio||1)*100)/100,d:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)}].concat(SAVE.perf||[]).slice(0,10);
   PF=null;saveNow();fxInfo()}
 document.querySelectorAll('.useg button[data-fx]').forEach(b=>b.onclick=()=>{SAVE.fx=b.dataset.fx;if(b.dataset.fx!=='auto')SAVE.fxLow=0;saveNow();applyFx()});applyFx();
+
+/*V040 js*/
+const GAME_VER='v040';let UPD=false;
+function updReady(){if(UPD)return;UPD=true;updShow();setInterval(updShow,1000)}
+function updShow(){if(!UPD)return;let b=$('updBar');if(!b){b=document.createElement('button');b.id='updBar';b.type='button';b.setAttribute('data-notr','');b.onclick=()=>location.reload();document.body.append(b)}
+  b.textContent=LANG==='en'?'New version available · tap to update':'有新版本・點一下更新';b.hidden=!!(S&&!S.over&&!S.preview)}
+// 12/10 v040：成績圖（1080×1920 直式）
+function cardData(){if(!TOUR||!S)return null;const p=S.player,tot=si=>TOUR.total[si],me=tot(p.si),best=Math.max(...S.chars.map(c=>tot(c.si)));
+  return {si:p.si,place:1+S.chars.filter(o=>tot(o.si)>me).length,n:S.chars.length,total:me,ranks:TOUR.rows[p.si].map(x=>x?x.rank:0),daily:TOUR.daily||null,hard:!!TOUR.hard,tt:S.dailyR?S.dailyR.tt:null,wins:S.chars.filter(c=>tot(c.si)===best).map(c=>c.si)}}
+function makeCard(d){d=d||cardData();const en=LANG==='en',CW=1080,CH=1920,cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const x=cv.getContext('2d'),c3=SIGNS[d.si][3],rgb=c3.join(','),sg=si=>en?T(SIGNS[si][1]+'座'):SIGNS[si][1]+'座';
+  let g=x.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#2a1f5c');g.addColorStop(.55,'#15113a');g.addColorStop(1,'#0b0920');x.fillStyle=g;x.fillRect(0,0,CW,CH);
+  const r=mulberry(77);for(let i=0;i<150;i++){x.globalAlpha=.2+r()*.6;x.fillStyle=i%7?'#f6efe0':'#f2c14e';x.beginPath();x.arc(r()*CW,r()*CH,.8+r()*2.4,0,7);x.fill()}x.globalAlpha=1;
+  x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle='#f2c14e';x.font='900 136px '+fontSerif();x.fillText(en?'Zodiac Dash':'星座對戰',CW/2,210);
+  x.fillStyle='rgba(246,239,224,.72)';x.font='700 44px '+fontSans();x.fillText(en?'12 signs. One finish line.':'Zodiac Dash・12 星座派對賽跑',CW/2,285);
+  const cup=d.daily?(en?'Daily Challenge '+dayShort(d.daily):'每日挑戰 '+dayShort(d.daily)):d.hard?(en?'Hard Cup':'困難盃'):(en?'Tournament':'錦標賽');
+  x.font='900 54px '+fontSans();const cw=x.measureText(cup).width+90;rr(x,CW/2-cw/2,330,cw,84,42);x.fillStyle='rgba(242,193,78,.16)';x.fill();x.strokeStyle='#f2c14e';x.lineWidth=3;x.stroke();x.fillStyle='#f2c14e';x.fillText(cup,CW/2,391);
+  g=x.createRadialGradient(CW/2,800,40,CW/2,800,440);g.addColorStop(0,`rgba(${rgb},.6)`);g.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=g;x.fillRect(0,360,CW,900);
+  const tc=document.createElement('canvas');tc.width=tc.height=780;thumb(tc,d.si);x.drawImage(tc,CW/2-390,420);
+  x.fillStyle='#f6efe0';x.font='900 124px '+fontSerif();x.fillText(sg(d.si),CW/2,1250);
+  const win=d.wins.includes(d.si);x.fillStyle='#f2c14e';x.font='900 '+(win?120:104)+'px '+fontSerif();
+  x.fillText(win?(en?'Champion!':'總冠軍！'):(en?`#${d.place} of ${d.n}`:`總排名 第 ${d.place} 名`),CW/2,1395);
+  x.fillStyle='#ffd66b';x.font='900 64px '+fontSans();x.fillText(d.daily&&d.tt!=null?(en?`Total time ${d.tt.toFixed(1)}s`:`總時間 ${d.tt.toFixed(1)} 秒`):(en?`${d.total} points`:`總分 ${d.total} 分`),CW/2,1490);
+  x.fillStyle='rgba(246,239,224,.7)';x.font='700 38px '+fontSans();x.fillText(en?'Finish in each race':'各場名次',CW/2,1568);
+  const n=d.ranks.length,sp=150,x0=CW/2-(n-1)*sp/2,MC=['#f2c14e','#d9e1ef','#e09a62'];
+  d.ranks.forEach((k,i)=>{const cx=x0+i*sp,cy=1650;x.beginPath();x.arc(cx,cy,58,0,7);x.fillStyle=MC[k-1]||'rgba(246,239,224,.16)';x.fill();x.fillStyle=k&&k<=3?'#1a1230':'#f6efe0';x.font='900 60px '+fontSans();x.fillText(k?String(k):'–',cx,cy+21)});
+  if(!win){x.fillStyle='rgba(246,239,224,.8)';x.font='700 40px '+fontSans();x.fillText((en?'Champion: ':'總冠軍：')+d.wins.map(sg).join(en?', ':'、'),CW/2,1762)}
+  rr(x,70,1792,CW-140,100,30);x.fillStyle='rgba(15,12,36,.78)';x.fill();x.strokeStyle='rgba(242,193,78,.55)';x.lineWidth=2;x.stroke();
+  x.fillStyle='#f2c14e';x.font='800 36px '+fontSans();x.fillText((en?'Play free: ':'免費玩：')+'bryanlin1531.github.io/games/zodiac-dash',CW/2,1840);
+  x.fillStyle='rgba(246,239,224,.75)';x.font='700 30px '+fontSans();x.fillText('YouTube：Which Sign Survives?',CW/2,1879);
+  return cv}
+$('cardBtn').onclick=async()=>{const b=$('cardBtn'),done=t=>{b.textContent=t;setTimeout(()=>{b.textContent=LANG==='en'?'Save score card':'存成績圖'},1800)};
+  const cv=makeCard(),blob=await new Promise(r=>cv.toBlob(r,'image/png')),fn=(LANG==='en'?'zodiac-dash-score':'星座對戰成績')+'.png';
+  try{const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return done(LANG==='en'?'Shared!':'已分享！')}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);done(LANG==='en'?'Saved!':'已存！')};
+// 12/10 v040：每日挑戰排行榜（伺服器：排行榜\worker.js）
+const LB=(QS.get('lb')||'https://zodiac-board.bryanlin531.workers.dev').replace(/\/$/,''),LB_ON=!TEST&&!WATCH&&/^https?:\/\//.test(LB);let LBR=null;
+function lbDid(){if(!SAVE.did){SAVE.did=(Math.random().toString(36).slice(2,10)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,24);saveNow()}return SAVE.did}
+function lbNameOk(n){n=(n||'').normalize('NFKC').replace(/\s+/g,' ').trim();const L=[...n].length;return L>=1&&L<=12?n:null}
+async function lbCall(path,body){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+  try{const r=await fetch(LB+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:ctl.signal}:{signal:ctl.signal});const j=await r.json().catch(()=>({error:'json'}));return r.ok?j:{error:j.error||'http'}}catch(e){return {error:'net'}}finally{clearTimeout(t)}}
+async function lbSubmit(){if(!LB_ON||!S||!S.dailyR||!TOUR||!TOUR.daily||!SAVE.nick)return null;const r=S.dailyR;
+  const res=await lbCall('/submit',{day:TOUR.daily,did:lbDid(),name:SAVE.nick,si:S.player.si,tt:r.tt,ranks:r.ranks,times:TOUR.times.map(t=>Math.round(t*100)/100)});
+  if(!res.error){LBR=res;S.lbSent=true;lbLine()}return res}
+function lbAuto(){if(LB_ON&&SAVE.nick&&S&&!S.lbSent)lbSubmit()}
+function lbLine(){const dl=$('dailyLine');if(!dl||!LBR||!LBR.me||dl.querySelector('.lbr'))return;const b=document.createElement('b');b.className='lbr';b.setAttribute('data-notr','');
+  b.textContent=LANG==='en'?`  |  Leaderboard #${LBR.me.rank} of ${LBR.total}`:`　｜　排行榜第 ${LBR.me.rank} 名（共 ${LBR.total} 人）`;dl.append(b)}
+function lbRender(res,msg){const en=LANG==='en',L=$('bdList');L.innerHTML='';$('bdMsg').textContent=msg||'';
+  if(res&&!res.error){const add=(e)=>{const li=document.createElement('li');if(e.me)li.className='me';const b=document.createElement('b');b.textContent=e.rank;const cv=document.createElement('canvas');cv.width=cv.height=80;thumb(cv,e.si,{halo:false});
+      const nm=document.createElement('span');nm.className='n';nm.textContent=e.name+(e.me?(en?' (you)':'（你）'):'');const t=document.createElement('span');t.className='t';t.textContent=en?e.tt.toFixed(1)+'s':e.tt.toFixed(1)+' 秒';li.append(b,cv,nm,t);L.append(li)};
+    res.top.forEach(add);if(res.me&&!res.top.some(e=>e.me)){const g=document.createElement('li');g.className='gap';g.textContent='⋯';L.append(g);add({...res.me,me:true})}
+    if(!res.top.length){const g=document.createElement('li');g.className='gap';g.textContent=en?'No one on the board yet — be the first!':'今天還沒有人上榜，搶第一個！';L.append(g)}
+    $('bdSub').textContent=en?`${res.total} players today · fastest total time wins`:`今天 ${res.total} 人挑戰・總時間越短越前面`}
+  else{$('bdSub').textContent='';if(!msg)$('bdMsg').textContent=en?'Can\'t reach the leaderboard right now. Your result is saved on this device.':'現在連不上排行榜，成績已存在這台裝置。'}}
+async function openBoard(){const en=LANG==='en',d=TOUR&&TOUR.daily||today();show('board',true);
+  $('bdTitle').textContent=en?`Today's leaderboard ${dayShort(d)}`:`今日排行榜 ${dayShort(d)}`;$('bdName').placeholder=en?'Up to 12 characters':'最多 12 個字';$('bdName').value=SAVE.nick||'';
+  $('bdSave').textContent=SAVE.nick?(en?'Rename':'改名'):(en?'Submit':'上榜');
+  $('bdList').innerHTML='';$('bdSub').textContent='';$('bdMsg').textContent=en?'Loading…':'讀取中…';
+  if(!SAVE.nick){$('bdMsg').textContent=en?'Pick a nickname to put this run on the board.':'取個暱稱，這次成績就會上榜。';const res=await lbCall('/top?day='+d+'&did='+lbDid());lbRender(res,en?'Pick a nickname to put this run on the board.':'取個暱稱，這次成績就會上榜。');setTimeout(()=>$('bdName').focus(),50);return}
+  const res=S&&S.dailyR&&!S.lbSent?await lbSubmit():await lbCall('/top?day='+d+'&did='+lbDid());lbRender(res)}
+$('boardBtn').onclick=openBoard;$('bdBack').onclick=()=>{show('board',false);$('boardBtn').focus({preventScroll:true})};
+$('bdSave').onclick=async()=>{const en=LANG==='en',n=lbNameOk($('bdName').value);if(!n){$('bdMsg').textContent=en?'Nickname must be 1–12 characters.':'暱稱要 1～12 個字。';return}
+  const old=SAVE.nick;SAVE.nick=n;saveNow();$('bdMsg').textContent=en?'Sending…':'送出中…';
+  const res=S&&S.dailyR&&TOUR&&TOUR.daily?await lbSubmit():null;
+  if(res&&res.error==='name'){SAVE.nick=old;saveNow();lbRender(null,en?'That nickname isn\'t allowed. Try another one.':'這個暱稱不能用，換一個試試。');return}
+  if(res&&!res.error){lbRender(res,en?'You\'re on the board!':'上榜了！');$('bdSave').textContent=en?'Rename':'改名';return}
+  if(res&&res.error){lbRender(null);return}
+  openBoard()};
+addEventListener('keydown',e=>{if(e.target&&e.target.id==='bdName'){e.stopImmediatePropagation();if(e.key==='Enter'){e.preventDefault();$('bdSave').click()}}},{capture:true});
+window.__v040={makeCard,cardData,openBoard,get LBR(){return LBR},updReady,get UPD(){return UPD},GAME_VER};
 window.__perf={get LITE(){return LITE},get dpr(){return dpr},get scale(){return scale},mfz,fxMode,setPause};
 
 // 12/08 v035 #49：切到背景（手機鎖屏、切 App、切分頁）時比賽自動暫停；觀戰模式、測試、已暫停、比賽結束不動
@@ -3326,7 +3403,11 @@ document.querySelectorAll('input.vol').forEach(r=>{r.addEventListener('input',()
 function applyTouchA(){const v=Math.max(20,Math.min(100,+SAVE.touchA||100));document.documentElement.style.setProperty('--ta',v/100);document.querySelectorAll('input.touchA').forEach(r=>r.value=v);document.querySelectorAll('.touchAv').forEach(b=>b.textContent=v+'%')}
 document.querySelectorAll('input.touchA').forEach(r=>{r.addEventListener('input',()=>{SAVE.touchA=+r.value;applyTouchA()});r.addEventListener('change',()=>saveNow())});applyTouchA();
 // 網頁版（12/07 v024）：放在 https 網站時登記離線快取；安卓手機按按鈕時順便進全螢幕並鎖橫向（iPhone 不支援，會略過）
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const had=!!navigator.serviceWorker.controller;
+  // 12/10 v040：已經有舊版快取的人，背景抓到新版就提示「有新版本・點一下更新」
+  navigator.serviceWorker.register('sw.js').then(reg=>{const watch=w=>{if(!w)return;const f=()=>{if(had&&(w.state==='installed'||w.state==='activated'))updReady()};w.addEventListener('statechange',f);f()};
+    reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing||reg.waiting);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});setInterval(()=>reg.update().catch(()=>{}),30*60e3)}).catch(()=>{})}
 addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||document.fullscreenElement||!document.documentElement.requestFullscreen||matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches||!e.target.closest('.btn'))return;
   document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})},{capture:true});
 window.__game={applyUI,applyTouchA,applyTPos,get SAVE2(){return SAVE},pollPads,pickRoster,get chosen(){return chosen},get S(){return S},startTut,TUTS,get sfxLog(){return SFXLOG},get snd(){return {ac:AC&&AC.state,n:Object.keys(SB).length,bgm:BGMK,playing:BGM&&BGM.k,tense:BGM&&BGM.tv,want:typeof wantBgm==='function'&&S?wantBgm():null,mode:SNDMODE,mg:MG&&+MG.gain.value.toFixed(3),sfxN:SFXALL}},sfx,get TOUR(){return TOUR},get PRACTICE(){return PRACTICE},get SAVE(){return SAVE},resetSave(){SAVE={};fixSave();refreshMenu()},unlockAll(){SAVE.champ=true;refreshMenu()},TOUR_N,POOL,tourDraw,get MAZES(){return MAZES},openBox,ACH,refreshMenu,COURSES,tick,draw,newGame,setAuto(v){S.autopilot=v},input,placeOf,standings};
