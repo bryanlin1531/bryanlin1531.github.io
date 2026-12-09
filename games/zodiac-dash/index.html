@@ -332,7 +332,7 @@ html[lang=en] .ri .nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:el
 .tconly{display:none}
 .vset{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:10px auto 0;padding:4px 18px;border-radius:16px;background:rgba(0,0,0,.28);width:max-content;max-width:100%}
 .vset label{display:flex;align-items:center;gap:10px;white-space:nowrap}#keysPanel .card{max-height:calc(100dvh - 12px);overflow-y:auto;overscroll-behavior:contain}.vset .tl{font-weight:900;color:var(--paper);font-size:calc(clamp(15px,1.5vw,19px)*var(--fz,1))}
-.vset input.vol{width:clamp(110px,13vw,190px)}.vshk{display:flex;align-items:center;gap:10px}.vshk .useg button{padding:.3em .8em}.vset b{min-width:3.2em;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-size:calc(clamp(15px,1.5vw,19px)*var(--fz,1))}
+.vset input.vol{width:clamp(110px,13vw,190px)}.vshk{display:flex;align-items:center;gap:10px}/*V039*/.fxinfo{flex-basis:100%;text-align:center;min-height:1.3em;margin-top:-4px;font-weight:700;font-size:calc(14px*var(--fz,1));color:var(--paper-dim);font-variant-numeric:tabular-nums}#fpsq{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:999px;background:rgba(15,12,36,.8);color:#7cf2a0;font:700 14px/1.4 monospace;pointer-events:none}.vshk .useg button{padding:.3em .8em}.vset b{min-width:3.2em;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-size:calc(clamp(15px,1.5vw,19px)*var(--fz,1))}
 @media (pointer:coarse){.tset{display:flex}.tconly{display:inline}.kbonly{display:none}#keysGrid,#keysReset,#keysPanel .card>.mid:not(.touchhelp){display:none}}
 :is(input.touchA,input.touchS,input.vol){-webkit-appearance:none;appearance:none;width:clamp(140px,22vw,260px);height:28px;background:none;cursor:pointer}
 :is(input.touchA,input.touchS,input.vol)::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,rgba(242,193,78,.25),#f2c14e);box-shadow:inset 0 2px 3px rgba(0,0,0,.45)}
@@ -601,7 +601,7 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
         <button class="btn ghost" id="tutSkipBtn" hidden>跳過教學</button>
         <button class="btn ghost" id="menuBtn">換星座</button>
       </div>
-      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div></div>
+      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div><div class="vshk vfx"><span class="tl">特效</span><div class="useg" role="group" aria-label="特效"><button type="button" data-fx="auto">自動</button><button type="button" data-fx="full">完整</button><button type="button" data-fx="lite">省電</button></div></div><div class="fxinfo" translate="no"></div></div>
       <div class="tset"><span class="tl">操作按鈕透明度</span><input type="range" class="touchA" id="touchA1" min="20" max="100" step="5" aria-label="操作按鈕透明度"><b class="touchAv">100%</b><span class="tb tprev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div>
     </div>
   </section>
@@ -611,7 +611,7 @@ html[data-ui="candy"] .mapc.sel{background:linear-gradient(180deg,#7a64f0,#4b33b
       <p class="big"><span class="kbonly">按鍵設定</span><span class="tconly">操作設定</span></p>
       <p class="mid">點一個動作，再按你想用的鍵（Esc 取消）。設定存在這台裝置。</p>
       <div id="keysGrid"></div>
-      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div></div>
+      <div class="vset"><label><span class="tl">音樂</span><input type="range" class="vol" data-v="mv" min="0" max="100" step="5" aria-label="音樂音量"><b class="volv" data-v="mv">100%</b></label><label><span class="tl">音效</span><input type="range" class="vol" data-v="sv" min="0" max="100" step="5" aria-label="音效音量"><b class="volv" data-v="sv">100%</b></label><div class="vshk"><span class="tl">畫面震動</span><div class="useg" role="group" aria-label="畫面震動"><button type="button" data-shk="on">開</button><button type="button" data-shk="low">弱</button><button type="button" data-shk="off">關</button></div></div><div class="vshk vfz"><span class="tl">字體大小</span><div class="useg" role="group" aria-label="字體大小"><button type="button" data-fz="n">標準</button><button type="button" data-fz="l">大</button><button type="button" data-fz="xl">特大</button></div></div><div class="vshk vfx"><span class="tl">特效</span><div class="useg" role="group" aria-label="特效"><button type="button" data-fx="auto">自動</button><button type="button" data-fx="full">完整</button><button type="button" data-fx="lite">省電</button></div></div><div class="fxinfo" translate="no"></div></div>
       <div class="tset"><span class="tl">操作按鈕透明度</span><input type="range" class="touchA" id="touchA2" min="20" max="100" step="5" aria-label="操作按鈕透明度"><b class="touchAv">100%</b><span class="tb tprev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div>
       <div class="tset tsz"><span class="tl">操作按鈕大小</span><input type="range" class="touchS" min="70" max="140" step="5" aria-label="操作按鈕大小"><b class="touchSv">100%</b><button class="btn ghost sm" id="tposBtn">調整按鍵位置</button></div>
       <div class="padhelp"><b>手把</b><span>比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停</span><span>選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座</span></div>
@@ -796,7 +796,7 @@ const EN={'雪峰滑道':'Snowpeak Chute','暗夜雷雲':'Thunder Night','滑雪
  // 介面
  '星座對戰':'Zodiac Dash','成就':'Awards','按鍵':'Keys','規則':'Rules','簡單':'Easy','困難':'Hard','開始錦標賽':'Start Tournament','開始困難錦標賽':'Start Hard Tournament','選地圖':'Maps',
  '只跑一場，不算錦標賽分':"Single race — doesn't count toward the tournament",'拿總冠軍解鎖':'Win a tournament to unlock','開始這場':'Race!','本屆賽程':'This Tournament','困難錦標賽・本屆賽程':'Hard Tournament · Lineup','出發！':'GO!',
- '點一下開始':'Tap to start','按任意鍵開始':'Press any key','點一下跳過':'Tap to skip','按任意鍵跳過':'Press any key to skip','12 星座，誰先衝過終點？':'12 signs. One finish line.','畫面震動':'Screen shake','要繼續剛才的錦標賽嗎？':'Continue your tournament?','要繼續今天的每日挑戰嗎？':'Continue today\'s Daily Challenge?','繼續比賽':'Continue','繼續錦標賽':'Continue tournament','不用了，回選單':'No, back to menu','載入中':'Loading','字體大小':'Text size','標準':'Standard','大':'Large','特大':'Extra large','拿總冠軍解鎖':'Win a cup to unlock','開':'On','弱':'Low','關':'Off','遊戲規則':'How to Play','知道了':'Got it','快轉看完':'Fast-forward','直接看結果':'Skip to results','暫停中':'Paused','繼續':'Resume','重新開始':'Restart','換星座':'Change sign','按鍵設定':'Key Settings','操作設定':'Controls','設定':'Settings','按鈕風格':'Button style','金邊寶石':'Gold gem','彩色果凍':'Candy jelly','操作按鈕透明度':'Button opacity','音樂音量':'Music volume','音效音量':'Sound volume','音樂':'Music','音效':'Sound','大箭頭鍵':'Jump button','拳頭鍵':'Fist button','星星鍵':'Star button','閃光鍵':'Flash button','手機：左下搖桿拖著走、往上下換前後排（左半邊任何地方按住都能拖）；右下大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式':'On phones: drag the stick at bottom left to run, up/down to change lanes (press anywhere on the left half); bottom right: the big arrow jumps, the fist punches, the star throws, the flash uses your skill','手把':'Gamepad','比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停':'Race: A jump · X punch · B throw · Y skill · Start pause','選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座':'Menus: D-pad move · A OK · B back · LB/RB sign',
+ '點一下開始':'Tap to start','按任意鍵開始':'Press any key','點一下跳過':'Tap to skip','按任意鍵跳過':'Press any key to skip','12 星座，誰先衝過終點？':'12 signs. One finish line.','畫面震動':'Screen shake','特效':'Effects','自動':'Auto','完整':'Full','省電':'Lite','要繼續剛才的錦標賽嗎？':'Continue your tournament?','要繼續今天的每日挑戰嗎？':'Continue today\'s Daily Challenge?','繼續比賽':'Continue','繼續錦標賽':'Continue tournament','不用了，回選單':'No, back to menu','載入中':'Loading','字體大小':'Text size','標準':'Standard','大':'Large','特大':'Extra large','拿總冠軍解鎖':'Win a cup to unlock','開':'On','弱':'Low','關':'Off','遊戲規則':'How to Play','知道了':'Got it','快轉看完':'Fast-forward','直接看結果':'Skip to results','暫停中':'Paused','繼續':'Resume','重新開始':'Restart','換星座':'Change sign','按鍵設定':'Key Settings','操作設定':'Controls','設定':'Settings','按鈕風格':'Button style','金邊寶石':'Gold gem','彩色果凍':'Candy jelly','操作按鈕透明度':'Button opacity','音樂音量':'Music volume','音效音量':'Sound volume','音樂':'Music','音效':'Sound','大箭頭鍵':'Jump button','拳頭鍵':'Fist button','星星鍵':'Star button','閃光鍵':'Flash button','手機：左下搖桿拖著走、往上下換前後排（左半邊任何地方按住都能拖）；右下大箭頭跳、拳頭出拳、星星丟星星、閃光放星座招式':'On phones: drag the stick at bottom left to run, up/down to change lanes (press anywhere on the left half); bottom right: the big arrow jumps, the fist punches, the star throws, the flash uses your skill','手把':'Gamepad','比賽：A 跳・X 出拳・B 丟星星・Y 招式・Start 暫停':'Race: A jump · X punch · B throw · Y skill · Start pause','選單：十字鍵移動・A 確認・B 返回・LB／RB 換星座':'Menus: D-pad move · A OK · B back · LB/RB sign',
  '點一個動作，再按你想用的鍵（Esc 取消）。設定存在這台裝置。':'Click an action, then press the key you want (Esc to cancel). Saved on this device.',
  '完成，回選單':'Done','恢復預設':'Reset to default','調整按鍵位置':'Move buttons','操作按鈕大小':'Button size','搖桿':'Stick','移動搖桿':'Move stick','拖動按鍵，放到順手的位置':'Drag the buttons where they feel right','恢復預設位置':'Reset positions','完成':'Done','成就與收藏':'Awards & Unlocks','外觀':'Looks','參賽人數':'Racers','重抽對手':'Reroll rivals','重抽':'Reroll','本屆對手':'Rivals this tournament','每日挑戰':'Daily Challenge','今天還沒挑戰':'Not played today','每日挑戰總冠軍':'Daily Challenge champion','總時間':'Total time','今日最佳':'Best today','新紀錄！':'New record!','複製成績':'Copy result','已複製！':'Copied!','已複製，可以貼到群組或留言':'Copied! Paste it anywhere','再挑戰一次今天':'Try today again','重新開始今天的挑戰':"Restart today's challenge",'每日挑戰只限單人':'Daily Challenge is 1P only','每天同一組 6 張地圖，跟自己的紀錄比':'Same 6 maps for everyone each day — beat your own record','配件':'Accessories','（只有你穿，對手看得出是你）':'(only you wear it, so you stand out)','不戴':'None','上一個星座':'Previous sign','下一個星座':'Next sign','派對帽':'Party hat','棒球帽':'Cap','花圈':'Flower crown','皇冠':'Crown','天使翅膀':'Angel wings','巫師帽':'Wizard hat','拳擊頭帶':'Headband','牛仔帽':'Cowboy hat','蝴蝶結':'Bow','英雄披風':'Hero cape','解鎖':'Unlocks','回選單':'Back to menu','冠軍':'Winner','下一場':'Next race','重新開始錦標賽':'Restart tournament','再玩一次錦標賽':'Play again','再跑一次這場':'Race again','恢復正常速度':'Normal speed',
  '想看 12 星座自己闖關？YouTube 頻道':'Watch all 12 signs race on YouTube:',
@@ -901,7 +901,7 @@ let TR_PENDING=false;const TR_OBS=new MutationObserver(()=>{if(LANG!=='en'||TR_P
 function applyLang(){document.documentElement.lang=LANG==='en'?'en':'zh-Hant';document.title=LANG==='en'?'Zodiac Dash':'星座對戰';
   const lb=document.getElementById('langTxt');if(lb)lb.textContent=LANG==='en'?'中文':'EN';
   if(LANG==='en')trTree(document.body);else untrTree(document.body)}
-function setLang(l){LANG=l;SAVE.lang=l;saveNow();TCACHE.clear();applyLang();
+function setLang(l){LANG=l;SAVE.lang=l;saveNow();TCACHE.clear();applyLang();typeof fxInfo==='function'&&fxInfo();
   if(typeof buildMapImgs==='function'){for(const k in BIG)delete BIG[k];buildMapImgs()}
   if(typeof refreshMenu==='function')refreshMenu();refreshKeyText();if(typeof renderKeys==='function')renderKeys();if(typeof renderStrip==='function'&&TOUR)renderStrip()}
 const ACH=[
@@ -1033,7 +1033,7 @@ function drawHalo(x,cx,cy,R){x.save();x.shadowColor='#ffd66b';x.shadowBlur=R*.5;
 const cv=document.getElementById('cv');let ctx=cv.getContext('2d');
 let scale=1,dpr=1;
 function fit(){
-  const vw=innerWidth,vh=innerHeight;scale=Math.min(vw/W,vh/HH);dpr=Math.min(2,devicePixelRatio||1);
+  const vw=innerWidth,vh=innerHeight;scale=Math.min(vw/W,vh/HH);dpr=LITE?1:Math.min(2,devicePixelRatio||1);
   cv.style.width=W*scale+'px';cv.style.height=HH*scale+'px';cv.width=W*scale*dpr|0;cv.height=HH*scale*dpr|0;
 }
 addEventListener('resize',fit);fit();
@@ -1253,11 +1253,11 @@ function midCandy(b,r){
   for(const [x,R0,c] of gd)wr(xx=>{b.fillStyle=c;b.beginPath();b.ellipse(xx,FLOOR,R0,R0*1.2,0,Math.PI,0);b.fill();b.fillStyle='rgba(255,255,255,.4)';b.beginPath();b.arc(xx-R0*.3,FLOOR-R0*.7,R0*.18,0,7);b.fill()})(x);
 }
 // 飄浮粒子（照時間算位置，不用存狀態）
-const PSEED=[...Array(80)].map((_,i)=>{const r=mulberry(1000+i);return[r(),r(),r(),r()]});
+const PSEED=[...Array(80)].map((_,i)=>{const r=mulberry(1000+i);return[r(),r(),r(),r()]});const PSEEDL=PSEED.filter((_,i)=>i%2===0);
 const md=(v,m)=>((v%m)+m)%m;
 function drawParticles(th){
   const t=S?S.t:performance.now()/1000,cam=S?S.cam:0,k=THEMES[th].part;ctx.save();
-  for(const [a,b,c,d] of PSEED){let x,y,s=1.5+c*2.5,col,al=1;
+  for(const [a,b,c,d] of (LITE?PSEEDL:PSEED)){let x,y,s=1.5+c*2.5,col,al=1;
     if(k==='snow'){x=a*W+Math.sin(t*(.5+c)+d*9)*24-cam*.6;y=b*HH+t*(40+c*60);col='#f4fbff';al=.75}
     else if(k==='rain'){x=a*W-cam*.6-t*160;y=b*HH+t*(800+c*300);ctx.strokeStyle='rgba(190,205,255,.35)';ctx.lineWidth=1.5;x=md(x,W+40)-20;y=md(y,HH+40)-20;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+20);ctx.stroke();continue}
     else if(k==='ember'){x=a*W+Math.sin(t*(1+c)+d*9)*16-cam*.5;y=b*HH-t*(50+c*70);col=c<.5?'#ff7a2f':'#ffc14d';al=.85}
@@ -1854,7 +1854,7 @@ function doSwap(c){const st=standings(),i=st.indexOf(c),o=i>0?st[i-1]:null;if(!o
 // 12/08 v033 招式特效：每個星座一種專屬粒子＋星座符號閃現（只是畫面，不影響比賽結果）；粒子用世界座標，最多 260 顆
 let SKT=[],FXM=1;const SKFX_MAX=260,GLYPH='\uFE0E';
 function rnd(a,b){return a+Math.random()*(b-a)}
-function fxP(o){if(!S.fxp)S.fxp=[];if(S.fxp.length>=SKFX_MAX)return;const p=Object.assign({vx:0,vy:0,g:0,t:.6,s:6,k:'dot',col:'#fff',rot:Math.random()*6,vr:0,del:0},o);p.d=p.t;if(p.k!=='beam'&&p.k!=='flash'){p.s*=FXM;p.vx*=Math.sqrt(FXM);p.vy*=Math.sqrt(FXM)}S.fxp.push(p)}
+function fxP(o){if(!S.fxp)S.fxp=[];if(S.fxp.length>=(LITE?90:SKFX_MAX))return;const p=Object.assign({vx:0,vy:0,g:0,t:.6,s:6,k:'dot',col:'#fff',rot:Math.random()*6,vr:0,del:0},o);p.d=p.t;if(p.k!=='beam'&&p.k!=='flash'){p.s*=FXM;p.vx*=Math.sqrt(FXM);p.vy*=Math.sqrt(FXM)}S.fxp.push(p)}
 function nearCam(x){return Math.abs(x-S.cam-W/2)<W*.75}
 function skillFx(c,si){if(!nearCam(c.x))return;const col=sgCol(si),fy=c.y+H,cy=c.y-H*.3;if(!S.glyphs)S.glyphs=[];S.glyphs.push({x:c.x,y:c.y-H*2.2,t:.75,d:.75,si,me:c.me});
   // 玩家自己的招式特效放大 1.5 倍＋身後一圈星座色閃光，才看得出來（12/08 錄對照片時發現太小）
@@ -2319,7 +2319,7 @@ function tick(dt){
       // 時間到還沒到終點：照跑到的距離排名
       const left=S.chars.filter(c=>!c.finished).sort((a,b)=>b.x-a.x);let r=S.finishedCount+1,prev=null;
       left.forEach((c,i)=>{if(prev&&Math.round(prev.x)===Math.round(c.x))c.rank=prev.rank;else c.rank=S.finishedCount+i+1;prev=c;c.dnf=true});
-      S.phase='over';S.overT=0;S.over=true;
+      S.phase='over';S.overT=0;S.over=true;typeof perfEnd==='function'&&perfEnd();
       if(S.player.dnf)onPlayerFinish();
     }
     if(S.phase==='over'){S.overT+=dt;if(S.overT>1.6&&!S.resultShown){S.resultShown=true;showResult()}}
@@ -2391,7 +2391,7 @@ function draw(){
   for(const c of order)if(c.x>vx0&&c.x<vx1&&c.fallT<=0&&c.h>elevAt(c.x)-30)drawName(c);
   if(S.tut&&!S.tut.fin)drawTutArrow(T);
   const popBox=[];
-  for(const p of S.pops){if(p.x<vx0||p.x>vx1)continue;if(!p.me&&p.txt.indexOf('名')<0)ctx.globalAlpha=Math.min(.7,p.t*2);else ctx.globalAlpha=Math.min(1,p.t*2);ctx.font=`${p.me?900:700} ${(p.me?30:20)*(FZC||1)}px `+fontSans();ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#0f0c24';let y=p.y-(1-p.t)*40;const pw=ctx.measureText(p.txt).width,ph=p.me?32:24;for(let k=0;k<6;k++){const hit=popBox.find(q=>Math.abs(q[0]-p.x)<(q[2]+pw)/2&&Math.abs(q[1]-y)<(q[3]+ph)/2);if(!hit)break;y=hit[1]-(hit[3]+ph)/2-2}popBox.push([p.x,y,pw,ph]);ctx.strokeText(p.txt,p.x,y);ctx.fillStyle=p.me?'#ffb020':'#e6defc';ctx.fillText(p.txt,p.x,y);ctx.globalAlpha=1}
+  for(const p of S.pops){if(p.x<vx0||p.x>vx1)continue;if(!p.me&&p.txt.indexOf('名')<0)ctx.globalAlpha=Math.min(.7,p.t*2);else ctx.globalAlpha=Math.min(1,p.t*2);ctx.font=`${p.me?900:700} ${p.me?mfz(30,18,1):mfz(20,14,1)}px `+fontSans();ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#0f0c24';let y=p.y-(1-p.t)*40;const pw=ctx.measureText(p.txt).width,ph=(p.me?32:24)*mfz(20,14,1)/20;for(let k=0;k<6;k++){const hit=popBox.find(q=>Math.abs(q[0]-p.x)<(q[2]+pw)/2&&Math.abs(q[1]-y)<(q[3]+ph)/2);if(!hit)break;y=hit[1]-(hit[3]+ph)/2-2}popBox.push([p.x,y,pw,ph]);ctx.strokeText(p.txt,p.x,y);ctx.fillStyle=p.me?'#ffb020':'#e6defc';ctx.fillText(p.txt,p.x,y);ctx.globalAlpha=1}
   ctx.restore();
   ctx.setTransform(k,0,0,k,0,0); // 12/08 v035：震動只晃場景，名次、分數、提示這些介面不跟著晃
   drawParticles(curTheme());ctx.drawImage(VIG,0,0);
@@ -2541,11 +2541,11 @@ function drawConv(cv,T){
   zoneLabel(x0,cv.name+'：綠色往前送、紅色往後拉');
 }
 // 區域說明：放在角色頭上更高的地方，深色底框，免得跟名字疊在一起
-function zoneLabel(x,txt){if(WATCH)return;ctx.font='900 24px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(txt).width,y=RTOP-118,L=S.cam+12;if(x<L)x=Math.min(L,x+w+24);ctx.fillStyle='rgba(15,12,36,.78)';rr(ctx,x+2,y-28,w+24,38,19);ctx.fill();ctx.strokeStyle='rgba(242,193,78,.55)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f6efe0';ctx.fillText(txt,x+14,y)}
+function zoneLabel(x,txt){if(WATCH)return;ctx.font='900 '+mfz(24,15)+'px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(txt).width,y=RTOP-118,L=S.cam+12;if(x<L)x=Math.min(L,x+w+24);ctx.fillStyle='rgba(15,12,36,.78)';rr(ctx,x+2,y-28,w+24,38,19);ctx.fill();ctx.strokeStyle='rgba(242,193,78,.55)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f6efe0';ctx.fillText(txt,x+14,y)}
 function drawMazeFloor(M,T){const TT=THEMES[themeAtX(M.x0+10)];
   // 地上淡淡的格線＋入口、出口的箭頭
   ctx.strokeStyle=hexA(TT.rim,.16);ctx.lineWidth=1.5;for(let j=0;j<TROWS;j++){const y=feetY((j+.5)*TD);ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(M.x0,y);ctx.lineTo(M.x1,y);ctx.stroke()}ctx.setLineDash([]);
-  for(const [x,txt] of [[M.x0-70,'入口'],[M.x1+14,'出口']]){ctx.fillStyle=hexA(TT.rim,.85);ctx.font='900 22px '+fontSans();ctx.textAlign='left';ctx.fillText(txt,x,feetY(0)-14)}
+  for(const [x,txt] of [[M.x0-70,'入口'],[M.x1+14,'出口']]){ctx.fillStyle=hexA(TT.rim,.85);ctx.font='900 '+mfz(22,14)+'px '+fontSans();ctx.textAlign='left';ctx.fillText(txt,x,feetY(0)-14)}
   zoneLabel(M.x0+10,M.doors.length?'閘門迷宮：綠燈才過得去':'迷宮：牆跳不過，換排繞路')}
 function drawWall(w,TT){const y0=feetY(w.z0),y1=feetY(w.z1),x=w.x0,wd=w.x1-w.x0,top=MWALL_H;
   // 能量牆：實心矮牆＋往上發光的光幕（看得出跳不過，也不會擋住後面的人）
@@ -2703,15 +2703,15 @@ function drawRing(r){const k=Math.max(0,Math.min(1,1-r.t/(r.d||(r.big?.55:.5))))
 function drawName(c){
   ctx.textAlign='center';
   if(c.me){
-    const y=c.y-H-58+Math.sin(S.t*5)*3;ctx.font=`900 ${24*(FZC||1)}px `+fontSans();
-    const lb=S.p2?c.pn+'P':'你',bc=c.pn===2?'#7ef0ff':'#f2c14e';const w=ctx.measureText(lb).width+26;ctx.fillStyle=bc;rr(ctx,c.x-w/2,y-22,w,30,15);ctx.fill();
+    const y=c.y-H-58+Math.sin(S.t*5)*3,fs=mfz(24,16,1),r=fs/24/(FZC||1);ctx.font=`900 ${fs}px `+fontSans();
+    const lb=S.p2?c.pn+'P':'你',bc=c.pn===2?'#7ef0ff':'#f2c14e';const w=ctx.measureText(lb).width+26*r,bh=30*r*(FZC||1);ctx.fillStyle=bc;rr(ctx,c.x-w/2,y+8-bh,w,bh,bh/2);ctx.fill();
     ctx.beginPath();ctx.moveTo(c.x-8,y+8);ctx.lineTo(c.x+8,y+8);ctx.lineTo(c.x,y+17);ctx.fill();
-    ctx.fillStyle=INK;ctx.fillText(lb,c.x,y+1);
+    ctx.fillStyle=INK;ctx.fillText(lb,c.x,y+8-bh*.233);
   }else{
     if(S.chars.some(o=>o!==c&&!o.me&&o.si<c.si&&Math.abs(o.x-c.x)<34&&Math.abs(o.y-c.y)<30))return;
-    const nm=c.dummy?(LANG==='en'?'Partner · '+T(SIGNS[c.si][1]):'陪練・'+SIGNS[c.si][1]):SIGNS[c.si][1];ctx.font=`700 ${20*(FZC||1)}px `+fontSans();ctx.lineWidth=5;ctx.strokeStyle='rgba(15,12,36,.85)';ctx.strokeText(nm,c.x,c.y-H-34);ctx.fillStyle=c.dummy?'#ffd66b':'#e6defc';ctx.fillText(nm,c.x,c.y-H-34)}
+    const nm=c.dummy?(LANG==='en'?'Partner · '+T(SIGNS[c.si][1]):'陪練・'+SIGNS[c.si][1]):SIGNS[c.si][1];ctx.font=`700 ${mfz(20,15,1)}px `+fontSans();ctx.lineWidth=5;ctx.strokeStyle='rgba(15,12,36,.85)';ctx.strokeText(nm,c.x,c.y-H-34);ctx.fillStyle=c.dummy?'#ffd66b':'#e6defc';ctx.fillText(nm,c.x,c.y-H-34)}
 }
-function drawSkillPill(p,x,y0,kn,right){const sk=SKILLS[p.si],ready=p.sk<=0,tx=ready?(INSRC==="touch"?`★ ${sk[0]}`:`${kn}  ${sk[0]}`):`${sk[0]} ${p.sk.toFixed(1)}`;ctx.font='900 22px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(tx).width+26;if(right)x-=w;
+function drawSkillPill(p,x,y0,kn,right){const sk=SKILLS[p.si],ready=p.sk<=0,tx=ready?(INSRC==="touch"?`★ ${sk[0]}`:`${kn}  ${sk[0]}`):`${sk[0]} ${p.sk.toFixed(1)}`;ctx.font='900 '+mfz(22,15)+'px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(tx).width+26;if(right)x-=w;
   ctx.fillStyle=ready?sgCol(p.si):'rgba(15,12,36,.8)';rr(ctx,x,y0,w,34,17);ctx.fill();ctx.strokeStyle=ready?'#f6efe0':'rgba(242,193,78,.35)';ctx.lineWidth=2;ctx.stroke();
   if(!ready){ctx.fillStyle='rgba(242,193,78,.25)';rr(ctx,x,y0,w*(1-p.sk/sk[2]),34,17);ctx.fill()}ctx.fillStyle=ready?'#fff':'#cfc4e8';ctx.fillText(tx,x+13,y0+25)}
 function drawDuoHUD(){
@@ -2725,11 +2725,11 @@ function drawDuoHUD(){
   const bx=380,bw=560,by=46;
   ctx.fillStyle='rgba(242,193,78,.16)';rr(ctx,bx,by-5,bw,10,5);ctx.fill();
   SECTIONS.forEach(s=>{if(s.x<=0)return;const x=bx+bw*(s.x-START_X)/(FINISH_X-START_X);ctx.fillStyle='rgba(242,193,78,.45)';ctx.fillRect(x-1,by-9,2,18)});
-  ctx.fillStyle='#f2c14e';ctx.font='900 18px '+fontSans();ctx.textAlign='center';ctx.fillText('終點',bx+bw,by+32);
+  ctx.fillStyle='#f2c14e';ctx.font='900 '+mfz(18,13)+'px '+fontSans();ctx.textAlign='center';ctx.fillText('終點',bx+bw,by+32);
   const prog=c=>Math.max(0,Math.min(1,(c.x-START_X)/(FINISH_X-START_X)));
   for(const c of S.chars){if(c.me)continue;const sp=sprite(c.si,false,1);const x=bx+bw*prog(c);ctx.drawImage(sp,x-15,by-26,30,30*sp.height/sp.width)}
   for(const q of humans()){const sp=sprite(q.si,false,1);const x=bx+bw*prog(q);ctx.strokeStyle=q.pn===2?'#7ef0ff':'#f2c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,by+2,22,0,7);ctx.stroke();ctx.drawImage(sp,x-20,by-33,40,40*sp.height/sp.width)}
-  ctx.textAlign='center';ctx.font='700 20px '+fontSans();ctx.fillStyle='#cfc4e8';ctx.fillText(`${raceTag()}・${COURSE.name}　${S.race.toFixed(1)} 秒`,bx+bw/2,by+40);
+  ctx.textAlign='center';ctx.font='700 '+mfz(20,14)+'px '+fontSans();ctx.fillStyle='#cfc4e8';ctx.fillText(`${raceTag()}・${COURSE.name}　${S.race.toFixed(1)} 秒`,bx+bw/2,by+40);
   if(S.phase==='count'){const n=Math.ceil(3-S.pt);ctx.textAlign='center';ctx.font='900 56px '+fontSerif();ctx.lineWidth=9;ctx.strokeStyle='#0f0c24';const rt=`${raceTag()}　${COURSE.name}`;ctx.strokeText(rt,W/2,250);ctx.fillStyle='#f6efe0';ctx.fillText(rt,W/2,250);
     ctx.font='900 160px '+fontSerif();ctx.lineWidth=12;ctx.strokeText(String(n),W/2,420);ctx.fillStyle='#f2c14e';ctx.fillText(String(n),W/2,420);
     ctx.font='700 22px '+fontSans();ctx.fillStyle='#f6efe0';ctx.lineWidth=5;for(const [i,t] of[[0,'1P：W A S D 移動・F 跳・G 出拳・R 丟星星・T 招式'],[1,'2P：方向鍵移動・K 跳・L 出拳・J 丟星星・I 招式']]){ctx.strokeText(t,W/2,480+i*34);ctx.fillText(t,W/2,480+i*34)}}
@@ -2743,11 +2743,11 @@ function drawHUD(){
   if(WATCH){if(S.phase!=='count'&&!window.__noHud)drawLive()}else{
   // 左上：名次
   ctx.textAlign='left';ctx.font='900 64px '+fontSerif();ctx.lineWidth=8;ctx.strokeStyle='#0f0c24';const ptxt=`第 ${place} 名`;ctx.strokeText(ptxt,36,82);ctx.fillStyle=place===1?'#f2c14e':'#f6efe0';ctx.fillText(ptxt,36,82);
-  ctx.font='700 22px '+fontSans();ctx.fillStyle='#cfc4e8';const si2=sectionAt(p.x),sec=SECTIONS[si2];ctx.fillText(`${raceTag()}・第 ${sec.lvl} 關 ${THEMES[sec.th].name}・${sec.name}${sec.name==='起跑'||sec.name==='終點'?'':'區'}　${S.race.toFixed(1)} 秒`,40,116);
-  {ctx.font='900 30px '+fontSans();ctx.lineWidth=6;ctx.strokeStyle='#0f0c24';const tx=`★ ${p.score} 分`;ctx.strokeText(tx,40,156);ctx.fillStyle='#ffd66b';ctx.fillText(tx,40,156);if(p.item){const w=ctx.measureText(tx).width;ctx.font='700 20px '+fontSans();ctx.fillStyle='#f6efe0';ctx.fillText(LANG==='en'?'Holding a star: press '+ctlName('throw'):'手上有星星：按 '+ctlName('throw')+' 丟',56+w,154)}}
-  {const fx=[['fxSpeed','加速','#ffd66b'],['fxShield','無敵','#7ef0ff'],['fxSuper','超級跳','#7cf2a0']].filter(f=>p[f[0]]>0);let x=40;ctx.font='900 24px '+fontSans();ctx.textAlign='left';
+  ctx.font='700 '+mfz(22,14)+'px '+fontSans();ctx.fillStyle='#cfc4e8';const si2=sectionAt(p.x),sec=SECTIONS[si2];ctx.fillText(`${raceTag()}・第 ${sec.lvl} 關 ${THEMES[sec.th].name}・${sec.name}${sec.name==='起跑'||sec.name==='終點'?'':'區'}　${S.race.toFixed(1)} 秒`,40,116);
+  {ctx.font='900 30px '+fontSans();ctx.lineWidth=6;ctx.strokeStyle='#0f0c24';const tx=`★ ${p.score} 分`;ctx.strokeText(tx,40,156);ctx.fillStyle='#ffd66b';ctx.fillText(tx,40,156);if(p.item){const w=ctx.measureText(tx).width;ctx.font='700 '+mfz(20,14)+'px '+fontSans();ctx.fillStyle='#f6efe0';ctx.fillText(LANG==='en'?'Holding a star: press '+ctlName('throw'):'手上有星星：按 '+ctlName('throw')+' 丟',56+w,154)}}
+  {const fx=[['fxSpeed','加速','#ffd66b'],['fxShield','無敵','#7ef0ff'],['fxSuper','超級跳','#7cf2a0']].filter(f=>p[f[0]]>0);let x=40;ctx.font='900 '+mfz(24,15)+'px '+fontSans();ctx.textAlign='left';
     for(const [k,n,col] of fx){const tx=`${n} ${p[k].toFixed(1)} 秒`,w=ctx.measureText(tx).width+28;ctx.fillStyle='rgba(15,12,36,.8)';rr(ctx,x,170,w,36,18);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=col;ctx.fillText(tx,x+14,197);x+=w+10}}
-  {const sk=SKILLS[p.si],ready=p.sk<=0,kn=ctlName('skill'),tx=ready?(INSRC==="touch"?`★ ${sk[0]}`:`${kn}  ${sk[0]}`):`${sk[0]} ${p.sk.toFixed(1)}`;ctx.font='900 24px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(tx).width+28,y0=p.fxSpeed>0||p.fxShield>0||p.fxSuper>0?216:170;
+  {const sk=SKILLS[p.si],ready=p.sk<=0,kn=ctlName('skill'),tx=ready?(INSRC==="touch"?`★ ${sk[0]}`:`${kn}  ${sk[0]}`):`${sk[0]} ${p.sk.toFixed(1)}`;ctx.font='900 '+mfz(24,15)+'px '+fontSans();ctx.textAlign='left';const w=ctx.measureText(tx).width+28,y0=p.fxSpeed>0||p.fxShield>0||p.fxSuper>0?216:170;
     ctx.fillStyle=ready?sgCol(p.si):'rgba(15,12,36,.8)';rr(ctx,40,y0,w,36,18);ctx.fill();ctx.strokeStyle=ready?'#f6efe0':'rgba(242,193,78,.35)';ctx.lineWidth=2;ctx.stroke();
     if(!ready){ctx.fillStyle='rgba(242,193,78,.25)';rr(ctx,40,y0,w*(1-p.sk/sk[2]),36,18);ctx.fill()}ctx.fillStyle=ready?'#fff':'#cfc4e8';ctx.fillText(tx,54,y0+27);
     const tb=document.querySelector('.tb.sk');if(tb&&tb.classList.contains('cd')===ready)tb.classList.toggle('cd',!ready)}
@@ -2758,7 +2758,7 @@ function drawHUD(){
   const bx=380,bw=780,by=46;
   ctx.fillStyle='rgba(242,193,78,.16)';rr(ctx,bx,by-5,bw,10,5);ctx.fill();
   SECTIONS.forEach(s=>{if(s.x<=0)return;const x=bx+bw*(s.x-START_X)/(FINISH_X-START_X);ctx.fillStyle='rgba(242,193,78,.45)';ctx.fillRect(x-1,by-9,2,18)});
-  ctx.fillStyle='#f2c14e';ctx.font='900 18px '+fontSans();ctx.textAlign='center';ctx.fillText('終點',bx+bw,by+32);
+  ctx.fillStyle='#f2c14e';ctx.font='900 '+mfz(18,13)+'px '+fontSans();ctx.textAlign='center';ctx.fillText('終點',bx+bw,by+32);
   const prog=c=>Math.max(0,Math.min(1,(c.x-START_X)/(FINISH_X-START_X)));
   for(const c of S.chars){if(c.me)continue;const sp=sprite(c.si,false,1);const x=bx+bw*prog(c);ctx.drawImage(sp,x-15,by-26,30,30*sp.height/sp.width)}
   {const sp=sprite(p.si,false,1);const x=bx+bw*prog(p);ctx.strokeStyle='#f2c14e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,by+2,22,0,7);ctx.stroke();ctx.drawImage(sp,x-20,by-33,40,40*sp.height/sp.width)}
@@ -3126,7 +3126,7 @@ function pollPads(){if(!navigator.getGamepads)return;const ps=[...navigator.getG
     for(const k in st){if(st[k]!==!!pv[k]){if(st[k]){if(k==='jump')I.buf=.14;if(k==='atk')I.abuf=.14;if(k==='throw')I.tbuf=.14;if(k==='skill')I.sbuf=.14}I[k]=st[k]}}
     if(B(9)&&!pv.start&&S&&!S.over)setPause(!S.paused);st.start=B(9);padUI(i,st,B,pv);if(g.buttons.some(x=>x&&x.pressed)||Math.abs(ax)>.45||Math.abs(ay)>.45)INSRC='pad';PADPREV[i]=st})}
 function loop(now){
-  pollPads();
+  pollPads();typeof perfTick==='function'&&perfTick(now);
   const el=Math.min(.1,(now-last)/1000);last=now;
   if(S&&!S.paused){acc+=el*S.speed;let n=0;while(acc>=1/60&&n<16){tick(1/60);acc-=1/60;n++}if(n>=16)acc=0}
   bgmTick();draw();requestAnimationFrame(loop);
@@ -3246,6 +3246,32 @@ var FZV={n:1,l:1.15,xl:1.3},FZC;
 function applyFz(){const m=FZV[SAVE.fz]?SAVE.fz:'n';FZC=FZV[m];const de=document.documentElement;de.style.setProperty('--fz',FZC);de.style.setProperty('--fzr',innerHeight<560?Math.min(FZC,1.1):1);document.querySelectorAll('.useg button[data-fz]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fz===m))}
 document.querySelectorAll('.useg button[data-fz]').forEach(b=>b.onclick=()=>{SAVE.fz=b.dataset.fz;saveNow();applyFz();if(typeof placeZone==='function')placeZone()});applyFz();addEventListener('resize',applyFz);
 document.querySelectorAll('.useg button[data-shk]').forEach(b=>b.onclick=()=>{SAVE.shk=b.dataset.shk;saveNow();applyShk();if(S&&b.dataset.shk!=='off')S.shake=Math.max(S.shake||0,7)});applyShk();
+/*V039 perf*/
+// 12/10 v039：比賽字在手機上的最小字級（螢幕上的 px）；縮放 1 倍以上（電腦）和觀戰模式不變
+function mfz(px,min,z){const f=z?(FZC||1):1;if(WATCH||scale>=1)return px*f;return Math.min(px*1.7,Math.max(px,min/scale))*f}
+// 12/10 v039：幀率紀錄＋特效 自動／完整／省電（省電＝解析度 1 倍、背景粒子減半、招式粒子上限 90；不影響比賽結果）
+var LITE=false,PF=null;const FPSQ=/[?&]fps\b/.test(location.search);
+function fxMode(){return WATCH?'full':(SAVE.fx||'auto')}
+function applyFx(){const m=fxMode(),was=LITE;LITE=m==='lite'||(m==='auto'&&!!SAVE.fxLow);if(was!==LITE)fit();
+  document.querySelectorAll('.useg button[data-fx]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===m));fxInfo()}
+function fxInfo(){const L=(SAVE.perf||[])[0],en=LANG==='en';let t='';
+  if(L)t=en?`Last race: ${L.fps} fps avg · ${L.jank} stutters`:`上一場：平均 ${L.fps} 幀・卡頓 ${L.jank} 次`;
+  if(fxMode()==='auto'&&SAVE.fxLow)t+=(t?(en?' · ':'・'):'')+(en?'switched to Lite automatically':'已自動切省電');
+  document.querySelectorAll('.fxinfo').forEach(e=>e.textContent=t)}
+function perfTick(now){if(WATCH)return;const on=S&&!S.paused&&!S.over&&!S.preview&&S.phase==='race'&&!document.hidden;
+  if(!on){if(PF)PF.last=0;return}
+  if(!PF||PF.S!==S)PF={S,last:0,n:0,sum:0,jank:0,win:[],ws:0,low:0,auto:0};
+  if(PF.last){const dt=now-PF.last;if(dt<1000){PF.n++;PF.sum+=dt;if(dt>50)PF.jank++;PF.win.push(dt);PF.ws+=dt;if(PF.win.length>60)PF.ws-=PF.win.shift();
+    if(FPSQ&&PF.n%15===0){let d=document.getElementById('fpsq');if(!d){d=document.createElement('div');d.id='fpsq';document.body.appendChild(d)}d.textContent=Math.round(1000*PF.win.length/PF.ws)+' fps'+(LITE?' · lite':'')}
+    if(fxMode()==='auto'&&!LITE&&PF.win.length>=10&&PF.sum>4000){if(PF.ws/PF.win.length>1000/45)PF.low+=dt;else PF.low=0;
+      if(PF.low>3000){SAVE.fxLow=1;PF.auto=1;saveNow();applyFx()}}}}
+  PF.last=now}
+function perfEnd(){if(WATCH||TEST||!PF||PF.S!==S||PF.sum<3000){PF=null;return}const fps=Math.round(1000/(PF.sum/PF.n));
+  SAVE.perf=[{fps,jank:PF.jank,lite:LITE?1:0,auto:PF.auto,w:innerWidth,h:innerHeight,dpr:Math.round((devicePixelRatio||1)*100)/100,d:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)}].concat(SAVE.perf||[]).slice(0,10);
+  PF=null;saveNow();fxInfo()}
+document.querySelectorAll('.useg button[data-fx]').forEach(b=>b.onclick=()=>{SAVE.fx=b.dataset.fx;if(b.dataset.fx!=='auto')SAVE.fxLow=0;saveNow();applyFx()});applyFx();
+window.__perf={get LITE(){return LITE},get dpr(){return dpr},get scale(){return scale},mfz,fxMode,setPause};
+
 // 12/08 v035 #49：切到背景（手機鎖屏、切 App、切分頁）時比賽自動暫停；觀戰模式、測試、已暫停、比賽結束不動
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!WATCH&&!TEST&&!S.paused&&(S.phase==='race'||S.phase==='count'))setPause(true)});
 // 觸控鍵位置可拖移（12/07 v027）：操作設定按「調整按鍵位置」，方向鍵整組＋四顆動作鍵可各自拖，位置以畫面比例存
