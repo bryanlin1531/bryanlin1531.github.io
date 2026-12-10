@@ -71,8 +71,8 @@
       <h2 class="serif">用法：複製，貼給你的 AI</h2>
       <div class="steps"><span>1　按複製指令</span><span>2　開「100 個 AI 顧客」前整段貼上</span><span>3　先跑 20，值得再補到 100</span></div>
       <ul class="use">
-        <li>開「100 個 AI 顧客」這類工具前，先把下面這段貼給它。</li>
-        <li>看它回報的 20 人「不買理由」——沒用，就省下後面 80 次；有用，再往下跑。</li>
+        <li>其實不用裝任何外部「100 顧客」工具——直接在 Claude 對話裡貼這段、請它模擬就行（完整做法見下一段）。</li>
+        <li>看它回報的 20 人「不領理由」——沒用，就省下後面 80 次；有用，再往下跑。</li>
         <li>要跑滿 100 再喊它補，不用一開始就全開。</li>
       </ul>
       <button class="copy" id="copyBtn" type="button">📋 複製指令</button>
@@ -83,6 +83,33 @@
 
 開始前先告訴我：跑 20 個大概會用掉幾次對話，讓我心裡有數。</pre>
       <p class="sub" style="margin:14px 0 0">想要離線版：<a class="dl" href="指令.md" download>⬇ 下載指令（.md）</a></p>
+    </section>
+    <section>
+      <h2><span class="n serif">跑</span>怎麼在 Claude 從零跑一遍</h2>
+      <p class="sub">不用裝任何外部「100 顧客」工具——這一輪我就是直接在自己的 Claude 對話裡，請它模擬 100 個顧客跑完的。你照這五步也能跑自己的東西：</p>
+      <ol class="check">
+        <li><span class="st">1</span><b>先寫好你的「推銷詞」</b><span class="tip">用一段話（約 100–150 字）講清楚你要測的東西：是什麼、給誰、對方做什麼就能拿到。這段就是 100 個顧客會聽到的同一段話。</span></li>
+        <li><span class="st">2</span><b>開一個 Claude 對話，先貼「先算再開跑」，再貼下面的生成指令</b><span class="tip">上面那段「先算再開跑」先貼（它會先幫你算次數），接著貼下面這段生成指令，連同你的推銷詞。</span></li>
+        <li><span class="st">3</span><b>先只生成 20 個「不同人設」</b><span class="tip">每個顧客的職業、動機、顧慮都不一樣，各自讀你的推銷詞，給「領取／不領取」＋一句真實理由。</span></li>
+        <li><span class="st">4</span><b>叫它把「不領取理由」歸類</b><span class="tip">哪幾種反對最常出現、各佔幾成——這份歸類才是最有用的產出。</span></li>
+        <li><span class="st">5</span><b>值得，才補到 100</b><span class="tip">20 人的理由若有用、值得深入，再叫它補到 100 個做完整版；沒用就省下後面 80 次。</span></li>
+      </ol>
+      <p class="sub" style="margin:16px 0 6px"><b>把這段生成指令也複製去用（換成你的推銷詞）：</b></p>
+      <button class="copy" id="copyBtn2" type="button">📋 複製生成指令</button>
+      <pre id="aiPrompt2">我要測一個東西，請你幫我模擬「AI 顧客」，先別一次跑滿 100。
+
+【我的推銷詞】（換成你要測的那段，約 100–150 字）：
+（在這裡貼上你的推銷詞）
+
+請照這樣做：
+1. 先生成 20 個「不同人設」的目標顧客，職業、動機、顧慮都要不一樣。
+2. 每個人設讀完我上面的推銷詞，只給我兩件事：「領取／不領取」＋一句真實理由。
+3. 把「不領取」的理由分類，告訴我哪一種反對最常出現、各佔幾成。
+4. 先跑這 20 個就停下來，等我看完再決定要不要補到 100。
+
+開始前先告訴我：生這 20 個大概會用掉幾次對話。</pre>
+      <p class="sub" style="margin:14px 0 0">離線版：<a class="dl" href="指令.md" download>⬇ 下載「先算再開跑」指令（.md）</a></p>
+      <div class="note"><b>推銷詞長這樣（我這一輪實際用的）：</b>免費「AI 學習助手入門包」：一套帶你把 Claude 設定成 AI 學習助手的免費課。裝好後，把任何收藏的 AI 教學影片／文章網址丟給它，它會對照你手上的工作，告訴你哪些已經會了、哪一個值得拿去做。免費，追蹤 ＠bryanlin_531＋私訊「入門包」就送。你把這段換成你自己要測的東西就好。</div>
     </section>
     <section>
       <h2><span class="n serif">100</span>這一輪我親自跑完學到什麼</h2>
@@ -110,6 +137,6 @@
     <footer>喜歡這套「先算再開跑」就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
   </div>
 <script>
-  (function(){var b=document.getElementById('copyBtn');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('aiPrompt').textContent;function d(){b.textContent='✓ 已複製，去貼給你的 AI';setTimeout(function(){b.textContent='📋 複製指令';},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});})();
+  (function(){var pairs=[['copyBtn','aiPrompt'],['copyBtn2','aiPrompt2']];pairs.forEach(function(p){var b=document.getElementById(p[0]);var src=document.getElementById(p[1]);if(!b||!src)return;var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給你的 AI';setTimeout(function(){b.textContent=label;},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});});})();
 </script>
 </body></html>
