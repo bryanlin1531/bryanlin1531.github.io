@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 做你家的狗短片｜完整四步做法｜Bryan</title>
+<meta name="description" content="一支 AI 狗狗短片，其實分四步：解析參考片 → 生成你家狗的圖 → 灰模擺走位 → 丟進 Higgsfield 生成。多數人只給你看最後一步，這頁把前三步也拆給你，附我實際用的英文提示詞。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(18px,2.4vw,22px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  .hero img{display:block;width:100%;max-width:420px;margin:24px auto 0;border-radius:18px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  p.body{margin:0 0 14px}
+  .shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin:4px 0 14px}
+  .cap{color:var(--sub);font-size:14px;margin:-8px 0 14px;text-align:center}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.1;margin:2px 0}
+  .ledger{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+  .ledger div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+  .ledger div b{display:block;font-size:26px;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.2}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:13.5px;line-height:1.65;margin:0 0 8px;max-height:260px;overflow:auto}
+  .copy{font:inherit;font-size:15px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:12px;padding:11px 22px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .pwrap{margin:8px 0 2px}
+  .ptitle{font-weight:900;margin:14px 0 6px;font-size:16px}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:14px;margin-top:8px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  .disc{color:var(--band-sub);font-size:13.5px;margin:16px auto 0;max-width:34em;line-height:1.55}
+  .how{list-style:none;counter-reset:h;padding:0;margin:8px 0 14px}
+  .how li{position:relative;padding:11px 0 11px 42px;border-top:1px solid var(--line);font-size:15.5px}
+  .how li:first-child{border-top:none}
+  .how li::before{counter-increment:h;content:counter(h);position:absolute;left:0;top:11px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .how b{color:var(--ink)}.how .tip{color:var(--sub);font-size:14px;display:block;margin-top:2px}
+  .eg{background:var(--gold-soft);border-radius:12px;padding:13px 16px;margin:10px 0 2px;font-size:14.5px;line-height:1.6}
+  .eg b{color:var(--ink)}
+  .dls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px}
+  .dls a{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--gold-deep);font-weight:800;font-size:14.5px}
+  .dls a span{display:block;color:var(--sub);font-weight:400;font-size:12.5px;margin-top:3px}
+  @media(max-width:520px){.dls,.ledger{grid-template-columns:1fr}}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">用 AI 做你家的狗</p>
+    <h1 class="serif">一支狗狗短片，<em>其實分四步</em></h1>
+    <p class="lead">我用 AI 復刻了我姊的狗，做成一支他走水坑、藏磚頭報復的短片。工具是 Higgsfield，但真正讓每個鏡頭都穩的，是前面三步——多數人只給你看最後一步，這頁我把四步全拆給你，連實際用的英文提示詞都附上。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+    <img src="img/hero.jpg" alt="AI 生成的美國惡霸犬，戴白方巾、穿海軍藍短褲，雨後路邊">
+  </div></div>
+  <div class="wrap">
+
+    <section>
+      <h2 class="serif">先說結論：慢的是前三步</h2>
+      <p class="body">大家看到的是最後那支成片，很容易以為「丟一句提示詞就生出來」。其實不是。真正花時間、也決定鏡頭穩不穩的，是生成之前的三步：解析、狗圖、灰模。前面做足，最後一步才會一次就穩，不用一直重生、燒點數。</p>
+      <p class="body">下面就照我實際的順序走一遍。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">1</span>解析一支參考片</h2>
+      <p class="sub">看懂別人的鏡頭，再開始做自己的。</p>
+      <img class="shot" src="img/step1_ref.jpg" alt="把參考片逐格拆開，看鏡頭與節奏">
+      <p class="body">先找一支你喜歡的狗狗短片，把它逐格拆開：鏡頭怎麼走（推、拉、跟）、笑點（梗）在哪、每一段多長、節奏多快。這一步不做，後面的走位和分鏡都是用猜的。</p>
+      <p class="body">我把參考片拆成一格一格，標出每個鏡頭的運鏡和時間點，當成後面灰模的藍圖。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">2</span>生成你家狗的圖</h2>
+      <p class="sub">先把角色鎖死，之後每一鏡才長得一樣。</p>
+      <img class="shot" src="img/step2_4views.jpg" alt="同一隻狗的正面、側面、背面、臉部特寫四視圖">
+      <p class="body">把你家的狗變成一個固定的 AI 角色：正面、側面、背面、臉部特寫，一次生成四視圖，把長相、方巾、短褲這些細節全部鎖好。有了這組四視圖當基準，之後不管生幾個鏡頭，同一隻狗都長得一致，不會這一鏡胖、下一鏡換臉。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">3</span>灰模：照走位先排一遍</h2>
+      <p class="sub">灰模首幀 ＝ 定案圖 ＝ 成片首幀，所以能無縫接。</p>
+      <img class="shot" src="img/step3_compare.jpg" alt="左邊灰模、右邊定案圖，構圖完全對齊">
+      <p class="cap">左：Blender 灰模　｜　右：照灰模生成的定案圖（構圖對齊）</p>
+      <p class="body">照第一步解析出來的走位，在 Blender 裡用灰模把每個鏡頭先擺一遍：狗站哪、怎麼走、車從哪來、鏡頭跟到哪，先生成一段影片看鏡頭對不對。確定了，再照這個灰模的構圖生成「定案圖」當每一鏡的起始畫面。</p>
+      <p class="body">因為灰模首幀、定案圖、最後成片的首幀三者構圖是對齊的，剪接時從灰模一路接到成片，才會順。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">4</span>丟進 Higgsfield 生成</h2>
+      <p class="sub">前三步做足，這一步才一次就穩。</p>
+      <img class="shot" src="img/step4_s2.jpg" alt="第二鏡定案圖：狗背對鏡頭，手在身後藏著紅磚">
+      <p class="body">到這一步才用 Higgsfield 的 <b>Seedance 引擎</b>生成影片。我是直接在 <b>Claude 的對話框</b>裡接 Higgsfield 來跑的，不用自己一個個上網站。整個交給它的流程是這樣：</p>
+
+      <ol class="how">
+        <li><b>先在 Claude 接上 Higgsfield 連接器</b><span class="tip">Claude →「設定 → 連接器」→ 加入 Higgsfield → 用你的 Higgsfield 帳號登入授權。接好之後，就能在對話框裡直接叫它生成。</span></li>
+        <li><b>每一鏡只要餵「兩張圖 ＋ 一段提示詞」</b><span class="tip">① 起始圖（這一鏡的定案圖，當第一幀）② 角色參考圖（四視圖裡「這一鏡看得到的那一面」挑一張，正面鏡頭給正面、背影鏡頭給背面，不是四張全給）③ 下面那段英文提示詞。</span></li>
+        <li><b>灰模影片不用餵進去</b><span class="tip">灰模只是你自己拿來定構圖、寫提示詞裡的鏡頭和動作時間軸用的；真正送生成的只有上面兩張圖＋文字。</span></li>
+        <li><b>參數講白話就好</b><span class="tip">跟它說：模型 Seedance 2.0 Mini、解析度 720p、比例 9:16、秒數（S1 我用 7 秒、S2 用 5 秒）。生成前先叫它「報點數」（1 秒＝1 點），你同意了再讓它跑。</span></li>
+        <li><b>不滿意＝改圖或改詞，再生一次</b><span class="tip">「重生」不是什麼特殊鍵——就是把起始圖或提示詞改一改，再叫它生一次。我這支只有 S1 因為改劇情重生一次。</span></li>
+      </ol>
+
+      <div class="eg"><b>在對話框實際會長這樣：</b><br>「用 Higgsfield 的 Seedance 2.0 Mini、720p、9:16、7 秒生一支。起始圖用我附的 S1 起始圖，角色參考用正面全身這張，提示詞如下……先告訴我大概要幾點。」</div>
+
+      <p class="body" style="margin-top:16px">這支兩個鏡頭，我<b>實際用的提示詞</b>直接給你，可以複製去改成自己的狗：</p>
+
+      <div class="pwrap">
+        <div class="ptitle">第 1 鏡 S1（走水坑，車減速禮讓）</div>
+        <pre id="p1">LOADING…</pre>
+        <button class="copy" data-t="p1" type="button">📋 複製 S1 提示詞</button>
+      </div>
+      <div class="pwrap">
+        <div class="ptitle">第 2 鏡 S2（背影，手藏紅磚跟車）</div>
+        <pre id="p2">LOADING…</pre>
+        <button class="copy" data-t="p2" type="button">📋 複製 S2 提示詞</button>
+      </div>
+
+      <p class="ptitle" style="margin-top:20px">我這支實際用的輸入檔（可下載參考）</p>
+      <p class="sub" style="margin-top:0">這些是嘎造這支的檔，給你看「真的餵進去長什麼樣」；你做自己的狗，是換成你家狗的對應檔。</p>
+      <div class="dls">
+        <a href="files/S1_起始圖.jpg" download>⬇ S1 起始圖<span>第 1 鏡的第一幀（start image）</span></a>
+        <a href="files/S2_起始圖.jpg" download>⬇ S2 起始圖<span>第 2 鏡的第一幀（start image）</span></a>
+        <a href="files/角色參考_正面.jpg" download>⬇ 角色參考・正面<span>S1 用這張鎖長相（image reference）</span></a>
+        <a href="files/角色參考_背面.jpg" download>⬇ 角色參考・背面<span>S2 用這張鎖長相（image reference）</span></a>
+        <a href="files/灰模運鏡_S1.mp4" download>⬇ S1 灰模運鏡<span>只給你看鏡頭怎麼走，不餵進生成</span></a>
+        <a href="files/灰模運鏡_S2.mp4" download>⬇ S2 灰模運鏡<span>只給你看鏡頭怎麼走，不餵進生成</span></a>
+      </div>
+
+      <div class="note"><b>收到片以後還有兩步：</b>① 逐格檢查有沒有崩壞（一顆頭、一張嘴、四肢正常、該在手上的磚頭在不在）；② 片裡若有不想要的車標、浮水印，自己本機後製蓋掉。這兩步做完才算定稿。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">$</span>真實帳本：花了多少點</h2>
+      <p class="sub">把前三步做足的回報，就是生成階段很省。</p>
+      <div class="ledger">
+        <div><b>19 點</b>整支兩個鏡頭，Higgsfield 總共花掉</div>
+        <div><b>重生 1 次</b>只有 S1 因為我改劇情重生一次，其餘首生就過</div>
+      </div>
+      <div class="note"><b>怎麼算的：</b>S1 首生 7 點、S2 首生 5 點、S1 改劇情重生 7 點，合計 19 點（Seedance 2.0 Mini、720p）。點數依方案與當時費率而定，你的狀況不一定一樣——重點是：前面三步做足，生成階段就不用一直重生燒點。</div>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">我用的工具：Higgsfield</h2>
+      <p class="sub">上面第四步的生成，就是用 Higgsfield。想自己試做一支你家狗的短片，可以從這裡開始。</p>
+      <a class="btn" href="https://higgsfield.ai?fpr=bryan-7672a6" target="_blank" rel="noopener">去 Higgsfield 試試 →</a>
+      <p class="disc">※ 這是我的推薦連結，透過它訂閱 Higgsfield，我會拿到分潤，對你的價格沒有影響。要不要用、用哪個工具，你自己決定。</p>
+    </section>
+
+    <footer>覺得這套四步有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>用 AI 做你家的狗 · Bryan</footer>
+  </div>
+
+<script id="s1data" type="text/plain">SCENE: EXACTLY 1 DOG. A wet roadside after rain, overcast daytime. A muscular lilac-fawn American Bully walks upright on his hind legs along a concrete curb, deadpan, one paw hidden behind his back. A black SUV approaches, slows to a crawl as it reaches him, and rolls past very gently.
+REFERENCE: The video opens exactly on the start frame. The dog's appearance 100% matches the start frame and the character reference image: white triangle bandana with black handwritten "I'm 嘎造", navy plain shorts, thin tail out the back of the shorts.
+SPACE MAP: The curb runs from lower frame-left to the dog's feet. Wet grass on frame-left. Wet asphalt road with a wide reflective puddle on frame-right. Background: a row of green trees, one street lamp, a low white wall, a small blue sign.
+FIRST FRAME & BLOCKING: The dog stands upright on the curb at frame-center, facing the camera, about 2.7 m away. His left front leg (frame-right) is stretched out sideways for balance. His right front leg (frame-left) stays bent behind his back the whole time, the paw resting at his lower back. Eyes locked on the lens.
+SHOT: One continuous shot, no cuts.
+LENS: About 47 degree field of view, natural perspective, background clear but secondary.
+CAMERA: Handheld phone. The operator walks backward at the dog's pace, so the dog stays the same size in frame; slight breathing sway, slightly above the dog's head height, tilted down a little.
+ACTION TIMELINE: 0-1s the dog holds position on the curb. 1-3s he walks toward camera with slow, careful upright steps, one arm out sideways, the other arm behind his back; the black SUV drives toward him at normal speed on the road at frame-right. 3-4.5s as the SUV gets close, it brakes and slows to walking pace; its nose dips slightly. 4.5-7s the SUV creeps past right beside him on frame-right at walking pace; the puddle under its tires only ripples gently and the dog stays completely dry; he keeps walking, staring at the lens, and blinks once slowly.
+PHYSICS: Heavy muscular body, small weight shift each step; the SUV's tires roll slowly through the shallow water, pushing small smooth ripples; fur and shorts stay dry.
+LIGHT: Soft overcast daylight from above, wet surfaces reflect the grey sky.
+SOUND & VOICE: Rainy street ambience, an engine approaching on wet asphalt, then the engine note drops as the car slows, quiet slow tire hiss on water. No voice, no music.
+PERFORMANCE & CONSTRAINTS: He wants to finish his walk and quietly owns the road; the car treats him with caution. He never looks at the car. The SUV has no badge and a blank plate. Anatomy: one head, one mouth, four legs, upright on two hind legs the whole time. Photorealistic phone footage.</script>
+<script id="s2data" type="text/plain">SCENE: EXACTLY 1 DOG. A wet roadside after rain, overcast daytime. Seen from behind, a muscular lilac-fawn American Bully walks upright on a concrete curb, secretly holding a red brick behind his back, following the black SUV that just splashed him.
+REFERENCE: The video opens exactly on the start frame. The dog's appearance 100% matches the start frame and the back-view character reference: white bandana knot at the back of the neck, navy plain shorts, thin tail out the back of the shorts.
+SPACE MAP: The curb runs straight away from the camera at lower frame-center. A thick mossy tree trunk with ivy stands just ahead on frame-right, with gravel and soil beside the curb. Wet asphalt and puddles on frame-left. The black SUV is ahead on frame-left, tail lights glowing red, driving away.
+FIRST FRAME & BLOCKING: The dog is at frame-center-right, back to the camera, about 1.9 m away. His left front leg (frame-left) is stretched out sideways. His right front leg (frame-right) is bent behind his back, the paw holding a red three-hole brick against his lower back just above the shorts; the brick faces the camera.
+SHOT: One continuous shot, no cuts.
+LENS: About 47 degree field of view, natural perspective.
+CAMERA: Low handheld camera at the dog's waist height, following directly behind him at his walking pace; gentle walking sway.
+ACTION TIMELINE: 0-1s he holds his pose on the curb. 1-5s he walks forward with calm, steady upright steps, brick held firmly behind his back the whole time, arm still out sideways; the SUV drives away and becomes smaller in the distance.
+PHYSICS: Heavy body weight shifting on each step; the brick stays rigid in his paw; puddle surface ripples.
+LIGHT: Soft overcast daylight, wet road reflecting red tail lights.
+SOUND & VOICE: Rainy ambience, the SUV engine fading into the distance, soft paw steps on concrete. No voice, no music.
+PERFORMANCE & CONSTRAINTS: He wants payback but stays perfectly calm and unhurried. The brick is always visible. The SUV has no badge and a blank plate. Anatomy: one head, one mouth, four legs, upright on two hind legs the whole time. Photorealistic phone footage.</script>
+<script>
+  (function(){
+    var s1=document.getElementById('s1data').textContent.trim();
+    var s2=document.getElementById('s2data').textContent.trim();
+    document.getElementById('p1').textContent=s1;
+    document.getElementById('p2').textContent=s2;
+    document.querySelectorAll('.copy').forEach(function(b){
+      b.addEventListener('click',function(){
+        var t=document.getElementById(b.getAttribute('data-t')).textContent;
+        var orig=b.textContent;
+        function done(){b.textContent='✓ 已複製';setTimeout(function(){b.textContent=orig;},2200);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb);}else{fb();}
+        function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();done();}
+      });
+    });
+  })();
+</script>
+</body></html>
