@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先算額度再開跑｜Bryan 的 AI 工作流</title>
+<meta name="description" content="工具免費不代表不花錢。我真的跑了一輪「100 個 AI 顧客」——每個顧客就是一次對話。先跑小批試水、確認值得再放大，一段指令幫你先算再開跑。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:transparent;color:var(--gold-deep);font-weight:700;text-decoration:underline;padding:4px 0;font-size:15px}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.1;margin:2px 0 2px}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--grn-soft)}.pn .good b{color:var(--grn)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">工具免費，<em>不代表不花錢</em></h1>
+    <p class="lead">我真的用「100 個 AI 顧客」跑了一輪，拿自己的免費入門包當測試對象。每個顧客就是一次 AI 評估對話，跑滿 100 就是 100 次。用外部的「100 顧客」工具，這 100 次扣的就是你自己的額度——所以先算再開跑。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+    <section class="action">
+      <h2 class="serif">用法：複製，貼給你的 AI</h2>
+      <div class="steps"><span>1　按複製指令</span><span>2　開「100 個 AI 顧客」前整段貼上</span><span>3　先跑 20，值得再補到 100</span></div>
+      <ul class="use">
+        <li>開「100 個 AI 顧客」這類工具前，先把下面這段貼給它。</li>
+        <li>看它回報的 20 人「不買理由」——沒用，就省下後面 80 次；有用，再往下跑。</li>
+        <li>要跑滿 100 再喊它補，不用一開始就全開。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製指令</button>
+      <pre id="aiPrompt" hidden>我要用「100 個 AI 顧客」測我的產品，先別一次跑滿 100。照這樣做：
+1. 先做 20 個顧客的快速版，每個簡短聽我推銷，給一句「買／不買」加一句理由。
+2. 跑完先停，把這 20 個的「不買理由」幫我歸類：哪幾種反對最常出現。
+3. 我看完覺得這些理由有用、值得深入，再叫你補到 100 個做完整版。
+
+開始前先告訴我：跑 20 個大概會用掉幾次對話，讓我心裡有數。</pre>
+      <p class="sub" style="margin:14px 0 0">想要離線版：<a class="dl" href="指令.md" download>⬇ 下載指令（.md）</a></p>
+    </section>
+    <section>
+      <h2><span class="n serif">100</span>這一輪我親自跑完學到什麼</h2>
+      <p class="sub">我讓 100 個 AI 顧客各聽我同一段推銷，說「領取／不領取」加一句理由。</p>
+      <p class="big">領取 65／100</p>
+      <ol class="check">
+        <li><span class="st">1</span><b>每個顧客＝一次對話</b><span class="tip">跑滿 100 就是 100 次評估。用外部工具的話，這 100 次扣的是你自己的額度——這就是「免費不代表不花錢」。</span></li>
+        <li><span class="st">2</span><b>小批會騙你</b><span class="tip">我先跑 20 人時，以為大家最卡「要 Claude Pro」；補到 100 才發現最大其實是「炒作疲勞、不信任」，付費門檻只並列第二。20 人的第一名，放大就變了。</span></li>
+        <li><span class="st">3</span><b>所以先跑小批試水</b><span class="tip">先 20 看理由值不值得，值得才補到 100——省額度，數字也更站得住。這正是上面那段指令要你做的事。</span></li>
+      </ol>
+      <div class="note"><b>誠實說在前面：</b>這 100 個是 AI 生的顧客人設、各評估 1 次，不是真人調查；AI 回饋普遍偏客氣，真人領取率通常更低。<b>65% 當方向參考，不當真實轉換率。</b>這一輪我是在自己電腦上跑、沒花外部點數；「扣額度」講的是你用外部「100 顧客」工具時的機制。</div>
+    </section>
+    <section>
+      <h2><span class="n serif">✓</span>一次全開 vs 先跑小批</h2>
+      <div class="pn">
+        <div class="bad"><b>✗ 一開始就跑滿 100</b>：理由沒用也燒掉 100 次，白花；而且小批的第一名還可能是假的。</div>
+        <div class="good"><b>✓ 先跑 20 再決定</b>：先看理由值不值得，值得才補到 100，數字也更站得住。</div>
+      </div>
+    </section>
+    <section class="cta">
+      <h2 class="serif">想要更多這種省額度、少踩雷的 AI 用法？</h2>
+      <p class="sub">這只是其中一招。我把「從零打造你的 AI 學習助手」整包做成免費入門包了。</p>
+      <a class="btn" href="https://bryanlin1531.github.io/ai-assistant/">免費拿入門包 →</a>
+    </section>
+    <footer>喜歡這套「先算再開跑」就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var b=document.getElementById('copyBtn');if(!b)return;b.addEventListener('click',function(){var t=document.getElementById('aiPrompt').textContent;function d(){b.textContent='✓ 已複製，去貼給你的 AI';setTimeout(function(){b.textContent='📋 複製指令';},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});})();
+</script>
+</body></html>
