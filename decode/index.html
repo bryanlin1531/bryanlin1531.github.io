@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拆爆款的兩個免費工具｜Bryan 的 AI 工作流</title>
+<meta name="description" content="我把自己的 Reel 丟給兩個免費工具拆。一個用「聽」的快但會錯，一個用「看」的慢但一字沒錯。兩個工具的安裝指令，加我每次拆片都會跑的「看圖複核 5 項」。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;--cyan:#1a7a8c;--cyan-soft:#e2f1f4;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;--cyan:#6fcad9;--cyan-soft:#16312f;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  h2 .n.listen{color:var(--red)}h2 .n.see{color:var(--cyan)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .tag{display:inline-block;font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px;margin-bottom:6px}
+  .tag.listen{background:var(--red-soft);color:var(--red)}.tag.see{background:var(--cyan-soft);color:var(--cyan)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .os{font-size:14px;font-weight:800;color:var(--sub);margin:14px 0 6px}
+  .copy{font:inherit;font-size:17px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:13px 26px;cursor:pointer;margin-top:8px}
+  .copy:hover{background:var(--gold-deep)}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--cyan-soft)}.pn .good b{color:var(--cyan)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">拆爆款，<em>別只用「聽」的</em></h1>
+    <p class="lead">我把自己剛發的那支 Reel 丟給兩個免費工具拆。一個用「聽」的——1 分半就有稿，但把我講的「Claude」聽成「Code」、「主頁健檢」聽成「體檢」，關鍵字全錯；一個用「看」的——跑 20 分鐘，讀畫面上的字一字沒錯，還抓出切點、每句字幕、連音效卡在哪一刻。下面是兩個工具的安裝指令，加我每次拆片都會再跑一遍的「看圖複核 5 項」。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+
+    <section>
+      <span class="tag listen">🎧 用「聽」的</span>
+      <h2><span class="n listen serif">1</span>快，但會聽錯</h2>
+      <p class="sub">做的事：下載影片 → 語音轉逐字稿，1 分多就有。但它是「聽」的，關鍵字、英文、專有名詞常聽錯——拿來抓「大概在講什麼」可以，拿來還原剪法不行。</p>
+      <pre id="cmd1">pip install yt-dlp faster-whisper</pre>
+      <button class="copy" data-src="cmd1" type="button">📋 複製安裝指令</button>
+      <div class="note">用法：<b>yt-dlp</b> 下載影片 → <b>faster-whisper</b> 轉逐字稿。這就是我影片裡「讀 IG」在做的事：下載 ＋ whisper 轉錄。</div>
+    </section>
+
+    <section>
+      <span class="tag see">👁 用「看」的</span>
+      <h2><span class="n see serif">2</span>慢，但一字沒錯 — rea-video</h2>
+      <p class="sub">做的事：讀畫面上的字、抓剪接點、每句字幕起訖、人聲判定、音效卡在哪個畫面事件。免費、開源（Apache-2.0）。需要 Python 3.10+ 和 ffmpeg。</p>
+      <p class="os">Windows</p>
+      <pre id="cmd2">winget install Gyan.FFmpeg
+git clone https://github.com/JuneYaooo/rea-video
+cd rea-video
+pip install ".[ocr]"
+rea-video --help</pre>
+      <button class="copy" data-src="cmd2" type="button">📋 複製 Windows 指令</button>
+      <p class="os">macOS / Linux</p>
+      <pre id="cmd3">brew install ffmpeg
+pip install "rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video"
+rea-video --help</pre>
+      <button class="copy" data-src="cmd3" type="button">📋 複製 Mac／Linux 指令</button>
+      <div class="note">要連「人聲是真人還是 TTS」的語音辨識，把指令裡的 <b>[ocr]</b> 換成 <b>[ocr,asr]</b>。（Ubuntu 的 ffmpeg 用 <b>apt install ffmpeg</b>。）</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">5</span>我的「看圖複核 5 項」</h2>
+      <p class="sub">工具會判錯。下面五項是我每次拆完一定自己抽幀再核一遍的——這才是把「工具跑出來」變成「真的能用」的關鍵。</p>
+      <ol class="check">
+        <li><span class="st">1</span><b>這鏡是實拍還是 AI／動畫？</b><span class="tip">看形變、閃爍、物理錯誤——工具最常在這裡判錯。</span></li>
+        <li><span class="st">2</span><b>人聲是真人還是 TTS？</b><span class="tip">聽起頭有沒有氣音、英文字會不會糊掉。</span></li>
+        <li><span class="st">3</span><b>字幕是「聽」轉錄還是「看」畫面讀的？</b><span class="tip">關鍵字、英文、專有名詞對不對——這決定稿能不能用。</span></li>
+        <li><span class="st">4</span><b>剪接點／每鏡秒數對不對？</b><span class="tip">切點、每句字幕起訖，自己抽幀核一遍再信。</span></li>
+        <li><span class="st">5</span><b>音效卡在哪個畫面事件？</b><span class="tip">是不是剛好卡在字幕跳出、貼紙出現的那一刻——這是爆款的節奏密碼。</span></li>
+      </ol>
+      <p class="sub" style="margin:16px 0 0">想要離線版：<a href="指令.md" download>⬇ 下載整份清單（.md）</a></p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>只用「聽」 vs 讓 AI「看」</h2>
+      <div class="pn">
+        <div class="bad"><b>✗ 只用「聽」的</b>：快，1 分半有稿，但關鍵字聽錯、沒有剪接點、沒有音效表——拿來還原剪法會錯。</div>
+        <div class="good"><b>✓ 讓 AI「看」畫面</b>：慢一點，但切點、字幕、音效直接一張表，一字沒錯。</div>
+      </div>
+      <div class="note"><b>誠實說在前面：</b>「看」的那套慢很多（我這支 46 秒的片跑了約 20 分鐘），要的是準不是快。急著抓大意用「聽」的；要還原剪法、做復刻，才用「看」的。兩個都免費。</div>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">想要更多這種省時間、少踩雷的 AI 用法？</h2>
+      <p class="sub">這只是其中一招。我把「從零打造你的 AI 學習助手」整包做成免費入門包了。</p>
+      <a class="btn" href="https://bryanlin1531.github.io/ai-assistant/">免費拿入門包 →</a>
+    </section>
+    <footer>喜歡這套拆片方法就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var bs=document.querySelectorAll('.copy');bs.forEach(function(b){var src=document.getElementById(b.getAttribute('data-src'));if(!src)return;var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製';setTimeout(function(){b.textContent=label;},2200);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});});})();
+</script>
+</body></html>
