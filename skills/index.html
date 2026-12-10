@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一包爆紅的 AI 技能，我只留 8 個｜Bryan 的 AI 工作流</title>
+<meta name="description" content="網路很紅那包「免費 AI IG 技能」，我整包裝下來測過。打開才發現一半是 LinkedIn 的。留下的 8 個、刷掉的 9 個、為什麼，整理在這。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--green:#2f7d4f;--green-soft:#e6f1ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--green:#8fd6a9;--green-soft:#20302a;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:40em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--gold-soft);color:var(--gold-deep);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;margin:0 6px 8px 0}
+  .which{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+  @media(max-width:620px){.which{grid-template-columns:1fr}}
+  .which .c{border-radius:14px;padding:16px 18px;font-size:15.5px;border:1px solid var(--line)}
+  .which .no{background:var(--red-soft)}.which .yes{background:var(--green-soft);border-color:var(--green)}
+  .which .t{font-weight:900;margin-bottom:8px;font-size:15px}
+  .which .no .t{color:var(--red)}.which .yes .t{color:var(--green)}
+  .which code{background:rgba(0,0,0,.06);padding:1px 6px;border-radius:6px;font-size:13.5px}
+  ol.keep{list-style:none;padding:0;margin:0;counter-reset:k}
+  ol.keep li{position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}
+  ol.keep li:first-child{border-top:none}
+  ol.keep li::before{counter-increment:k;content:counter(k);position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;background:var(--green-soft);color:var(--green);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+  ol.keep b{color:var(--ink)}ol.keep .en{color:var(--sub);font-weight:700;font-size:14px}
+  ol.keep .tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  ul.cut{list-style:none;padding:0;margin:0}
+  ul.cut li{position:relative;padding:13px 0 13px 38px;border-top:1px solid var(--line)}
+  ul.cut li:first-child{border-top:none}
+  ul.cut li::before{content:"\2715";position:absolute;left:0;top:13px;width:26px;height:26px;border-radius:50%;background:var(--red-soft);color:var(--red);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+  ul.cut b{color:var(--ink)}ul.cut .en{color:var(--sub);font-weight:700;font-size:13.5px}
+  ul.cut .why{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  ul.cut .why b{color:var(--red);font-weight:700}
+  .note{background:var(--gold-soft);border-radius:12px;padding:14px 18px;margin-top:16px;font-size:15.5px;color:var(--ink)}
+  .note b{color:var(--gold-deep)}
+  .tally{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .tally span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-weight:700;font-size:14.5px}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(max-width:620px){.more{grid-template-columns:1fr}}
+  .mcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+  .mcard:hover{border-color:var(--gold)}
+  .mcard .k{font-size:13px;font-weight:900;color:var(--gold-deep);letter-spacing:.04em}
+  .mcard .ti{font-weight:900;font-size:17.5px;margin:4px 0 3px}
+  .mcard .ds{color:var(--sub);font-size:14px;line-height:1.5}
+  section.cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  section.cta h2{justify-content:center;color:var(--band-ink)}section.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">一包爆紅的 AI 技能，<em>我只留 8 個</em></h1>
+    <p class="lead">網路很紅那包「免費 AI IG 技能」，我整包裝下來測過。打開才發現，一半其實是 LinkedIn 的。留下的 8 個、刷掉的 9 個、為什麼，都在這。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+
+    <section>
+      <h2>先講清楚：這是哪一包</h2>
+      <p class="sub">網路上紅的那支和我實際在用的，其實是不同的兩包。別裝錯。</p>
+      <div class="which">
+        <div class="c no">
+          <div class="t">✕ 網路很紅那支推的</div>
+          <code>instagram-agent-skill</code>（13 個）偏 IG，但整包英文寫，中文貼上去會算錯、會壞。
+        </div>
+        <div class="c yes">
+          <div class="t">✓ 我真正裝來測的</div>
+          <code>social-media-skills</code>（GitHub 開源，17 個）。名字叫「社群媒體」，打開一半其實是 <b>LinkedIn</b> 的。
+        </div>
+      </div>
+      <p class="sub" style="margin:14px 0 0">我從這 17 個裡，只留 <b>8 個</b>真正跨平台、用 Claude 就能跑、對中文 IG 有用的。下面逐個講。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">8</span>我實際在用的</h2>
+      <p class="sub">這 8 個是我每天真的在跑的。</p>
+      <ol class="keep">
+        <li><b>鉤子產生器</b> <span class="en">hook-generator</span><span class="tip">錄片前先把開頭鉤子批量生出來，挑最會停滑的那句。</span></li>
+        <li><b>貼文評分</b> <span class="en">post-scorer</span><span class="tip">貼文／腳本發出去前先打分，分低的重寫。</span></li>
+        <li><b>主頁健檢</b> <span class="en">profile-optimizer</span><span class="tip">名稱欄、自介、置頂、精選逐項評分，給改法。</span></li>
+        <li><b>Reel 腳本</b> <span class="en">reels-scripting</span><span class="tip">鉤子 → 兩個重點 → CTA 的節奏腳本。</span></li>
+        <li><b>語氣檔</b> <span class="en">voice-builder</span><span class="tip">建我自己的說話語氣檔，讓所有產出像同一個人寫。</span></li>
+        <li><b>利基研究</b> <span class="en">niche-research</span><span class="tip">定題材方向、找我這條線能打的角度。</span></li>
+        <li><b>置頂留言</b> <span class="en">pinned-comment</span><span class="tip">每支片的置頂留言，把人導到 CTA。</span></li>
+        <li><b>內容矩陣</b> <span class="en">content-matrix</span><span class="tip">用題材 × 格式排 30 天題目表，不怕沒梗。</span></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="n serif">9</span>我刷掉的，＋為什麼</h2>
+      <p class="sub">不是不好，是不對我這條線（中文 IG）。</p>
+      <ul class="cut">
+        <li><b>analytics-dashboard</b> <span class="en">把 LinkedIn 後台 xlsx 做成儀表板</span><span class="why"><b>LinkedIn 專用</b>，我做的是 IG。</span></li>
+        <li><b>gemini-carousel</b> <span class="en">用 Google Gemini 生 LinkedIn 輪播</span><span class="why"><b>LinkedIn ＋要另接 Gemini 金鑰</b>。</span></li>
+        <li><b>gemini-infographic</b> <span class="en">用 Gemini 生手繪白板資訊圖</span><span class="why"><b>要 Gemini</b>；我已有自己的圖卡版型。</span></li>
+        <li><b>graphic-designer</b> <span class="en">做 LinkedIn 貼文圖</span><span class="why"><b>LinkedIn 向</b>；我已有自家品牌版型。</span></li>
+        <li><b>post-formatter</b> <span class="en">用 PAS／AIDA 寫 LinkedIn 文字貼文</span><span class="why"><b>LinkedIn 長文</b>，不是 IG Reel。</span></li>
+        <li><b>post-writer</b> <span class="en">照語氣寫 LinkedIn 貼文</span><span class="why"><b>同上，LinkedIn 文字</b>。</span></li>
+        <li><b>quote-post</b> <span class="en">用 Gemini 生 LinkedIn 語錄圖</span><span class="why"><b>LinkedIn ＋ Gemini</b>。</span></li>
+        <li><b>newsletter-voice</b> <span class="en">建電子報的寫作語氣檔</span><span class="why"><b>電子報用途</b>，我沒在做電子報。</span></li>
+        <li><b>youtube-thumbnail</b> <span class="en">用 Gemini 生 YouTube 縮圖</span><span class="why"><b>YouTube ＋ Gemini</b>，我這條線是 IG。</span></li>
+      </ul>
+      <div class="note"><b>一句總結：</b>17 個裡刷掉 9 個——
+        <span class="tally"><span>6 個綁 LinkedIn</span><span>4 個要接 Google Gemini</span><span>1 個電子報</span><span>1 個 YouTube</span></span>
+        <div style="margin-top:10px">（有重疊）。工具再紅，也要自己裝來測過，才知道哪幾個對你這條線真的有用。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">＋</span>更多 AI 工作流招式</h2>
+      <p class="sub">每一招都是一頁或一支短片，看了就能用。</p>
+      <div class="more">
+        <a class="mcard" href="https://www.instagram.com/bryanlin_531/reels/"><div class="k">結論分三欄</div><div class="ti">哪句是真，哪句是它猜的</div><div class="ds">逼 AI 把結論分「已確認／推論／未知」。</div></a>
+        <a class="mcard" href="https://www.instagram.com/bryanlin_531/reels/"><div class="k">安裝前四查</div><div class="ti">250 個工具只敢裝 15 個</div><div class="ds">裝一個 AI 工具前先做四件事。</div></a>
+        <a class="mcard" href="https://bryanlin1531.github.io/ai-assistant/"><div class="k">免費入門包</div><div class="ti">打造你的 AI 學習助手 →</div><div class="ds">滑到好內容就丟給 AI，它幫你讀完、拆好、記成你的規則。</div></a>
+        <a class="mcard" href="https://www.instagram.com/bryanlin_531/reels/"><div class="k">更多影片</div><div class="ti">看所有 Reel →</div><div class="ds">IG ＠bryanlin_531，一招一支短影片。</div></a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">這 8 個怎麼串成一條工作流？</h2>
+      <p class="sub">哪個先用、怎麼接，我之後的 Reel 會一個一個拆。追蹤才不會錯過。</p>
+      <a class="btn" href="https://www.instagram.com/bryanlin_531/">追蹤 ＠bryanlin_531 →</a>
+    </section>
+
+    <footer>這包是 GitHub 上開源的 <b>social-media-skills</b>（MIT）。我只做了實測與取捨，技能本身版權屬原作者。<br>喜歡這套做法就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a>　｜　Bryan 的 AI 工作流</footer>
+  </div>
+</body></html>
