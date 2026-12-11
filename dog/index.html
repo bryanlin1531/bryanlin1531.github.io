@@ -107,10 +107,10 @@
       <h2><span class="n serif">4</span>丟進 Higgsfield 生成</h2>
       <p class="sub">前三步做足，這一步才一次就穩。</p>
       <img class="shot" src="img/step4_s2.jpg" alt="第二鏡定案圖：狗背對鏡頭，手在身後藏著紅磚">
-      <p class="body">到這一步才用 Higgsfield 的 <b>Seedance 引擎</b>生成影片。我是直接在 <b>Claude 的對話框</b>裡接 Higgsfield 來跑的，不用自己一個個上網站。整個交給它的流程是這樣：</p>
+      <p class="body">到這一步才用 Higgsfield 的 <b>Seedance 引擎</b>生成影片。我是直接在 <b>Claude 的對話框裡串接 Higgsfield MCP</b>（Higgsfield 官方的連接器 / MCP server）來跑的，不用自己一個個上網站、也不用寫任何程式——接上之後，Higgsfield 就變成 Claude 能直接呼叫的工具，你用中文交代，它幫你送生成。整個流程是這樣：</p>
 
       <ol class="how">
-        <li><b>先在 Claude 接上 Higgsfield 連接器</b><span class="tip">Claude →「設定 → 連接器」→ 加入 Higgsfield → 用你的 Higgsfield 帳號登入授權。接好之後，就能在對話框裡直接叫它生成。</span></li>
+        <li><b>先在 Claude 串接 Higgsfield MCP</b><span class="tip">Claude →「設定 → 連接器」→ 加入 Higgsfield → 用你的 Higgsfield 帳號登入授權。這個連接器就是 Higgsfield 的 MCP server，接好之後，就能在對話框裡直接叫它生成，不必再開網站。</span></li>
         <li><b>每一鏡只要餵「兩張圖 ＋ 一段提示詞」</b><span class="tip">① 起始圖（這一鏡的定案圖，當第一幀）② 角色參考圖（四視圖裡「這一鏡看得到的那一面」挑一張，正面鏡頭給正面、背影鏡頭給背面，不是四張全給）③ 下面那段英文提示詞。</span></li>
         <li><b>灰模影片不用餵進去</b><span class="tip">灰模只是你自己拿來定構圖、寫提示詞裡的鏡頭和動作時間軸用的；真正送生成的只有上面兩張圖＋文字。</span></li>
         <li><b>參數講白話就好</b><span class="tip">跟它說：模型 Seedance 2.0 Mini、解析度 720p、比例 9:16、秒數（S1 我用 7 秒、S2 用 5 秒）。生成前先叫它「報點數」（1 秒＝1 點），你同意了再讓它跑。</span></li>
