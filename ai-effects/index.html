@@ -50,10 +50,23 @@
   .copy:hover{background:var(--gold-deep)}
   .fx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
   @media(max-width:620px){.fx{grid-template-columns:1fr}}
-  .fx .f{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;background:var(--card)}
-  .fx .f .nn{position:absolute;left:12px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;font-family:"Noto Serif TC",serif;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .fx .f{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .fx .f img{display:block;width:100%;height:150px;object-fit:cover;background:#0f0c0a;border-bottom:1px solid var(--line)}
+  .fx .f .bd{padding:12px 16px 14px}
+  .fx .f .nn{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(15,12,10,.72);color:#fff;font-weight:900;font-family:"Noto Serif TC",serif;display:flex;align-items:center;justify-content:center;font-size:15px;backdrop-filter:blur(2px)}
   .fx .f .ti{font-weight:900;font-size:16.5px}
   .fx .f .ds{color:var(--sub);font-size:14px;line-height:1.5;margin-top:2px}
+  .exwrap{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .exhd{background:var(--gold-soft);color:var(--gold-deep);font-weight:900;font-size:15px;padding:11px 16px}
+  table.tx{width:100%;border-collapse:collapse;font-size:14.5px}
+  table.tx th{text-align:left;font-size:12.5px;font-weight:900;color:var(--sub);padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+  table.tx td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.tx tr:last-child td{border-bottom:none}
+  table.tx td:first-child{width:46%;color:var(--ink)}
+  table.tx td:last-child{color:var(--sub)}
+  table.tx .tt{display:inline-block;background:var(--gold-soft);color:var(--gold-deep);font-weight:700;border-radius:6px;padding:0 7px;margin-right:7px;font-size:12.5px;font-family:"Noto Serif TC",serif}
+  table.tx .en{color:var(--gold-deep);font-weight:900}
+  table.tx .all td:first-child{color:var(--gold-deep);font-weight:700}
   .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
   .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
   .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
@@ -117,23 +130,41 @@
         <li><span class="st">3</span><b>把整份送給 Claude 去製作</b><span class="tip">標好的逐字稿整份丟回去，它照你標的，一鏡一鏡寫版面、對好時間、做出來。你不用碰任何剪輯軟體。</span></li>
         <li><span class="st">4</span><b>和 Claude 核對、做細部調整</b><span class="tip">它先出一版畫面給你看，你對照逐字稿檢查哪裡不對（字慢了、特效位置歪了），再講哪裡改。這輪來回才是真正省時間的地方。</span></li>
       </ol>
-      <div class="note"><b>為什麼用逐字稿：</b>把「原片的話」和「你要的特效」綁在同一張表上，Claude 就知道每個特效該卡在第幾秒。你只管標，它負責做。</div>
+      <div class="exwrap">
+        <div class="exhd">範例：這支片的逐字稿，我就是這樣標的</div>
+        <table class="tx">
+          <thead><tr><th>原片講的這句話</th><th>我在後面標的特效</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tt">00:01</span>來泰國～</td><td><span class="en">①</span> 地標定位：左上浮一顆膠囊，標「Hasul・Central Rama 9」</td></tr>
+            <tr><td><span class="tt">00:02</span>泰式料理吃膩了？</td><td><span class="en">②</span> 貼紙標籤：疊「泰式料理」再打個叉</td></tr>
+            <tr><td><span class="tt">00:03</span>來吃這間韓式燒肉個人鍋</td><td><span class="en">②</span> 貼紙標籤：換成「韓式燒肉個人鍋」</td></tr>
+            <tr><td><span class="tt">00:08</span>跟大家講裡面有什麼</td><td><span class="en">③</span> 放大鏡搜尋：放大鏡框住鍋裡</td></tr>
+            <tr><td><span class="tt">00:13</span>會有白飯、然後跟菜、五花肉、醬料…</td><td><span class="en">④</span> 逐樣圈點：講到哪就圈哪、標名字</td></tr>
+            <tr><td><span class="tt">00:27</span>這個火可以自己調</td><td><span class="en">⑤</span> 火焰插畫：疊一團插畫火</td></tr>
+            <tr><td><span class="tt">00:29</span>自己翻、自己烤</td><td><span class="en">⑥</span> 文字動畫：「翻／吃／烤」彈出來</td></tr>
+            <tr><td><span class="tt">00:32</span>這間我個人很推</td><td><span class="en">⑦⑧</span> 背後大字「非常好吃」＋閃亮星點</td></tr>
+            <tr class="all"><td>（整支片，她講的每一句）</td><td><span class="en">⑨</span> 自動字幕：一句一行、對時上</td></tr>
+            <tr class="all"><td>（原片偏灰，整支＋片尾）</td><td><span class="en">⑩</span> 鮮豔調色＋片尾「調色前 vs 後」對比</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>為什麼用逐字稿：</b>把「原片的話」和「你要的特效」綁在同一張表上，Claude 就知道每個特效該卡在第幾秒。你只管標，它負責做。下面那十格，就是這張表做出來的。</div>
     </section>
 
     <section>
       <h2><span class="n serif">10</span>這支片的 10 個特效</h2>
       <p class="sub">全是講給 Claude、它做出來的。你可以照這張清單，挑你要的講給它。</p>
       <div class="fx">
-        <div class="f"><span class="nn">1</span><div class="ti">地標定位</div><div class="ds">畫面上浮一顆地點膠囊，標出這是哪間店。</div></div>
-        <div class="f"><span class="nn">2</span><div class="ti">貼紙標籤</div><div class="ds">跟著口白疊上標籤貼紙：先「泰式料理」打個叉，再換成「韓式燒肉個人鍋」。</div></div>
-        <div class="f"><span class="nn">3</span><div class="ti">放大鏡搜尋</div><div class="ds">一個放大鏡框住畫面某處，帶觀眾看細節。</div></div>
-        <div class="f"><span class="nn">4</span><div class="ti">逐樣圈點</div><div class="ds">邊講邊把畫面裡的東西一樣一樣圈出來、標名字。</div></div>
-        <div class="f"><span class="nn">5</span><div class="ti">火焰插畫</div><div class="ds">講到「火可以自己調」時，疊一團插畫火。</div></div>
-        <div class="f"><span class="nn">6</span><div class="ti">文字動畫</div><div class="ds">標題、金句用動畫進場，不是硬貼一行字。</div></div>
-        <div class="f"><span class="nn">7</span><div class="ti">背後大字</div><div class="ds">人去背，一句大字放在人和背景中間，字在人後面。</div></div>
-        <div class="f"><span class="nn">8</span><div class="ti">閃亮星點</div><div class="ds">在重點畫面點綴會閃的星星，收一下視線。</div></div>
-        <div class="f"><span class="nn">9</span><div class="ti">自動字幕</div><div class="ds">照原片講話，一句一行對時上字幕。</div></div>
-        <div class="f"><span class="nn">10</span><div class="ti">鮮豔調色</div><div class="ds">結尾一段「調色前 vs 調色後」的左右對比。</div></div>
+        <div class="f"><span class="nn">1</span><img src="fx/fx1.jpg" alt="地標定位：店名膠囊" loading="lazy"><div class="bd"><div class="ti">地標定位</div><div class="ds">畫面上浮一顆地點膠囊，標出這是哪間店。</div></div></div>
+        <div class="f"><span class="nn">2</span><img src="fx/fx2.jpg" alt="貼紙標籤：泰式料理打叉" loading="lazy"><div class="bd"><div class="ti">貼紙標籤</div><div class="ds">跟著口白疊上標籤貼紙：先「泰式料理」打個叉，再換成「韓式燒肉個人鍋」。</div></div></div>
+        <div class="f"><span class="nn">3</span><img src="fx/fx3.jpg" alt="放大鏡搜尋" loading="lazy"><div class="bd"><div class="ti">放大鏡搜尋</div><div class="ds">一個放大鏡框住畫面某處，照到的地方真的放大。</div></div></div>
+        <div class="f"><span class="nn">4</span><img src="fx/fx4.jpg" alt="逐樣圈點：白飯" loading="lazy"><div class="bd"><div class="ti">逐樣圈點</div><div class="ds">邊講邊把畫面裡的東西一樣一樣圈出來、標名字。</div></div></div>
+        <div class="f"><span class="nn">5</span><img src="fx/fx5.jpg" alt="火焰插畫" loading="lazy"><div class="bd"><div class="ti">火焰插畫</div><div class="ds">講到「火可以自己調」時，疊一團插畫火。</div></div></div>
+        <div class="f"><span class="nn">6</span><img src="fx/fx6.jpg" alt="文字動畫：翻吃烤" loading="lazy"><div class="bd"><div class="ti">文字動畫</div><div class="ds">標題、金句用動畫進場，不是硬貼一行字。</div></div></div>
+        <div class="f"><span class="nn">7</span><img src="fx/fx7.jpg" alt="背後大字：非常好吃" loading="lazy"><div class="bd"><div class="ti">背後大字</div><div class="ds">人去背，一句大字放在人和背景中間，字在人後面。</div></div></div>
+        <div class="f"><span class="nn">8</span><img src="fx/fx8.jpg" alt="閃亮星點" loading="lazy"><div class="bd"><div class="ti">閃亮星點</div><div class="ds">在重點畫面點綴會閃的星星，收一下視線。</div></div></div>
+        <div class="f"><span class="nn">9</span><img src="fx/fx9.jpg" alt="自動字幕" loading="lazy"><div class="bd"><div class="ti">自動字幕</div><div class="ds">照原片講話，一句一行對時上字幕。</div></div></div>
+        <div class="f"><span class="nn">10</span><img src="fx/fx10.jpg" alt="鮮豔調色：前後對比" loading="lazy"><div class="bd"><div class="ti">鮮豔調色</div><div class="ds">整支把原片調鮮豔，結尾還放一段「調色前 vs 後」的左右對比。</div></div></div>
       </div>
     </section>
 
