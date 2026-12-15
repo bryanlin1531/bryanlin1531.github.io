@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讓 Claude 直接幫你配音｜Bryan 的 AI 工作流</title>
+<meta name="description" content="不用學剪輯、不用另開網站。把 ElevenLabs 接上 Claude，之後直接在對話裡說「把這段念成配音」，Claude 就幫你生出真人級的聲音檔。三步接好，附可直接貼的指令。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  code{background:var(--gold-soft);color:var(--gold-deep);border-radius:6px;padding:2px 7px;font-family:"SFMono-Regular",Consolas,"Noto Sans TC",monospace;font-size:13.5px;display:inline-block;margin:2px 0}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:transparent;color:var(--gold-deep);font-weight:700;text-decoration:underline;padding:4px 0;font-size:15px}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.1;margin:2px 0 2px}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--grn-soft)}.pn .good b{color:var(--grn)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">叫 Claude <em>直接幫你配音</em></h1>
+    <p class="lead">我實測了三個配音 AI：免費的 F5-TTS、免費的 Voicebox，還有要付費的 ElevenLabs。同一句話，免費的都把數字念錯——只有 ElevenLabs 念得準，還能複製我自己的聲音。你不用另外開它的網站、不用學介面：把 ElevenLabs 接上 Claude，之後直接在對話裡說「把這段念成配音」，它就幫你生出真人級的聲音檔。三步接好，之後全程在 Claude 裡用中文講就行。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+    <section>
+      <h2><span class="n serif">測</span>為什麼是 ElevenLabs：我同一句話測了三個</h2>
+      <p class="sub">同一句旁白、同一個數字，三個配音 AI 念出來差很多。重點都卡在「數字」上。</p>
+      <div class="pn">
+        <div class="bad"><b>✗ 免費 F5-TTS</b>：把「10」念成了英文的「Ten」。</div>
+        <div class="bad"><b>✗ 免費 Voicebox</b>：把「10 個」念成了「10 告」。</div>
+        <div class="good"><b>✓ 付費 ElevenLabs</b>：數字念得最準，聲音也最像我、最穩。</div>
+      </div>
+      <div class="note">免費的能跑，但會念錯；重生一次不一定成，來回幾次很花時間。這也是為什麼我願意從免費用戶，變成付費——下面教你怎麼把它接上 Claude，直接在對話裡配音。</div>
+    </section>
+
+    <section class="action">
+      <h2 class="serif">用法：接好後，直接這樣跟 Claude 說</h2>
+      <div class="steps"><span>1　註冊 ElevenLabs</span><span>2　把它接上 Claude</span><span>3　貼這段，開始配音</span></div>
+      <ul class="use">
+        <li>下面三步把 ElevenLabs 接上 Claude（一次設定，之後都不用再弄）。</li>
+        <li>接好後回到任何一個 Claude 對話，貼下面這段、換成你的旁白稿。</li>
+        <li>要改語氣、語速、換個聲音，直接用中文再講一句，不用重設。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製配音指令</button>
+      <pre id="aiPrompt" hidden>幫我用 ElevenLabs 把下面這段念成配音：
+
+【要念的稿】（換成你的）：
+（在這裡貼上你的旁白稿）
+
+要求：
+1. 用自然、口語的中文念法，像在跟朋友講話，不要像在念稿。
+2. 聲音選溫暖、有親和力的，語速中等。
+3. 如果有多個聲音可選，先各念一句樣本讓我挑，我選好再念整段。
+4. 念完直接給我可以下載的音檔。</pre>
+      <p class="sub" style="margin:14px 0 0">想要離線版：<a class="dl" href="配音指令.md" download>⬇ 下載指令（.md）</a></p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">接</span>把 ElevenLabs 接上 Claude：四步</h2>
+      <p class="sub">在 <b>Claude Code</b> 裡做（桌面 App 的「Code」分頁，或終端機的 <code>claude</code>）。只設定這一次，之後每次配音都只要講一句。</p>
+      <ol class="check">
+        <li><span class="st">1</span><b>先註冊 ElevenLabs（免費方案就能用）</b><span class="tip">用我的連結註冊：<a href="https://try.elevenlabs.io/trhe5f5nqj42">try.elevenlabs.io/trhe5f5nqj42</a>。免費方案每個月就有一批額度，拿來試配音剛剛好。</span></li>
+        <li><span class="st">2</span><b>複製 ElevenLabs 的安裝提示詞，貼進 Claude</b><span class="tip">登入後打開開發者頁 <a href="https://elevenlabs.io/app/developers">elevenlabs.io/app/developers</a>，上面有一段「給 Claude 的安裝提示詞」，整段複製，貼進 Claude Code 的對話框送出——它就會自動把 ElevenLabs 官方外掛裝好（內建接 ElevenLabs 的 hosted 連線，不用自己貼網址、不用 API key）。<br>想自己打也行，等同這兩行：<br><code>/plugin marketplace add elevenlabs/plugin</code><br><code>/plugin install elevenlabs@elevenlabs</code></span></li>
+        <li><span class="st">3</span><b>第一次用時，用 ElevenLabs 帳號登入授權</b><span class="tip">第一次叫它配音時，Claude 會帶你跳出 ElevenLabs 登入／授權畫面，用你剛註冊的帳號登入、同意一次就好，之後不用再登。</span></li>
+        <li><span class="st">4</span><b>回對話貼「配音指令」，開始配音</b><span class="tip">把上面「複製配音指令」那段貼上、換成你的稿。Claude 會透過 ElevenLabs 生成聲音、給你可下載的音檔。要換聲音、調語速、改情緒，直接用中文再講一句就好——全程不用離開 Claude。</span></li>
+      </ol>
+      <div class="note"><b>省額度小提醒：</b>ElevenLabs 免費方案每月額度有限，念長稿會扣比較快，每生成一次（含重試）都會扣。先用短短一兩句試、把聲音選定，再一次配整段；不滿意先改短句、別整段重念。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">聲</span>進階：複製你自己的聲音</h2>
+      <p class="sub">不想用罐頭聲音、想用「你自己的聲音」念旁白（像這支影片從頭到尾的旁白，就是我自己的聲音複製出來的）。</p>
+      <ol class="check">
+        <li><span class="st">1</span><b>錄一小段乾淨的你</b><span class="tip">安靜環境，用手機或電腦錄一段你平常講話的聲音（念一小段稿就好）。越乾淨、越自然，複製出來越像。</span></li>
+        <li><span class="st">2</span><b>在 Claude 裡說「用這段音檔，複製我的聲音」</b><span class="tip">把錄好的音檔給 Claude，請它透過 ElevenLabs 建一個你的聲音。建好後，這個聲音就會出現在可選清單裡。</span></li>
+        <li><span class="st">3</span><b>之後配音就指定用「你自己的聲音」</b><span class="tip">配音時多講一句「用我的聲音念」，它就用你的聲音念旁白。要換語氣、語速，一樣用中文再講一句。</span></li>
+      </ol>
+      <div class="note"><b>提醒：</b>只複製你自己的聲音。別拿別人的聲音去複製。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>接上 Claude vs 自己開網站做</h2>
+      <div class="pn">
+        <div class="bad"><b>✗ 每次開 ElevenLabs 網站</b>：找介面、貼稿、挑聲音、下載，再拉回剪輯軟體——每支都重來一遍。</div>
+        <div class="good"><b>✓ 接上 Claude</b>：寫稿、配音在同一個對話裡完成，講一句就改，稿和聲音一起迭代。</div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">想讓你的 Claude 開口？</h2>
+      <p class="sub">免費方案就能開始。用我的連結註冊，之後配音都在 Claude 裡講一句就好。</p>
+      <a class="btn" href="https://try.elevenlabs.io/trhe5f5nqj42">免費註冊 ElevenLabs →</a>
+    </section>
+
+    <footer>覺得有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var pairs=[['copyBtn','aiPrompt']];pairs.forEach(function(p){var b=document.getElementById(p[0]);var src=document.getElementById(p[1]);if(!b||!src)return;var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給 Claude';setTimeout(function(){b.textContent=label;},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});});})();
+</script>
+</body>
+</html>
