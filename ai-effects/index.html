@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把沒剪過的影片丟給 AI，做出 10 個特效｜Bryan 的 AI 工作流</title>
+<meta name="description" content="我姊在泰國拍的一段沒剪過的燒肉 vlog，我沒碰剪輯軟體，整段交給 Claude——地標、圈點、火焰、背後大字、鮮豔調色…十個特效全是 AI 做的。整套流程＋要跟它說什麼，都在這。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  code{background:var(--gold-soft);color:var(--gold-deep);border-radius:6px;padding:2px 7px;font-family:"SFMono-Regular",Consolas,"Noto Sans TC",monospace;font-size:13.5px;display:inline-block;margin:2px 0}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .inlilnk{display:inline-block;background:var(--gold-soft);color:var(--gold-deep);font-weight:700;text-decoration:none;border-radius:9px;padding:3px 12px;margin:3px 0;font-size:14.5px}
+  .inlilnk:hover{background:var(--gold);color:#fff}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .fx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  @media(max-width:620px){.fx{grid-template-columns:1fr}}
+  .fx .f{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 52px;background:var(--card)}
+  .fx .f .nn{position:absolute;left:12px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;font-family:"Noto Serif TC",serif;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .fx .f .ti{font-weight:900;font-size:16.5px}
+  .fx .f .ds{color:var(--sub);font-size:14px;line-height:1.5;margin-top:2px}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--grn-soft)}.pn .good b{color:var(--grn)}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(max-width:620px){.more{grid-template-columns:1fr}}
+  .mcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+  .mcard:hover{border-color:var(--gold)}
+  .mcard .k{font-size:13px;font-weight:900;color:var(--gold-deep);letter-spacing:.04em}
+  .mcard .ti{font-weight:900;font-size:17.5px;margin:4px 0 3px}
+  .mcard .ds{color:var(--sub);font-size:14px;line-height:1.5}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btnrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 28px;border-radius:14px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">把沒剪過的影片，<em>丟給 AI 做出 10 個特效</em></h1>
+    <p class="lead">我姊在泰國拍的一段沒剪過的燒肉 vlog，我沒碰剪輯軟體，整段交給 Claude——地標、逐樣圈點、火焰、背後大字、鮮豔調色…十個特效全是它做的。我做的只有「一句一句講我要什麼」。整套流程＋要跟它說什麼，都在下面。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+
+    <section class="action">
+      <h2 class="serif">關鍵就這一段：把你的片這樣交給 Claude</h2>
+      <div class="steps"><span>一段沒剪的原片</span><span>一句一句講特效</span><span>它寫、你看、再改</span></div>
+      <ul class="use">
+        <li>重點不是會下指令，是<b>把你腦中的畫面講清楚</b>：哪一秒、畫面上出現什麼、字長什麼樣。</li>
+        <li>把〔〕裡換成你自己的片和你要的特效就能用。它會先寫一版給你看，不對再改，不用你動剪輯軟體。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製這段貼給 Claude</button>
+      <pre id="aiPrompt" hidden>【把一段原片做成帶特效的直式短片：給 Claude 的起手式】
+做法：用 Claude ＋ HyperFrames（把影片排成可以一格一格控制的 HTML，再渲染成 MP4）。
+先跟 Claude 說：「用 HyperFrames 幫我把這段影片做成 1080×1920 的直式短片。」
+
+我的素材：
+- 一段沒剪過的原片：〔你的影片檔，例如一段 vlog〕
+- （可選）我要出現的字、地點名、品牌名：〔例如 店名、「非常好吃」〕
+
+我要的特效（一句一句講，哪一秒、畫面上出現什麼）：
+1. 〔第幾秒〕出現〔地點膠囊／逐樣圈出畫面裡的東西／放大鏡框住某處／文字動畫…〕
+2. 〔第幾秒〕把一句大字放在人後面（人去背、字在人和背景中間）
+3. 〔第幾秒〕一段「調色前 vs 調色後」左右對比
+… 照你要的往下列。
+
+規則：
+- 每個特效都跟著畫面的「那一秒」對上，不要全部擠在一起。
+- 先出一版給我看畫面（snapshot），不對我再講哪裡改，別一次做到底。
+- 字幕一句一行、不要折兩行。</pre>
+      <p class="sub" style="margin:14px 0 0">HyperFrames 是把 HTML 渲染成影片的工具，Claude 直接幫你寫版面、對時間、輸出 MP4。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">流</span>我實際怎麼做出來的：四步</h2>
+      <p class="sub">這支是我真的做出來的，不是示範。我沒開過任何剪輯軟體。</p>
+      <ol class="check">
+        <li><span class="st">1</span><b>丟一段沒剪過的原片進去</b><span class="tip">我姊（＠thaiwhat）在泰國拍的一段燒肉 vlog，完全沒剪。你用自己任何一段 vlog、開箱、側拍都行。原片的聲音我保留，當作講解的旁白。</span></li>
+        <li><span class="st">2</span><b>用 Claude ＋ HyperFrames 排成可控制的 HTML</b><span class="tip">HyperFrames 把影片做成「一格一格可以控制」的 HTML，Claude 直接幫你寫：哪個字第幾秒出現、停多久、怎麼動。你不碰時間軸，用講的。</span></li>
+        <li><span class="st">3</span><b>一句一句告訴它要什麼特效，它寫、你看、再改</b><span class="tip">我是一個特效一個特效講的：「這裡圈出白飯」「這句話用大字放在人後面」「結尾放調色前後對比」。它先出一版畫面給我看，不對我再講哪裡改——這輪才是真正省時間的地方。</span></li>
+        <li><span class="st">4</span><b>加音效、對旁白，輸出 MP4</b><span class="tip">要哪個音效卡在哪個字彈出來，也是用講的。旁白我用自己的聲音。最後讓它渲染成 1080×1920 的 MP4，直接發 IG。</span></li>
+      </ol>
+      <div class="note"><b>一句心得：</b>難的不是「會不會用工具」，是<b>你能不能把想要的畫面講清楚</b>——第幾秒、畫面上長什麼樣。講得越具體，它一次就越接近。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">10</span>這支片的 10 個特效</h2>
+      <p class="sub">全是講給 Claude、它做出來的。你可以照這張清單，挑你要的講給它。</p>
+      <div class="fx">
+        <div class="f"><span class="nn">1</span><div class="ti">地標定位</div><div class="ds">畫面上浮一顆地點膠囊，標出這是哪間店。</div></div>
+        <div class="f"><span class="nn">2</span><div class="ti">貼紙標籤</div><div class="ds">跟著口白疊上標籤貼紙：先「泰式料理」打個叉，再換成「韓式燒肉個人鍋」。</div></div>
+        <div class="f"><span class="nn">3</span><div class="ti">放大鏡搜尋</div><div class="ds">一個放大鏡框住畫面某處，帶觀眾看細節。</div></div>
+        <div class="f"><span class="nn">4</span><div class="ti">逐樣圈點</div><div class="ds">邊講邊把畫面裡的東西一樣一樣圈出來、標名字。</div></div>
+        <div class="f"><span class="nn">5</span><div class="ti">火焰插畫</div><div class="ds">講到「火可以自己調」時，疊一團插畫火。</div></div>
+        <div class="f"><span class="nn">6</span><div class="ti">文字動畫</div><div class="ds">標題、金句用動畫進場，不是硬貼一行字。</div></div>
+        <div class="f"><span class="nn">7</span><div class="ti">背後大字</div><div class="ds">人去背，一句大字放在人和背景中間，字在人後面。</div></div>
+        <div class="f"><span class="nn">8</span><div class="ti">閃亮星點</div><div class="ds">在重點畫面點綴會閃的星星，收一下視線。</div></div>
+        <div class="f"><span class="nn">9</span><div class="ti">自動字幕</div><div class="ds">照原片講話，一句一行對時上字幕。</div></div>
+        <div class="f"><span class="nn">10</span><div class="ti">鮮豔調色</div><div class="ds">結尾一段「調色前 vs 調色後」的左右對比。</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>為什麼不用剪輯軟體</h2>
+      <div class="pn">
+        <div class="bad"><b>✗ 自己開剪輯軟體一個一個拉</b>：關鍵幀、圖層、對時間軸，一個特效磨半天，十個就是一整天。</div>
+        <div class="good"><b>✓ 把想法一句一句講給 Claude</b>：它寫版面、對時間、輸出，你只負責看畫面對不對、講哪裡要改。改的速度，比自己拉快太多。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">＋</span>更多 AI 工作流招式</h2>
+      <p class="sub">每一招都是一頁或一支短片，看了就能用。</p>
+      <div class="more">
+        <a class="mcard" href="https://www.instagram.com/bryanlin_531/reels/"><div class="k">換角色</div><div class="ti">把爆紅影片換成你的角色 →</div><div class="ds">動作照原片、長相是你的角色，一句提示詞修穿模。</div></a>
+        <a class="mcard" href="https://bryanlin1531.github.io/skills/"><div class="k">AI 技能</div><div class="ti">一包爆紅技能我只留 8 個 →</div><div class="ds">整包裝下來測過，留 8 刷 9，為什麼都在。</div></a>
+        <a class="mcard" href="https://bryanlin1531.github.io/ai-assistant/"><div class="k">免費入門包</div><div class="ti">打造你的 AI 學習助手 →</div><div class="ds">滑到好內容就丟給 AI，它幫你讀完、拆好、記成規則。</div></a>
+        <a class="mcard" href="https://www.instagram.com/bryanlin_531/reels/"><div class="k">更多影片</div><div class="ti">看所有 Reel →</div><div class="ds">IG ＠bryanlin_531，一招一支短影片。</div></a>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">想自己做一支？</h2>
+      <p class="sub">先追蹤，我之後會把每個特效怎麼跟 Claude 講，一個一個拆成短片。</p>
+      <div class="btnrow">
+        <a class="btn" href="https://www.instagram.com/bryanlin_531/">追蹤 ＠bryanlin_531 →</a>
+      </div>
+    </section>
+
+    <footer>這支片的影片渲染用的是 <b>HyperFrames</b>（HTML 轉影片），特效都是講給 Claude 做的。<br>覺得有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a>　｜　Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var b=document.getElementById('copyBtn');var src=document.getElementById('aiPrompt');if(!b||!src)return;var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給 Claude';setTimeout(function(){b.textContent=label;},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});})();
+</script>
+</body>
+</html>
