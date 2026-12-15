@@ -84,44 +84,40 @@
   <div class="wrap">
 
     <section class="action">
-      <h2 class="serif">關鍵就這一段：把你的片這樣交給 Claude</h2>
-      <div class="steps"><span>一段沒剪的原片</span><span>一句一句講特效</span><span>它寫、你看、再改</span></div>
+      <h2 class="serif">關鍵就這招：先叫 Claude 抓逐字稿，再逐句標特效</h2>
+      <div class="steps"><span>抓逐字稿</span><span>每句標特效</span><span>整段丟回去做</span><span>核對微調</span></div>
       <ul class="use">
-        <li>重點不是會下指令，是<b>把你腦中的畫面講清楚</b>：哪一秒、畫面上出現什麼、字長什麼樣。</li>
-        <li>把〔〕裡換成你自己的片和你要的特效就能用。它會先寫一版給你看，不對再改，不用你動剪輯軟體。</li>
+        <li>不用你會下一堆指令。<b>讓 Claude 先把原片的話抓成帶時間的逐字稿</b>，你只要在每一句後面寫上要什麼特效。</li>
+        <li>照下面這張範本做：把〔〕換成你自己的影片和特效就能用。</li>
       </ul>
       <button class="copy" id="copyBtn" type="button">📋 複製這段貼給 Claude</button>
-      <pre id="aiPrompt" hidden>【把一段原片做成帶特效的直式短片：給 Claude 的起手式】
-做法：用 Claude ＋ HyperFrames（把影片排成可以一格一格控制的 HTML，再渲染成 MP4）。
-先跟 Claude 說：「用 HyperFrames 幫我把這段影片做成 1080×1920 的直式短片。」
+      <pre id="aiPrompt" hidden>【把一段原片做成帶特效的短片：逐字稿法】
+做法：用 Claude ＋ HyperFrames（把影片排成可一格一格控制的 HTML，再渲染成 MP4）。
 
-我的素材：
-- 一段沒剪過的原片：〔你的影片檔，例如一段 vlog〕
-- （可選）我要出現的字、地點名、品牌名：〔例如 店名、「非常好吃」〕
+① 先貼這句，讓 Claude 把原片的話抓成逐字稿：
+「幫我把這段影片的旁白抓成逐字稿，一句一句標上時間。」
 
-我要的特效（一句一句講，哪一秒、畫面上出現什麼）：
-1. 〔第幾秒〕出現〔地點膠囊／逐樣圈出畫面裡的東西／放大鏡框住某處／文字動畫…〕
-2. 〔第幾秒〕把一句大字放在人後面（人去背、字在人和背景中間）
-3. 〔第幾秒〕一段「調色前 vs 調色後」左右對比
-… 照你要的往下列。
+② 拿到逐字稿後，在每一句後面用〔〕寫上你要的特效，例如：
+00:08 來泰國～ 〔左上浮一顆地點膠囊，標店名〕
+00:20 會有白飯 〔圈出畫面裡的白飯，標字〕
+00:34 這個火可以自己調 〔疊一團插畫火〕
+…照你要的往下標。
 
-規則：
-- 每個特效都跟著畫面的「那一秒」對上，不要全部擠在一起。
-- 先出一版給我看畫面（snapshot），不對我再講哪裡改，別一次做到底。
-- 字幕一句一行、不要折兩行。</pre>
+③ 全部標好，再把整份貼回去：
+「照我標的特效，用 HyperFrames 做成 1080×1920 直式短片。先出一版畫面給我看，不對我再講哪裡改。字幕一句一行、別折兩行。」</pre>
       <p class="sub" style="margin:14px 0 0">HyperFrames 是把 HTML 渲染成影片的工具，Claude 直接幫你寫版面、對時間、輸出 MP4。</p>
     </section>
 
     <section>
       <h2><span class="n serif">流</span>我實際怎麼做出來的：四步</h2>
-      <p class="sub">這支是我真的做出來的，不是示範。我沒開過任何剪輯軟體。</p>
+      <p class="sub">這支是我真的做出來的，不是示範。核心就是「逐字稿當底稿」。</p>
       <ol class="check">
-        <li><span class="st">1</span><b>丟一段沒剪過的原片進去</b><span class="tip">我姊（＠thaiwhat）在泰國拍的一段燒肉 vlog，完全沒剪。你用自己任何一段 vlog、開箱、側拍都行。原片的聲音我保留，當作講解的旁白。</span></li>
-        <li><span class="st">2</span><b>用 Claude ＋ HyperFrames 排成可控制的 HTML</b><span class="tip">HyperFrames 把影片做成「一格一格可以控制」的 HTML，Claude 直接幫你寫：哪個字第幾秒出現、停多久、怎麼動。你不碰時間軸，用講的。</span></li>
-        <li><span class="st">3</span><b>一句一句告訴它要什麼特效，它寫、你看、再改</b><span class="tip">我是一個特效一個特效講的：「這裡圈出白飯」「這句話用大字放在人後面」「結尾放調色前後對比」。它先出一版畫面給我看，不對我再講哪裡改——這輪才是真正省時間的地方。</span></li>
-        <li><span class="st">4</span><b>加音效、對旁白，輸出 MP4</b><span class="tip">要哪個音效卡在哪個字彈出來，也是用講的。旁白我用自己的聲音。最後讓它渲染成 1080×1920 的 MP4，直接發 IG。</span></li>
+        <li><span class="st">1</span><b>讓 Claude 把原片的逐字稿抓出來</b><span class="tip">先讓它聽原片、把旁白一句一句抓成帶時間的逐字稿。這張逐字稿就是你的工作底稿——後面所有特效都掛在它上面。</span></li>
+        <li><span class="st">2</span><b>在每段逐字稿加上你要的特效</b><span class="tip">哪一句要出現什麼，就寫在那句後面：圈白飯、浮地標、疊火、背後大字、結尾調色對比…一句一句標清楚。你是在「編劇」，不是在拉時間軸。</span></li>
+        <li><span class="st">3</span><b>把整份送給 Claude 去製作</b><span class="tip">標好的逐字稿整份丟回去，它照你標的，一鏡一鏡寫版面、對好時間、做出來。你不用碰任何剪輯軟體。</span></li>
+        <li><span class="st">4</span><b>和 Claude 核對、做細部調整</b><span class="tip">它先出一版畫面給你看，你對照逐字稿檢查哪裡不對（字慢了、特效位置歪了），再講哪裡改。這輪來回才是真正省時間的地方。</span></li>
       </ol>
-      <div class="note"><b>一句心得：</b>難的不是「會不會用工具」，是<b>你能不能把想要的畫面講清楚</b>——第幾秒、畫面上長什麼樣。講得越具體，它一次就越接近。</div>
+      <div class="note"><b>為什麼用逐字稿：</b>把「原片的話」和「你要的特效」綁在同一張表上，Claude 就知道每個特效該卡在第幾秒。你只管標，它負責做。</div>
     </section>
 
     <section>
