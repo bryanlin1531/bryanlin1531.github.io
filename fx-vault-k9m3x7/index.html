@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特效收錄庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('fxlib-theme')||'ig')}catch(e){}</script>
+<style>
+  /* ===== 三套可切換配色 ===== 預設 IG 風格 */
+  :root,[data-theme="ig"]{
+    --bg:#f4f6f9; --bg2:#eaf2ff; --card:#ffffff; --card2:#f3f7fc; --line:#dbe3ee; --line2:#c6d3e4;
+    --ink:#1e3a5f; --ink2:#4a6187; --ink3:#8aa0bd;
+    --acc:#2ec8de; --acc-d:#1e3a5f; --acc2:#f5c518; --grn:#1f9d63; --onacc:#06303a;
+    --toolbar:rgba(244,246,249,.92); --prev1:#17314f; --prev2:#0e2036; --mat:#1e3a5f;
+    --t-text:#2ec8de; --t-data:#4a9eff; --t-card:#ff8c42; --t-social:#ff6fae;
+    --t-trans:#9b8cff; --t-subject:#36e0a0; --t-vfx:#ff5a6e; --t-material:#f5c518; --t-struct:#58c6d6;
+    --scn1:#5b6b80; --scn2:#4a586b; --scn3:#3a4556; --scn4:#2e3744;
+    --sbk1:rgba(120,170,220,.32); --sbk2:rgba(150,200,235,.24); --svig:rgba(20,30,45,.82); --ova:#f5c518; --ovb:#2ec8de;
+    --tl-hf:#1f9d63; --tl-ai:#ff5a6e; --tl-mat:#2ec8de; --tl-d3:#9b8cff; --tl-bg:#eef3fa;
+  }
+  [data-theme="neon"]{  /* ① 深色霓虹綠（原版） */
+    --bg:#0b0d10; --bg2:#12151a; --card:#161a20; --card2:#1c2129; --line:#262c36; --line2:#323a46;
+    --ink:#eef2f6; --ink2:#aeb7c4; --ink3:#7d8794;
+    --acc:var(--ovb); --acc-d:#a4d400; --acc2:#ffb64a; --grn:#6ee7a8; --onacc:#0b0d10;
+    --toolbar:rgba(11,13,16,.86); --prev1:#10151b; --prev2:#0a0d11; --mat:#ffb64a;
+    --t-text:var(--ovb); --t-data:#5ad0ff; --t-card:#ffb64a; --t-social:#ff7ab6;
+    --t-trans:#b58cff; --t-subject:#6ee7a8; --t-vfx:#ff6a5a; --t-material:#e0c58a; --t-struct:#8fd0c0;
+    --scn1:#4a5b4e; --scn2:#3b4740; --scn3:#2b332e; --scn4:#222824;
+    --sbk1:rgba(198,242,78,.16); --sbk2:rgba(90,208,255,.10); --svig:rgba(8,10,13,.86); --ova:#ffd23f; --ovb:#c6f24e;
+    --tl-hf:var(--ovb); --tl-ai:#ff8a7a; --tl-mat:#6ee7a8; --tl-d3:#5ad0ff; --tl-bg:#0e1114;
+  }
+  [data-theme="cream"]{  /* ② 米白＋金＋墨棕 */
+    --bg:#f7f2e9; --bg2:#efe7d8; --card:#fffdf8; --card2:#f6efe1; --line:#e6dccb; --line2:#d8ccb6;
+    --ink:#2b2420; --ink2:#62574d; --ink3:#8a7d6e;
+    --acc:#9a6c27; --acc-d:#7a521a; --acc2:#b3261e; --grn:#1f7a4d; --onacc:#fffdf8;
+    --toolbar:rgba(247,242,233,.92); --prev1:#3a332c; --prev2:#262019; --mat:#9a6c27;
+    --t-text:#c08a2e; --t-data:#2f8da0; --t-card:#cf6a3a; --t-social:#c25a8f;
+    --t-trans:#8a6bc8; --t-subject:#2f9d63; --t-vfx:#d14a3b; --t-material:#a9823f; --t-struct:#4a97a3;
+    --scn1:#5c5142; --scn2:#4a4034; --scn3:#372f26; --scn4:#2b241d;
+    --sbk1:rgba(240,215,160,.34); --sbk2:rgba(235,205,150,.26); --svig:rgba(45,36,29,.82); --ova:#efc879; --ovb:#5cb98a;
+    --tl-hf:#1f7a4d; --tl-ai:#c0392b; --tl-mat:#2f8da0; --tl-d3:#8a6bc8; --tl-bg:#f6efe1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:
+      radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb,var(--acc) 8%,transparent), transparent 60%),
+      radial-gradient(900px 500px at -5% 10%, color-mix(in srgb,var(--grn) 7%,transparent), transparent 55%),
+      var(--bg);
+    color:var(--ink); font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.6; padding-bottom:80px}
+
+  .wrap{max-width:1380px;margin:0 auto;padding:0 28px}
+
+  /* ---- Header ---- */
+  header{padding:54px 0 30px;position:relative}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.14em;
+    color:var(--acc);font-weight:700;text-transform:uppercase;margin-bottom:18px}
+  .kicker .dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+  h1{font-size:clamp(42px,7vw,78px);line-height:1.02;font-weight:850;letter-spacing:-.01em}
+  h1 .g{color:var(--acc)}
+  .sub{margin-top:18px;font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:760px}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;min-width:120px}
+  .stat b{display:block;font-size:34px;font-weight:850;color:var(--ink);line-height:1}
+  .stat span{font-size:13px;color:var(--ink3);letter-spacing:.05em}
+
+  /* ---- How to use ---- */
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:30px 0 8px}
+  .how .c{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .how .c h3{font-size:16px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+  .how .c h3 i{font-style:normal;font-size:19px}
+  .how .c p{font-size:15px;color:var(--ink2)}
+  .how .c p b{color:var(--acc)}
+  .play{margin:34px 0 8px}
+  .play>h2{font-size:clamp(19px,2.2vw,23px);font-weight:850;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .play>h2 i{font-style:normal}
+  .play .lead{color:var(--ink2);font-size:15px;line-height:1.6;margin-bottom:20px;max-width:960px}
+  .play .lead b{color:var(--acc)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:24px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+  .step b{display:block;color:var(--acc);font-size:13px;margin-bottom:6px;font-weight:800}
+  .step span{font-size:13.5px;color:var(--ink2);line-height:1.5}
+  .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+  .ex .card2{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-top:3px solid var(--acc);border-radius:16px;padding:22px 22px 20px}
+  .ex .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--acc);
+    background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:6px;padding:3px 9px;margin-bottom:10px}
+  .ex h3{font-size:17px;font-weight:850;margin-bottom:5px}
+  .ex .brief{font-size:13.5px;color:var(--ink2);line-height:1.5;margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+  .ex ol{list-style:none;counter-reset:n}
+  .ex li{counter-increment:n;position:relative;padding:9px 0 9px 32px;font-size:13.5px;color:var(--ink2);line-height:1.5;border-bottom:1px dashed var(--line)}
+  .ex li:last-child{border-bottom:0}
+  .ex li::before{content:counter(n);position:absolute;left:0;top:8px;width:21px;height:21px;border-radius:50%;
+    background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc);font-weight:800;font-size:11px;
+    display:flex;align-items:center;justify-content:center}
+  .ex li b{color:var(--ink);font-weight:800}
+  .ex li em{font-style:normal;color:var(--acc)}
+  .ex .chain{margin-top:14px;font-size:12.5px;color:var(--ink3);line-height:1.5}
+  .ex .chain b{color:var(--ink2)}
+  .dae{margin:58px 0 0;border-top:1px solid var(--line);padding-top:40px}
+  .dae>h2{font-size:clamp(19px,2.2vw,23px);font-weight:850;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .dae .intro{color:var(--ink2);font-size:14.5px;line-height:1.6;margin-bottom:22px;max-width:980px}
+  .dae .intro b{color:var(--acc)} .dae .intro a{color:var(--acc);text-decoration:none}
+  .rules{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-left:3px solid var(--acc2);border-radius:16px;padding:20px 24px;margin-bottom:30px}
+  .rules h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .rules ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px 26px;list-style:none}
+  .rules li{font-size:13.5px;color:var(--ink2);line-height:1.5;padding-left:18px;position:relative}
+  .rules li::before{content:"▸";position:absolute;left:0;color:var(--acc2)}
+  .rules li b{color:var(--ink)}
+  .catblk{margin-bottom:30px}
+  .catblk .ch{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+  .catblk .ch .L{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:850;color:var(--acc)}
+  .catblk .ch h3{font-size:17px;font-weight:800}
+  .catblk .ch span{font-size:13px;color:var(--ink3)}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:16px}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .dcard:hover{border-color:var(--line2)}
+  /* 9:16 口播畫面示意：實景背景 + 分身B 真人 + 特效疊加 */
+  .scene{position:relative;aspect-ratio:9/16;overflow:hidden;isolation:isolate;
+    background:linear-gradient(176deg,var(--scn1) 0%,var(--scn2) 34%,var(--scn3) 70%,var(--scn4) 100%)}
+  .scene::before{content:"";position:absolute;inset:0;z-index:0;
+    background:radial-gradient(42% 30% at 16% 14%, var(--sbk1), transparent 70%),
+      radial-gradient(38% 26% at 86% 10%, var(--sbk2), transparent 70%),
+      radial-gradient(60% 34% at 50% 104%, var(--svig), transparent 72%)}
+  .scene .desk{position:absolute;left:0;right:0;bottom:0;height:20%;z-index:1;
+    background:linear-gradient(180deg, rgba(60,48,40,.0), rgba(54,42,34,.7));border-top:1px solid rgba(255,230,200,.08)}
+  .scene .av{position:absolute;left:50%;bottom:-1%;width:106%;transform:translateX(-50%);z-index:2;
+    filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+  .scene .ovb{position:absolute;inset:0;z-index:1}   /* 身後層（抠像款） */
+  .scene .ov{position:absolute;inset:0;z-index:3;pointer-events:none;font-family:inherit}  /* 身前/頭頂層 */
+  .scene .ph{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:center;
+    padding-top:10%;color:rgba(255,255,255,.5);font-size:11.5px}
+  /* 疊加通用小元件 */
+  .scene .chip{position:absolute;background:#fff;color:#111;border-radius:9px;padding:5px 9px;font-weight:800;
+    font-size:10.5px;box-shadow:0 4px 10px rgba(0,0,0,.3);line-height:1.2}
+  .scene .kw{color:var(--acc-d,#1a7a3c)}
+  .scene .big{position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;
+    text-shadow:0 3px 10px rgba(0,0,0,.5);line-height:.95}
+  /* === 生命週期：一輪 --T 秒。A 空→進→持→退→空；B 進→持到尾；C 持續動。
+        內部元件只做「進場→保持」，退場/持續由 .scene 的容器動畫統一驅動 === */
+  .scene{--T:5s}
+  @keyframes lifeA{0%,74%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(.985)}}
+  @keyframes lifeB{0%,95%{opacity:1}99%,100%{opacity:0}}
+  .scene.life-a .ov,.scene.life-a .ovb{animation:lifeA var(--T) ease-in-out infinite}
+  .scene.life-b .ov,.scene.life-b .ovb{animation:lifeB var(--T) ease-in-out infinite}
+  /* life-c：容器不退場，靠內部連續動畫（spin/scrl/blink/marquee） */
+  /* === 人物動作：每張都有微呼吸不再杵著；人物類效果有強動作 === */
+  .scene .av{animation:avidle var(--T) ease-in-out infinite}
+  @keyframes avidle{0%,100%{transform:translateX(-50%) scale(1)}48%{transform:translateX(-50%) translateY(-0.7%) scale(1.013)}}
+  .scene.av-in .av{animation:avin var(--T) cubic-bezier(.2,.7,.3,1) infinite both}
+  @keyframes avin{0%{transform:translateX(-50%) translateY(44%) scale(1);opacity:0}10%{opacity:1}15%,100%{transform:translateX(-50%) translateY(0) scale(1);opacity:1}}
+  .scene.av-zoom .av{animation:avzoom var(--T) ease-in-out infinite}
+  @keyframes avzoom{0%{transform:translateX(-50%) scale(1)}30%,74%{transform:translateX(-50%) translateY(-4%) scale(1.2)}100%{transform:translateX(-50%) scale(1)}}
+  .scene.av-pop .av{transform-origin:50% 16%;animation:avpop var(--T) cubic-bezier(.3,1.5,.5,1) infinite}
+  @keyframes avpop{0%{transform:translateX(-50%) scale(1)}26%,72%{transform:translateX(-50%) scale(1.17)}100%{transform:translateX(-50%) scale(1)}}
+  /* 破框而出：框固定，人(在框前)從小放大→頭/手/肩溢出框上緣與兩側；但框底以下裁掉，下半身不露出框外、切齊框底，像從框裡冒出來 */
+  .scene.brk .av{display:none}
+  .scene.brk{overflow:hidden}
+  .brk .pbg{position:absolute;inset:0;background:radial-gradient(130% 95% at 50% 30%,#1b2a44,#0a111d 80%);z-index:1}
+  .brk .frm{position:absolute;left:10%;right:10%;top:15%;bottom:32%;border:3px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.4),0 0 0 2000px rgba(0,0,0,.32);z-index:2;pointer-events:none}
+  .brk .per{position:absolute;inset:0;z-index:3;clip-path:inset(0 0 32% 0)}
+  .brk .per img{position:absolute;left:50%;bottom:32%;width:104%;transform-origin:50% 100%;animation:brkgrow var(--T) cubic-bezier(.3,1.08,.45,1) infinite}
+  @keyframes brkgrow{0%,28%{transform:translateX(-50%) scale(.64)}46%,82%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%) scale(.64)}}
+  .brk .bl line{stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:0;transform-origin:center;animation:blb var(--T) ease-out infinite}
+  @keyframes blb{0%,42%{opacity:0;transform:scale(.3)}53%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.15)}}
+  /* 走出畫框（L22）：破框的白卡淺底版——淺模糊底＋白邊卡片，人從卡裡放大、頭手衝出卡 */
+  .brk.brk-lite .pbg{background:radial-gradient(120% 90% at 50% 36%,#f3f5f8,#d6dce4 86%)}
+  .brk.brk-lite .frm{border:6px solid #fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.2),0 0 0 2000px rgba(0,0,0,.05)}
+  .scene.av-sway .av{animation:avsway var(--T) ease-in-out infinite}
+  @keyframes avsway{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-51.5%) rotate(-1.2deg)}75%{transform:translateX(-48.5%) rotate(1.2deg)}}
+  .scene.av-shake .av{animation:avshk var(--T) linear infinite}
+  @keyframes avshk{0%,14%,30%,100%{transform:translateX(-50%) scale(1)}17%{transform:translateX(-52.5%) scale(1.01)}20%{transform:translateX(-47.5%)}23%{transform:translateX(-51.5%)}26%{transform:translateX(-48.5%)}}
+  /* 數據動法（照原片記錄補）：數字 0→目標跳動、圓環填充、長條生長 */
+  @property --cu{syntax:"<integer>";inherits:false;initial-value:0}
+  .cu{counter-reset:cu var(--cu);animation:cuA var(--T) ease-out infinite}
+  .cu::after{content:counter(cu)}
+  @keyframes cuA{0%{--cu:0}42%,100%{--cu:var(--cuT,0)}}
+  @property --rg{syntax:"<percentage>";inherits:false;initial-value:0%}
+  .ringfx{animation:ringA var(--T) ease-out infinite}
+  @keyframes ringA{0%{--rg:0%}46%,100%{--rg:var(--rgT,100%)}}
+  .barg{transform-origin:left;animation:bargA var(--T) ease-out infinite}
+  @keyframes bargA{0%{transform:scaleX(0)}44%,100%{transform:scaleX(1)}}
+  /* X25 背景後退：身後層背景慢慢縮成圓角卡（人在前、不動） */
+  .x25void{position:absolute;inset:0;background:#05070c}
+  .x25bg{position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 42%,#3c4d74,#141f34 82%);transform-origin:50% 46%;animation:x25a var(--T) cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes x25a{0%,8%{transform:scale(1);border-radius:0;box-shadow:0 0 0 0 rgba(0,0,0,0)}100%{transform:scale(.56);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.2)}}
+  /* 環繞文字 V29：文字水平環繞頭部，轉到前面大而清(人前)、轉到後面小而淡(沒入頭後) */
+  .v29w{position:absolute;top:35%;font-weight:800;color:#fff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+  .v29fr{animation:v29pos var(--T) linear infinite,v29fro var(--T) linear infinite}
+  .v29bk{animation:v29pos var(--T) linear infinite,v29bko var(--T) linear infinite}
+  @keyframes v29pos{0%{left:50%;transform:translate(-50%,-50%) scale(1)}25%{left:85%;transform:translate(-50%,-50%) scale(.72)}50%{left:50%;transform:translate(-50%,-50%) scale(.46)}75%{left:15%;transform:translate(-50%,-50%) scale(.72)}100%{left:50%;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes v29fro{0%{opacity:1}22%{opacity:.55}38%{opacity:0}62%{opacity:0}78%{opacity:.55}100%{opacity:1}}
+  @keyframes v29bko{0%{opacity:0}22%{opacity:.4}38%{opacity:.72}50%{opacity:.82}62%{opacity:.72}78%{opacity:.4}100%{opacity:0}}
+  /* 進場元件：進場→保持，不自行退場 */
+  @keyframes fxpop{0%{opacity:0;transform:translateY(10px) scale(.9)}13%{opacity:1;transform:translateY(0) scale(1.03)}19%,100%{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes fxbig{0%{opacity:0;transform:scale(.5)}15%{opacity:1;transform:scale(1.04)}22%,100%{opacity:1;transform:scale(1)}}
+  .scene .chip{animation:fxpop var(--T) ease-in-out infinite both}
+  .scene .chip:nth-child(2){animation-delay:.22s}
+  .scene .chip:nth-child(3){animation-delay:.44s}
+  .scene .chip:nth-child(4){animation-delay:.66s}
+  .scene .chip:nth-child(5){animation-delay:.88s}
+  .scene .big{animation:fxbig var(--T) ease-in-out infinite both}
+  /* === 重建示意動畫（進場→保持）=== */
+  @keyframes v25fall{0%{opacity:0;transform:translate(0,0) rotate(0)}7%{opacity:1}22%{transform:translate(0,0) rotate(0)}46%,100%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--rot))}}
+  .v25 .ch{position:absolute;top:13%;font-size:23px;font-weight:900;text-shadow:0 3px 6px rgba(0,0,0,.6);animation:v25fall var(--T) cubic-bezier(.5,0,.62,1) infinite both}
+  @keyframes g01spin{to{transform:rotate(360deg)}}
+  @keyframes g01title{0%{opacity:0;transform:scale(1.65)}17%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+  .g01rays{position:absolute;inset:-34%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,198,96,0) 0 7deg,rgba(255,198,96,.55) 7deg 9deg,rgba(255,198,96,0) 9deg 18deg);animation:g01spin 10s linear infinite;-webkit-mask:radial-gradient(44% 44% at 50% 42%,#000 8%,transparent 72%);mask:radial-gradient(44% 44% at 50% 42%,#000 8%,transparent 72%)}
+  .g01t{display:inline-block;animation:g01title var(--T) ease-in-out infinite both}
+  @keyframes bargrow{0%,8%{transform:scaleY(0)}38%,100%{transform:scaleY(1)}}
+  @keyframes barval{0%,12%{opacity:0;transform:translateY(7px)}40%,100%{opacity:1;transform:translateY(0)}}
+  .d04 .bar{transform-origin:bottom;animation:bargrow var(--T) ease-out infinite both}
+  .d04 .val{animation:barval var(--T) ease-out infinite both}
+  @keyframes x02ln{0%{opacity:0;transform:translateX(-6px)}22%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(0)}}
+  .x02 .ln{animation:x02ln var(--T) ease-in-out infinite both}
+  @keyframes wallin{0%{opacity:0;transform:scale(.4)}17%{opacity:.95;transform:scale(1)}100%{opacity:.95;transform:scale(1)}}
+  .x26 .tile{animation:wallin var(--T) ease-out infinite both}
+  /* === 共用動畫工具組（進場→保持；以 animation-delay 錯開）=== */
+  @keyframes fi{0%{opacity:0}12%{opacity:1}100%{opacity:1}}
+  @keyframes fu{0%{opacity:0;transform:translateY(10px)}14%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes sr{0%{opacity:0;transform:translateX(24px)}16%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(0)}}
+  @keyframes sl{0%{opacity:0;transform:translateX(-24px)}16%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(0)}}
+  @keyframes popin{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.09)}19%,100%{opacity:1;transform:scale(1)}}
+  @keyframes gw{0%,6%{transform:scaleY(0)}30%,100%{transform:scaleY(1)}}
+  @keyframes ri{0%{opacity:0;transform:translateY(7px)}22%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.12}}
+  @keyframes scrl{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+  @keyframes typ{0%{width:0}15%{width:100%}100%{width:100%}}
+  .fx-fi{animation:fi var(--T) ease-in-out infinite both}
+  .fx-fu{animation:fu var(--T) ease-in-out infinite both}
+  .fx-sr{animation:sr var(--T) ease-in-out infinite both}
+  .fx-sl{animation:sl var(--T) ease-in-out infinite both}
+  .fx-pop{animation:popin var(--T) ease-in-out infinite both}
+  .fx-gw{transform-origin:bottom;animation:gw var(--T) ease-out infinite both}
+  .fx-ri{animation:ri var(--T) ease-out infinite both}
+  .fx-flt{animation:flt 3.2s ease-in-out infinite both}
+  .fx-spin{animation:spin 10s linear infinite}
+  .fx-blink{animation:blink 1s steps(1) infinite}
+  .fx-scrl{animation:scrl 6s linear infinite}
+  .fx-shake{animation:shake .5s ease-in-out infinite both}
+  .fx-type{display:inline-block;overflow:hidden;white-space:nowrap;animation:typ var(--T) ease infinite both}
+  /* === 核對原片後補的動態（2026-12-15）=== */
+  .scene.noav .av{display:none}
+  .mq{display:inline-flex;white-space:nowrap;animation:mqA 4s linear infinite}
+  @keyframes mqA{to{transform:translateX(-50%)}}
+  .jelly{display:inline-block;animation:jellyA var(--T) ease-in-out infinite both}
+  @keyframes jellyA{0%,68%,100%{transform:scale(1,1)}74%{transform:scale(1.3,.72)}80%{transform:scale(.78,1.24)}86%{transform:scale(1.1,.92)}93%{transform:scale(.96,1.04)}}
+  .flap{display:inline-block;animation:flapA var(--T) cubic-bezier(.12,.86,.28,1) infinite both}
+  @keyframes flapA{0%{transform:translateY(0)}58%,100%{transform:translateY(-83.333%)}}
+  .tear{animation:tearA var(--T) ease-in-out infinite both}
+  @keyframes tearA{0%,8%{transform:translateY(440%)}72%,100%{transform:translateY(-150%)}}
+  .lsw{display:inline-block;animation:lswA var(--T) cubic-bezier(.2,.8,.3,1) infinite both}
+  @keyframes lswA{0%{transform:translateY(0)}18%{transform:translateY(-25%)}36%{transform:translateY(-50%)}52%,100%{transform:translateY(-75%)}}
+  .kara{background:linear-gradient(90deg,var(--ova) 0 50%,#fff 50% 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:karaA var(--T) ease-out infinite both}
+  @keyframes karaA{0%,8%{background-position:112% 0}54%,100%{background-position:-12% 0}}
+  .ff1{animation:ff1A var(--T) ease-in-out infinite both}
+  .ff2{animation:ff2A var(--T) ease-in-out infinite both}
+  @keyframes ff1A{0%,34%{opacity:1}44%,100%{opacity:0}}
+  @keyframes ff2A{0%,37%{opacity:0}47%,100%{opacity:1}}
+  .gray{animation:grayA var(--T) ease-in-out infinite both}
+  @keyframes grayA{0%,28%{background:#4a3a6b;filter:none}44%,100%{background:#2f2f36;filter:grayscale(1) brightness(.7)}}
+  .gth{animation:gthA var(--T) ease-in infinite both}
+  @keyframes gthA{0%{opacity:0;transform:translate(var(--gx),var(--gy)) scale(.3)}18%{opacity:1}50%{opacity:1;transform:translate(0,0) scale(1)}66%,100%{opacity:0;transform:translate(0,0) scale(.6)}}
+  .draw{stroke-dasharray:var(--len,320);animation:drawA var(--T) ease-out infinite both}
+  @keyframes drawA{0%,8%{stroke-dashoffset:var(--len,320)}50%,100%{stroke-dashoffset:0}}
+  .t02a{animation:t02aA var(--T) ease-in-out infinite both}
+  .t02b{animation:t02bA var(--T) ease-in-out infinite both}
+  @keyframes t02aA{0%{opacity:0;transform:translateX(34px)}12%{opacity:1;transform:translateX(0)}42%{opacity:1;transform:translateX(0)}54%{opacity:0;transform:translateX(-46px)}100%{opacity:0;transform:translateX(-46px)}}
+  @keyframes t02bA{0%,42%{opacity:0;transform:translateX(34px)}56%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(0)}}
+  .sega{animation:segaA var(--T) ease-in-out infinite both}
+  .segb{animation:segbA var(--T) ease-in-out infinite both}
+  .segc{animation:segcA var(--T) ease-in-out infinite both}
+  @keyframes segaA{0%{opacity:0;transform:translateX(24px)}8%{opacity:1;transform:translateX(0)}26%{opacity:1}33%{opacity:0;transform:translateX(-24px)}100%{opacity:0}}
+  @keyframes segbA{0%,33%{opacity:0;transform:translateX(24px)}41%{opacity:1;transform:translateX(0)}58%{opacity:1}65%{opacity:0;transform:translateX(-24px)}100%{opacity:0}}
+  @keyframes segcA{0%,65%{opacity:0;transform:translateX(24px)}73%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(0)}}
+  .revx{animation:revxA var(--T) ease-in-out infinite both}
+  @keyframes revxA{0%,10%{width:12%}50%{width:86%}90%,100%{width:50%}}
+  .d10n{display:inline-block;animation:d10nA var(--T) steps(1,end) infinite both}
+  @keyframes d10nA{0%{transform:translateY(0)}25%{transform:translateY(-25%)}50%{transform:translateY(-50%)}75%,100%{transform:translateY(-75%)}}
+  .d10c{animation:d10cA var(--T) steps(1,end) infinite both}
+  @keyframes d10cA{0%{filter:hue-rotate(0deg)}25%{filter:hue-rotate(70deg)}50%{filter:hue-rotate(150deg)}75%,100%{filter:hue-rotate(220deg)}}
+  .x01o{position:absolute;top:61%;width:30px;height:46px;border-radius:8px;box-shadow:0 4px 11px rgba(0,0,0,.3)}
+  .x01fr{animation:v29pos var(--T) linear infinite,v29fro var(--T) linear infinite}
+  .x01bk{animation:v29pos var(--T) linear infinite,v29bko var(--T) linear infinite}
+  .c21hl{isolation:isolate}
+  .c21hl::before{content:"";position:absolute;left:-3px;top:9%;bottom:7%;width:0;background:#ffe24a;border-radius:2px;z-index:-1;animation:c21sw var(--T) ease infinite both}
+  @keyframes c21sw{0%,14%{width:0}44%,100%{width:calc(100% + 6px)}}
+  .t01z{transform-origin:50% 50%;animation:t01zoom var(--T) linear infinite}
+  @keyframes t01zoom{from{transform:scale(1)}to{transform:scale(1.6129)}}
+  .fx-typc{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid currentColor;animation:typ var(--T) ease infinite both,curbl .72s step-end infinite}
+  @keyframes curbl{0%,100%{border-color:currentColor}50%{border-color:transparent}}
+  .dmeta{padding:11px 13px 13px;display:flex;flex-direction:column;gap:5px}
+  .dmeta .top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .dmeta .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:11px;color:var(--acc)}
+  .dmeta .dn{font-weight:850;font-size:14.5px}
+  .dmeta .mat{font-size:9.5px;font-weight:800;color:var(--mat);border:1px solid color-mix(in srgb,var(--mat) 40%,transparent);border-radius:5px;padding:1px 5px}
+  .dmeta .dd{font-size:12.5px;color:var(--ink2);line-height:1.45}
+  @media(max-width:640px){.dgrid{grid-template-columns:1fr 1fr}}
+
+  /* ---- Toolbar ---- */
+  .toolbar{position:sticky;top:0;z-index:30;background:var(--toolbar);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);padding:16px 0;margin-top:34px}
+  .toolbar .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .search{flex:1;min-width:230px;position:relative}
+  .search input{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:12px;
+    color:var(--ink);font-size:16px;padding:13px 16px 13px 44px;outline:none;font-family:inherit}
+  .search input:focus{border-color:var(--acc)}
+  .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);opacity:.5}
+  .count{font-size:14px;color:var(--ink3);white-space:nowrap}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;
+    padding:8px 15px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;user-select:none;font-family:inherit}
+  .chip:hover{border-color:var(--ink3);color:var(--ink)}
+  .chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+  .chip .n{opacity:.6;font-weight:700;margin-left:5px}
+  .chip.on .n{opacity:.85}
+
+  /* ---- Cards grid ---- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px;margin-top:26px}
+  .fx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.18s}
+  .fx:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+  .fx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cc)}
+  .fx .prev{aspect-ratio:16/10;border-radius:12px;background:
+      radial-gradient(120% 120% at 50% 0%, var(--prev1), var(--prev2));
+    border:1px solid var(--line);margin:4px 0 14px;overflow:hidden;color:var(--cc)}
+  .fx .prev svg{display:block;width:100%;height:100%}
+  .fx .prev.ph{display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:12.5px}
+  .fx .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .fx .name{font-size:22px;font-weight:850;letter-spacing:-.01em}
+  .fx .cat{font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:7px;white-space:nowrap;
+    background:color-mix(in srgb,var(--cc) 18%,transparent);color:var(--cc);border:1px solid color-mix(in srgb,var(--cc) 35%,transparent)}
+  .fx .alias{font-size:12.5px;color:var(--ink3);margin-bottom:13px;min-height:16px}
+  .fx .look{font-size:15px;color:var(--ink);margin-bottom:14px}
+  .fx .meta{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line)}
+  .fx .m{display:flex;gap:8px;font-size:13px;line-height:1.45}
+  .fx .m .lab{color:var(--ink3);flex:0 0 42px;font-weight:700}
+  .fx .m .val{color:var(--ink2)}
+  .fx .m .val b{color:var(--ink)}
+  .tool{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin:2px 4px 0 0;
+    background:var(--tl-bg);border:1px solid var(--line2);color:var(--ink2)}
+  .tool.hf{color:var(--tl-hf);border-color:color-mix(in srgb,var(--tl-hf) 42%,transparent)}
+  .tool.ai{color:var(--tl-ai);border-color:color-mix(in srgb,var(--tl-ai) 42%,transparent)}
+  .tool.mat{color:var(--tl-mat);border-color:color-mix(in srgb,var(--tl-mat) 42%,transparent)}
+  .tool.d3{color:var(--tl-d3);border-color:color-mix(in srgb,var(--tl-d3) 42%,transparent)}
+  .src{font-size:12px;color:var(--ink3)}
+  .src b{color:var(--acc2);font-weight:700}
+  .empty{text-align:center;color:var(--ink3);padding:60px;font-size:17px;display:none}
+
+  /* ---- Section divider in grid ---- */
+  footer{margin-top:60px;border-top:1px solid var(--line);padding-top:32px;color:var(--ink3);font-size:14px}
+  footer h4{color:var(--ink);font-size:15px;margin-bottom:12px;font-weight:800}
+  footer .legend{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:24px}
+  footer .legend span{display:flex;align-items:center;gap:7px}
+  footer .credits{line-height:1.9}
+  footer .credits b{color:var(--ink2)}
+  .themesw{position:absolute;top:34px;right:0;z-index:5;display:flex;gap:4px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:3px;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}
+  .themesw button{border:0;background:transparent;color:var(--ink2);font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .themesw button:hover{color:var(--ink)}
+  .themesw button.on{background:var(--acc);color:var(--onacc)}
+  @media(max-width:640px){.wrap{padding:0 16px}header{padding:34px 0 20px}.grid{grid-template-columns:1fr}.themesw{position:static;margin:0 0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="themesw" id="themesw" title="切換配色">
+      <button data-t="ig">IG</button><button data-t="cream">米金</button><button data-t="neon">霓虹綠</button>
+    </div>
+    <div class="kicker"><span class="dot"></span>影片特效 · 參考庫 · 通用</div>
+    <h1>特效<span class="g">收錄庫</span></h1>
+    <p class="sub">拆解各個 IG Reel 的 AI／程式剪輯特效，歸併成一份可查的參考庫。之後任何影片需要特效時，依這份庫判斷哪些符合、給建議、用我們的工具鏈做出來。</p>
+    <div class="stats">
+      <div class="stat"><b id="fxCount">—</b><span>收錄特效</span></div>
+      <div class="stat"><b>11</b><span>特效大類</span></div>
+    </div>
+  </header>
+
+  <div class="how">
+    <div class="c"><h3><i>🎯</i>怎麼用這份庫</h3><p>先想這支影片的<b>題材與情緒</b>（開場／數據／轉場／強調／收束），用下方分類瀏覽找對應特效，看描述判斷合不合，再照「重現」欄用工具鏈做。</p></div>
+    <div class="c"><h3><i>💡</i>給建議的原則</h3><p>除非已有固定風格，<b>每次都主動建議</b>該用哪幾個特效、為什麼適合這支片——一支影片通常挑 3～6 個特效搭配，不是全上。</p></div>
+    <div class="c"><h3><i>🛠️</i>重現工具鏈</h3><p><span class="tool hf">HyperFrames</span>程式渲染（多數）<span class="tool mat">去背</span>人物合成類先 person-matting<span class="tool ai">AI生成</span>環境/鏡頭類<span class="tool d3">3D</span>Blender。</p></div>
+  </div>
+
+  <section class="play">
+    <h2><i>📋</i>給建議範例：怎麼用這份庫</h2>
+    <p class="lead">判準很簡單：<b>目的 × 情緒 × 題材</b>。先想這支影片每一段要幹嘛（開場抓人／講數據／轉場／強調／收束 CTA），再到庫裡依分類挑對應特效。一支通常挑 <b>3～6 個</b>、不堆滿；功能相近的只留最合適那一個。下面是三個常見情境的完整示範。</p>
+    <div class="steps">
+      <div class="step"><b>① 定目的</b><span>這支要幹嘛？逐段列出：開場／數據／轉場／強調／收束。</span></div>
+      <div class="step"><b>② 標情緒節點</b><span>哪幾秒要「哇」、哪裡要看清楚、哪裡收束成行動。</span></div>
+      <div class="step"><b>③ 配 3～6 個</b><span>每個節點配一個特效，別全上；相似功能只留一個。</span></div>
+      <div class="step"><b>④ 寫時機＋重現</b><span>標進出場秒數，照每張卡「重現」欄接工具鏈做。</span></div>
+    </div>
+    <div class="ex">
+
+      <div class="card2">
+        <span class="tag">範例 1 · 個人品牌工具教學 Reel</span>
+        <h3>假日秘書實測（直式 45 秒，口播＋示範）</h3>
+        <p class="brief">鉤子 → 實測操作 → 成效數字 → CTA 追蹤。要一眼抓住、看得懂在做什麼、最後導流。</p>
+        <ol>
+          <li><b>巨型大字</b>　開頭丟鉤子金句，撐滿版面搶注意　<em>第 0–3 秒，縮放彈入</em></li>
+          <li><b>背後螢幕 Over-shoulder</b>　操作畫面擺肩後，講到重點自動推近　<em>貫穿示範段</em></li>
+          <li><b>打勾清單</b>　「這支工具幫你做的事」逐項打勾，推節奏　<em>示範後段</em></li>
+          <li><b>玻璃數據卡</b>　收尾亮「省下 X 分鐘」成效　<em>第 35 秒浮入</em></li>
+          <li><b>追蹤按鈕</b>　結尾 CTA 彈出引導追蹤　<em>最後 2 秒</em></li>
+        </ol>
+        <p class="chain"><b>重現：</b>口播去背（person-matting）＋ HyperFrames 疊卡片字幕。個人品牌不寫 D³。</p>
+      </div>
+
+      <div class="card2">
+        <span class="tag">範例 2 · 市場數據成效短片</span>
+        <h3>成效數據（直式 15–20 秒，無口白、靠畫面）</h3>
+        <p class="brief">一句標題 → 數據長出 → 前後對比 → 收束落款。關掉字卡也要看得懂。</p>
+        <ol>
+          <li><b>電影字卡</b>　寬螢幕遮幅打標題，質感定調　<em>第 0–2 秒</em></li>
+          <li><b>長條成長</b>　核心數據由底長出、往上彈　<em>第 3–7 秒</em></li>
+          <li><b>圓環進度</b>　補一個達成率／比例圓環　<em>第 7–10 秒</em></li>
+          <li><b>前後對比</b>　滑桿拉出「改造前 vs 後」　<em>第 10–14 秒</em></li>
+          <li><b>簽名落款</b>　紅印落款收束，建立承諾感　<em>最後 2 秒</em></li>
+        </ol>
+        <p class="chain"><b>重現：</b>全 HyperFrames 程式渲染。做「關掉字卡測試」確認畫面自己會說話。</p>
+      </div>
+
+      <div class="card2">
+        <span class="tag">範例 3 · 宣傳片強震撼開場</span>
+        <h3>炫技 hook（橫向，科技感 AI 合成）</h3>
+        <p class="brief">科技開場 → 主體揭曉 → 拆解說明 → 品牌收尾。前 5 秒決定留不留人。</p>
+        <ol>
+          <li><b>網格俯衝</b>　鏡頭沿網格俯衝進場，科技開場　<em>第 0–2 秒</em></li>
+          <li><b>臉部掃描 HUD</b>　主體臉上追蹤點陣，建立「解析」氛圍　<em>第 2–5 秒</em></li>
+          <li><b>光芒爆發</b>　主體揭曉瞬間背後金光炸開　<em>揭曉點</em></li>
+          <li><b>爆炸拆解圖</b>　產品／機制爆炸拆解標註　<em>中段</em></li>
+          <li><b>金線片尾</b>　金色線框軌道片尾卡落品牌　<em>最後 3 秒</em></li>
+        </ol>
+        <p class="chain"><b>重現：</b>開場／揭曉鏡頭走 video-flow＋Higgsfield（點數先問）；拆解圖與片尾走 HyperFrames／3D。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="dae">
+    <h2><i>🎬</i>Dae 100 特效目錄（口播影片用）</h2>
+    <p class="intro">這 100 款出自 <b>Dae（@aicreator_dae）</b>的 HyperFrames 剪輯技能，是你留言後對方私訊給你的特效包。我方只<b>收錄知識、標明出處</b>，示意圖與重現都用自家工具自繪（<b>分身B 當真人</b>、HyperFrames 做疊加），<b>不轉發對方的檔案與樣片</b>。🧍 ＝需先把人去背（person-matting）才能把字卡放到身後。</p>
+    <div class="rules">
+      <h3>🔒 Dae 剪輯鐵律（照這幾條，成品才專業）</h3>
+      <ul>
+        <li><b>絕不遮臉</b>：字卡貼紙只放頭頂、身體（下巴以下）或抠像放身後；細箭頭也不橫過臉。</li>
+        <li><b>安全區</b>：上 220px、下 450px、左右各 35px 不放字；右下再留 100px 給按鈕。</li>
+        <li><b>只用真證據</b>：重做的畫面不假裝截圖，標來源與日期。</li>
+        <li><b>一支只用 4–6 款</b>：同用途每次同一種做法，中間留純講話畫面喘息。</li>
+        <li><b>音效在人聲下</b>：整體約 −14 LUFS，講話時音效比人聲小 ≥ 10 dB。</li>
+        <li><b>不亂加轉場</b>：閃白／震動／漏光，除非挑了用得到的那款。</li>
+      </ul>
+    </div>
+    <div id="dae-cats"></div>
+  </section>
+
+  <footer>
+    <h4>重現工具鏈對照</h4>
+    <div class="legend">
+      <span><em class="tool hf">HyperFrames</em> HTML→影片，程式畫 UI/文字/圖表/轉場動效（絕大多數特效）</span>
+      <span><em class="tool mat">去背</em> person-matting 人像去背後再疊圖層</span>
+      <span><em class="tool ai">AI生成</em> video-flow＋higgsfield-prompt（點數先問）</span>
+      <span><em class="tool d3">3D</em> Blender 擬物/剖面/爆炸圖</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const CAT = {
+  text:{n:"文字標題",v:"--t-text"}, data:{n:"數據圖表",v:"--t-data"}, card:{n:"卡片介面",v:"--t-card"},
+  social:{n:"通知社群",v:"--t-social"}, trans:{n:"轉場運鏡",v:"--t-trans"}, subject:{n:"人物合成",v:"--t-subject"},
+  vfx:{n:"環境電影VFX",v:"--t-vfx"}, material:{n:"質感擬物",v:"--t-material"}, struct:{n:"結構解說",v:"--t-struct"}
+};
+// t=工具: hf HyperFrames / mat 去背 / ai AI / d3 3D
+const FX = [
+ // 文字標題
+ {c:"text",n:"巨型大字",a:"巨大字幕/超大字幕/動態大標/巨型數字",l:"超大字或數字佔滿版面撞入",u:"金句、關鍵數字強調",io:"縮放彈入／由下竄起",s:"R1·R2·R3·R6",t:["hf"]},
+ {c:"text",n:"殘影拖尾",a:"殘影數字/動作殘影/連拍殘影/微距殘影",l:"文字或動作拖出多重遞減殘影",u:"速度、動作、節奏感",io:"快速位移留尾",s:"R1·R2",t:["hf"]},
+ {c:"text",n:"掉落字",a:"文字掉落/跳落字",l:"字母散落掉下彈跳到位",u:"開場、俏皮",io:"由上掉落彈跳",s:"R3·R5·R6",t:["hf"]},
+ {c:"text",n:"打字機",a:"打字機效果/打字框/留言打字",l:"游標逐字輸入文字",u:"輸入、搜尋、敘述",io:"逐字出現",s:"R3·R6·R8",t:["hf"]},
+ {c:"text",n:"文字遮罩／鏤空字",a:"文字遮罩/鏤空字",l:"文字當遮罩透出畫面，字內有影片",u:"質感標題、轉場",io:"遮罩推移",s:"R5·R6",t:["hf"]},
+ {c:"text",n:"玻璃字",a:"",l:"透明玻璃折射質感字",u:"質感標題",io:"淡入折射",s:"R5",t:["hf"]},
+ {c:"text",n:"故障 Glitch",a:"故障效果",l:"RGB 分離＋掃描線抖動",u:"科技、爆點、硬切",io:"瞬間閃現",s:"R6",t:["hf"]},
+ {c:"text",n:"文字變形",a:"文字變形/morph",l:"字形變換 morph 切換",u:"轉場、變化",io:"形變過渡",s:"R6",t:["hf"]},
+ {c:"text",n:"環繞字",a:"環繞字/環繞文字/標題環繞",l:"文字繞主體 3D 環繞",u:"關鍵字、主題聚焦",io:"環繞飛入",s:"R2·R5·R6·R9",t:["hf"]},
+ {c:"text",n:"震動強調",a:"",l:"文字劇烈震動放大",u:"衝擊、強調",io:"抖動彈出",s:"R6",t:["hf"]},
+ {c:"text",n:"重點字標亮",a:"",l:"關鍵字變色／螢光標亮",u:"重點強調",io:"刷過點亮",s:"R6",t:["hf"]},
+ {c:"text",n:"動態標題字卡",a:"動態文字/標題字卡/跳動標題",l:"標題＋底線色塊彈入",u:"段落標題",io:"彈跳入場",s:"R6·R8",t:["hf"]},
+ {c:"text",n:"像素字",a:"",l:"點陣像素風字體",u:"復古、遊戲感",io:"點陣浮現",s:"R10",t:["hf"]},
+ {c:"text",n:"電影字卡",a:"",l:"寬螢幕遮幅＋襯線字",u:"章節、電影感",io:"遮幅拉開",s:"R10",t:["hf"]},
+ {c:"text",n:"LED 跑馬燈",a:"",l:"點陣 LED 跑動字",u:"宣告、復古",io:"橫向跑動",s:"R11",t:["hf"]},
+ {c:"text",n:"手繪塗鴉／標註",a:"手繪塗鴉/手繪標註/箭頭指示",l:"手繪圈選、箭頭、星星標註",u:"重點標註、俏皮",io:"描繪生長",s:"R5·R6",t:["hf"]},
+
+ // 數據圖表
+ {c:"data",n:"玻璃數據卡",a:"玻璃圖表/玻璃折線圖/透明面板/玻璃解說/數據疊實景",l:"毛玻璃儀表卡群浮出；也可疊在實拍 3D 空間上說數據（R7）",u:"數據、成績、成效、商業數據故事",io:"浮起淡入",s:"R4·R7·R10·R11",t:["hf"]},
+ {c:"data",n:"上下分屏圖表",a:"",l:"上半畫面＋下半圖表",u:"數據對照、量化",io:"分屏滑入",s:"R4·R10",t:["hf"]},
+ {c:"data",n:"長條成長",a:"長條成長/數據增長/彈跳長條圖",l:"長條圖往上成長彈跳",u:"成長、成效",io:"由底長出",s:"R2·R5·R11",t:["hf"]},
+ {c:"data",n:"圓環進度",a:"",l:"圓環進度條轉動",u:"進度、比例",io:"環形填滿",s:"R2",t:["hf"]},
+ {c:"data",n:"秤重讀數",a:"",l:"磅秤讀數跳動＋物件落盤",u:"輕重、比較",io:"數字跳動",s:"R1",t:["hf"]},
+ {c:"data",n:"吸管取色／色票",a:"滴管取色/吸管取色/色票展開",l:"滴管吸色＋色碼＋色票展開",u:"配色、設計",io:"吸附展開",s:"R3·R8",t:["hf"]},
+ {c:"data",n:"強度旋鈕",a:"",l:"旋鈕轉動調整數值",u:"參數、調節",io:"旋轉回饋",s:"R8",t:["hf"]},
+ {c:"data",n:"設定開關",a:"",l:"iOS 設定開關切換",u:"功能對比、開關",io:"滑動切換",s:"R11",t:["hf"]},
+
+ // 卡片介面
+ {c:"card",n:"卡片陳列",a:"卡片環繞/卡片牆/卡片隧道/瓷磚隧道",l:"卡片環繞／平鋪牆／隧道飛入",u:"作品、關鍵字、回顧",io:"環繞或朝鏡頭飛入",s:"R2·R3·R4·R9",t:["hf"]},
+ {c:"card",n:"影片牆／網格",a:"影片網格/影片牆/合集牆",l:"多支影片排成網格或牆",u:"作品集、系列成果",io:"逐格排入",s:"R3·R5·R10",t:["hf"]},
+ {c:"card",n:"手機框",a:"縮成手機框/手機畫面/手機扇形",l:"畫面縮進手機框／多手機扇開",u:"成品預覽",io:"縮入／扇形展開",s:"R3·R5·R9",t:["hf"]},
+ {c:"card",n:"假 UI 介面世界",a:"介面世界/指令列",l:"整畫面變 App/終端介面＋清單高亮",u:"工具、系統介紹（可量產外殼）",io:"介面載入",s:"R1·R5·R8",t:["hf"]},
+ {c:"card",n:"截圖彈出／運鏡",a:"截圖彈出/截圖運鏡",l:"截圖卡彈出或對截圖推拉運鏡",u:"引用、佐證、聚焦",io:"彈出／鏡頭移動",s:"R3·R4·R6",t:["hf"]},
+ {c:"card",n:"相機拍攝 UI",a:"錄影框 REC/對焦尺/快門卡",l:"REC 紅點取景框、電影對焦尺規、相機快門框等拍攝介面",u:"拍攝感、電影感、專業",io:"取景框罩上／尺規滑動／快門開合",s:"R8·R10",t:["hf"]},
+ {c:"card",n:"底片印樣",a:"底片印樣/底片感",l:"底片 contact sheet 樣張格／顆粒暗調",u:"回顧、質感",io:"逐格顯影",s:"R3·R8",t:["hf"]},
+ {c:"card",n:"劇本卡",a:"",l:"劇本／台詞卡框",u:"腳本、台詞",io:"卡片翻入",s:"R8",t:["hf"]},
+ {c:"card",n:"收據列印",a:"",l:"收據紙逐行列印吐出",u:"明細、結算、清單",io:"逐行吐出",s:"R5",t:["hf"]},
+ {c:"card",n:"雜誌封面",a:"",l:"雜誌封面版式（大標＋刊名＋線條）",u:"質感封面、人物特輯",io:"版式組成",s:"R5·R6",t:["hf"]},
+ {c:"card",n:"打勾清單",a:"打勾清單/備忘錄打勾",l:"清單逐項打勾完成",u:"步驟、待辦、流程",io:"逐項勾選",s:"R4·R5·R6",t:["hf"]},
+ {c:"card",n:"拖檔案框",a:"",l:"虛線拖放區＋下箭頭",u:"匯入、上傳示意",io:"素材拖入",s:"R3",t:["hf"]},
+ {c:"card",n:"剪輯時間軸",a:"剪輯時間軸/燒掉時間軸/快轉",l:"剪輯軌道條（可被火燒掉／快轉）",u:"剪輯、流程、戲劇化收束",io:"軌道展開",s:"R3·R8",t:["hf"]},
+ {c:"card",n:"名牌貼紙",a:"",l:"名牌／標籤貼紙貼上",u:"人物、物件標示",io:"貼上彈跳",s:"R8",t:["hf"]},
+ {c:"card",n:"貼紙輪播",a:"",l:"貼紙一張張輪播切換",u:"活潑、多點",io:"輪播切換",s:"R5",t:["hf"]},
+
+ // 通知社群
+ {c:"social",n:"通知／圖示彈出",a:"通知爆炸/私訊通知/通知彈出/圖示彈出",l:"iOS 通知／App 圖示連續彈出堆疊",u:"社群熱度、提醒",io:"連續彈入堆疊",s:"R2·R3·R8·R11",t:["hf"]},
+ {c:"social",n:"留言串／留言卡",a:"留言列/留言串/留言打字/留言卡/留言CTA",l:"留言列表＋回覆彈出",u:"互動、CTA、熱度",io:"逐則滑入",s:"R1·R3·R6·R8·R10",t:["hf"]},
+ {c:"social",n:"追蹤按鈕",a:"",l:"IG 追蹤按鈕動態彈出",u:"引導追蹤 CTA",io:"彈出放大",s:"R2",t:["hf"]},
+ {c:"social",n:"對話氣泡",a:"",l:"聊天對話氣泡彈出",u:"對白、訊息",io:"氣泡冒出",s:"R2",t:["hf"]},
+
+ // 轉場運鏡
+ {c:"trans",n:"穿越轉場",a:"穿越轉場/穿越縮放/鏡頭轉場",l:"鏡頭穿越物件轉到下一景",u:"場景切換",io:"穿越過場",s:"R4·R5·R8·R9",t:["hf","ai"]},
+ {c:"trans",n:"拉遠揭曉",a:"拉遠揭露/拉遠揭示",l:"鏡頭拉遠揭露更大場景",u:"反轉、全景揭示",io:"拉遠縮小",s:"R4·R5·R9",t:["hf","ai"]},
+ {c:"trans",n:"推近",a:"人物推進/數位推近",l:"快速推近放大主體",u:"強調、情緒推進",io:"急速推入",s:"R2·R5",t:["hf","ai"]},
+ {c:"trans",n:"眩暈變焦 Dolly Zoom",a:"",l:"希區考克變焦：背景拉伸、主體不變",u:"緊張、頓悟、高潮",io:"背景伸縮",s:"R9",t:["ai","mat"]},
+ {c:"trans",n:"網格俯衝",a:"",l:"鏡頭沿網格俯衝進場",u:"開場、科技感",io:"俯衝進入",s:"R9",t:["hf","ai"]},
+ {c:"trans",n:"九宮格分裂",a:"九宮格/九宮分裂",l:"畫面裂成九宮格",u:"多重、分割展示",io:"分裂展開",s:"R2·R8",t:["hf"]},
+ {c:"trans",n:"色彩轉場",a:"色彩轉場/色調轉場",l:"色調刷過整畫面切換",u:"轉場",io:"色彩橫掃",s:"R8·R10",t:["hf"]},
+ {c:"trans",n:"滑動轉場",a:"",l:"畫面滑動切換",u:"場景轉換",io:"滑動推移",s:"R6",t:["hf"]},
+ {c:"trans",n:"幻燈機換片",a:"",l:"幻燈機光束＋喀噠換片",u:"對照、前後比較",io:"喀噠切換",s:"R1",t:["hf"]},
+
+ // 人物合成（需去背）
+ {c:"subject",n:"破框而出",a:"",l:"主體衝破影片邊框跑到框外",u:"吸睛、強調、打破常規",io:"溢出框緣彈出",s:"R5·R9",t:["mat","hf"]},
+ {c:"subject",n:"背後大字",a:"字躲到人後面",l:"大字在人物後方被遮擋",u:"標題強調",io:"字從人後升起",s:"R2·R5",t:["mat","hf"]},
+ {c:"subject",n:"背後螢幕 Over-shoulder",a:"",l:"螢幕置於肩膀後方，講到重點自動推近",u:"口播＋畫面佐證",io:"螢幕浮現＋推近",s:"R4",t:["mat","hf"]},
+ {c:"subject",n:"分身同框",a:"分身同框/分身房間",l:"同一人多個分身同框",u:"一人分飾多角",io:"分身淡入",s:"R2·R9",t:["mat","ai"]},
+ {c:"subject",n:"頭部彈出",a:"",l:"人物頭部彈出框／放大",u:"趣味、強調",io:"彈出放大",s:"R9",t:["mat"]},
+ {c:"subject",n:"頭旁卡／頭頂拼貼",a:"頭旁卡/頭頂拼貼",l:"卡片／照片拼貼浮在人物周圍",u:"佐證、氛圍、素材展示",io:"環繞浮現",s:"R10",t:["mat","hf"]},
+ {c:"subject",n:"霓虹描邊",a:"",l:"人物霓虹輪廓發光描邊",u:"強調主體",io:"描邊點亮",s:"R2",t:["mat","hf"]},
+ {c:"subject",n:"綠幕換景",a:"綠幕換景/換背景",l:"去背換掉背景",u:"換場景、情境",io:"背景置換",s:"R5·R10",t:["mat","ai"]},
+ {c:"subject",n:"聚光燈",a:"",l:"暗場打一束聚光燈在主體",u:"強調、揭曉",io:"燈光打亮",s:"R9",t:["hf","mat"]},
+ {c:"subject",n:"光芒爆發",a:"halo-burst",l:"主體背後金色光芒放射爆發",u:"高光時刻、揭曉",io:"光芒炸開",s:"R2",t:["mat","hf"]},
+
+ // 環境電影VFX
+ {c:"vfx",n:"環境天氣／災難 VFX",a:"下雨/打雷/淹水/著火/裂開",l:"實拍加落雨、閃電、積水、火光、龜裂",u:"情緒、高潮、災難誇飾",io:"隨旁白觸發",s:"R7",t:["ai"]},
+ {c:"vfx",n:"臉部掃描 HUD",a:"",l:"臉上追蹤點陣＋科技框（SCAN/POINTS）",u:"科技、解析、揭曉",io:"掃描框罩上",s:"R7",t:["hf"]},
+ {c:"vfx",n:"鏡片代碼",a:"",l:"眼鏡鏡片映出流動代碼",u:"AI、駭客、科技感",io:"代碼浮現",s:"R7",t:["ai"]},
+ {c:"vfx",n:"液態玻璃",a:"",l:"iOS 液態玻璃折射質感",u:"潮流 UI、質感",io:"折射流動",s:"R9",t:["hf"]},
+ {c:"vfx",n:"碎裂",a:"",l:"畫面碎裂崩解",u:"破壞、轉場",io:"碎片崩散",s:"R9",t:["hf","ai"]},
+ {c:"vfx",n:"絲帶環繞",a:"",l:"絲帶／緞帶 3D 環繞主體",u:"慶祝、華麗",io:"緞帶飛繞",s:"R9",t:["hf"]},
+ {c:"vfx",n:"傳送門",a:"貼文傳送門/傳送門",l:"畫面開傳送門透出另一場景",u:"穿越、揭示新內容",io:"門開揭景",s:"R4·R9",t:["ai","hf"]},
+ {c:"vfx",n:"前後對比",a:"前後滑桿/調色前後對比/原片vsAI後期",l:"中線滑桿左右對比前後",u:"改造、修圖對照",io:"滑桿橫拉",s:"R2·R3·R7",t:["hf"]},
+ {c:"vfx",n:"景深界面",a:"",l:"UI 元素帶景深前後虛實",u:"層次、聚焦",io:"焦點切換",s:"R9",t:["hf"]},
+ {c:"vfx",n:"放大鏡",a:"",l:"放大鏡移動放大局部",u:"聚焦細節",io:"鏡片滑移",s:"R9",t:["hf"]},
+ {c:"vfx",n:"無限畫中畫",a:"無限縮放/無限畫中畫/圖中圖/屏中屏",l:"遞迴巢狀畫中畫無限縮放",u:"無限、遞迴趣味",io:"遞迴縮放",s:"R6·R9·R11",t:["hf"]},
+ {c:"vfx",n:"立方體旋轉",a:"",l:"3D 立方體各面旋轉切換",u:"多面向、切換",io:"立方翻轉",s:"R9",t:["hf"]},
+
+ // 質感擬物
+ {c:"material",n:"金屬徽章",a:"monogram-seal",l:"反光金屬印章／字母徽章成形旋轉",u:"LOGO、品牌亮相",io:"鑄形旋入",s:"R1",t:["hf","d3"]},
+ {c:"material",n:"鏡面主視覺",a:"",l:"鏡面反射的主標題 hero",u:"封面主視覺",io:"鏡面揭示",s:"R1",t:["hf"]},
+ {c:"material",n:"霧面方塊",a:"ex-matte-tile-shelf",l:"霧面圓角方塊（App icon 風）淺景深置物架",u:"產品/功能卡",io:"對焦浮現",s:"R1",t:["hf"]},
+ {c:"material",n:"瓷白錶盤",a:"",l:"瓷白質感錶盤",u:"時間、精緻感",io:"指針轉動",s:"R1",t:["hf","d3"]},
+ {c:"material",n:"3D 擬物成形",a:"粘土比例/車削幾何",l:"黏土質感比例模型、車床車削式幾何旋成等 3D 擬物",u:"比例、擬物、工業感",io:"模型落位／旋削成形",s:"R1",t:["d3"]},
+ {c:"material",n:"簽名落款",a:"signature-sign",l:"水墨紅日＋書法落款簽名",u:"承諾、收束",io:"筆墨書寫",s:"R1",t:["hf","ai"]},
+ {c:"material",n:"郵票蓋章",a:"",l:"郵票＋蓋戳落章",u:"認證、完成",io:"蓋章落下",s:"R1",t:["hf"]},
+ {c:"material",n:"剪紙",a:"",l:"剪紙層疊風格",u:"手作、層次質感",io:"紙層疊出",s:"R5",t:["hf"]},
+ {c:"material",n:"撕紙地層",a:"ex-torn-strata",l:"撕紙＋半色調點陣地層山景",u:"章節轉場、層次",io:"紙層上升",s:"R1",t:["hf"]},
+
+ // 結構解說
+ {c:"struct",n:"立體剖面",a:"黃昏剖面/dusk-cutaway/ex-clay-cross-section",l:"黏土立體剖面圖＋標註；含管道／隧道剖面＋鏡頭跟蹤穿行變體",u:"結構解說、流程內部",io:"剖開標註／剖面穿行",s:"R1",t:["d3","ai"]},
+ {c:"struct",n:"綠稿咬合",a:"",l:"綠色線稿齒輪咬合",u:"機制、運作",io:"齒輪轉動",s:"R1",t:["hf"]},
+ {c:"struct",n:"版畫線路／圓窗",a:"版畫線路/版畫圓窗",l:"版畫／雕刻線條電路圖；含版畫圓形開窗揭示變體",u:"流程、連線、揭示",io:"線路描繪／圓窗開啟",s:"R1",t:["hf"]},
+ {c:"struct",n:"爆炸拆解圖",a:"機械圖鑑/產品爆炸拆解",l:"機械或產品爆炸圖鑑式拆解成零件懸浮標註",u:"拆解、構造、產品解說",io:"零件炸開分離",s:"R1·R7",t:["d3","ai"]},
+ {c:"struct",n:"網格陳列",a:"標本拼盤/重力網格",l:"標本盤式網格陳列多元素；或元素受重力落進網格",u:"清單、分類陳列、排版入場",io:"逐格陳列／重力落入",s:"R1",t:["hf"]},
+ {c:"struct",n:"等距篩選",a:"sieve-filter",l:"等距 3D 篩網盒過篩",u:"篩選、門檻",io:"過篩落下",s:"R1",t:["hf"]},
+ {c:"struct",n:"霓虹章節",a:"ex-tinted-chapter-panels",l:"霓虹染色章節面板",u:"章節分段、步驟",io:"面板切換",s:"R1",t:["hf"]},
+ {c:"struct",n:"長卷下降",a:"",l:"長卷軸向下捲動展開",u:"長資訊、時間線",io:"卷軸下展",s:"R1",t:["hf"]},
+ {c:"struct",n:"名額倒數",a:"",l:"名額倒數跳動",u:"稀缺、倒數",io:"數字倒數",s:"R1",t:["hf"]},
+ {c:"struct",n:"光刃片頭",a:"",l:"雷射光刃橫掃揭出標題",u:"開場、品牌亮相",io:"光刃掃過",s:"R1",t:["hf","ai"]},
+ {c:"struct",n:"金線片尾",a:"wire-orbit-endcard",l:"金色線框軌道環繞的片尾卡",u:"結尾卡、落款",io:"軌道環繞",s:"R1",t:["hf"]}
+];
+
+// 自繪示意圖（SVG，非擷取創作者畫面）。key=特效名，currentColor=該類主色
+const S='</svg>', H='<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">';
+const PREV = {
+ "巨型大字": H+'<text x="162" y="168" font-family="sans-serif" font-size="150" font-weight="900" text-anchor="middle" fill="currentColor">42</text><rect x="118" y="44" width="84" height="11" rx="5" fill="#39434f"/>'+S,
+ "故障 Glitch": H+'<g font-family="sans-serif" font-size="64" font-weight="900" text-anchor="middle"><text x="156" y="122" fill="#ff2e88">故障</text><text x="164" y="118" fill="#22e0ff">故障</text><text x="160" y="120" fill="#eef2f6">故障</text></g><rect x="40" y="96" width="240" height="4" fill="#0a0d11" opacity=".7"/><rect x="40" y="128" width="240" height="3" fill="#0a0d11" opacity=".7"/>'+S,
+ "玻璃數據卡": H+'<rect x="34" y="40" width="150" height="120" rx="14" fill="currentColor" opacity=".14" stroke="currentColor" stroke-opacity=".5"/><g fill="currentColor"><rect x="54" y="120" width="16" height="26" rx="3"/><rect x="78" y="104" width="16" height="42" rx="3"/><rect x="102" y="88" width="16" height="58" rx="3"/><rect x="126" y="72" width="16" height="74" rx="3"/></g><rect x="54" y="58" width="70" height="9" rx="4" fill="#4a5663"/><circle cx="246" cy="100" r="46" fill="none" stroke="#2a3340" stroke-width="16"/><circle cx="246" cy="100" r="46" fill="none" stroke="currentColor" stroke-width="16" stroke-dasharray="190 300" stroke-linecap="round" transform="rotate(-90 246 100)"/>'+S,
+ "卡片陳列": H+'<g fill="currentColor"><rect x="60" y="54" width="92" height="120" rx="12" opacity=".25" transform="skewY(-8)"/><rect x="118" y="44" width="96" height="124" rx="12" opacity=".5" transform="skewY(-5)"/><rect x="182" y="40" width="86" height="118" rx="12" opacity=".9" transform="skewY(-3)"/></g>'+S,
+ "通知／圖示彈出": H+'<g><rect x="54" y="42" width="212" height="40" rx="12" fill="#1a212a" stroke="#2a3340"/><rect x="48" y="90" width="224" height="44" rx="12" fill="#222b36" stroke="#33404e"/><rect x="42" y="142" width="236" height="48" rx="13" fill="#2b3644" stroke="currentColor" stroke-opacity=".6"/></g><g fill="currentColor"><rect x="60" y="153" width="26" height="26" rx="7"/></g><rect x="98" y="156" width="120" height="8" rx="4" fill="#5a6676"/><rect x="98" y="170" width="80" height="7" rx="3" fill="#3c4653"/>'+S,
+ "眩暈變焦 Dolly Zoom": H+'<g stroke="currentColor" stroke-width="2" opacity=".6"><line x1="160" y1="100" x2="20" y2="10"/><line x1="160" y1="100" x2="300" y2="10"/><line x1="160" y1="100" x2="20" y2="190"/><line x1="160" y1="100" x2="300" y2="190"/><line x1="160" y1="100" x2="160" y2="4"/><line x1="160" y1="100" x2="160" y2="196"/><line x1="160" y1="100" x2="8" y2="100"/><line x1="160" y1="100" x2="312" y2="100"/></g><rect x="128" y="72" width="64" height="56" rx="8" fill="#0a0d11" stroke="currentColor" stroke-width="2.5"/>'+S,
+ "破框而出": H+'<rect x="56" y="56" width="208" height="128" rx="10" fill="none" stroke="#3a4552" stroke-width="3"/><g fill="currentColor"><circle cx="160" cy="54" r="30"/><path d="M112 150 q48 -70 96 0 z" opacity=".9"/></g>'+S,
+ "環境天氣／災難 VFX": H+'<g stroke="#5a6676" stroke-width="2" opacity=".7"><line x1="30" y1="10" x2="10" y2="60"/><line x1="80" y1="0" x2="58" y2="55"/><line x1="130" y1="12" x2="108" y2="64"/><line x1="235" y1="4" x2="214" y2="58"/><line x1="290" y1="14" x2="268" y2="66"/><line x1="60" y1="120" x2="42" y2="170"/><line x1="265" y1="120" x2="247" y2="170"/></g><path d="M175 20 L150 104 L182 104 L150 196 L205 92 L172 92 Z" fill="currentColor"/>'+S,
+ "金屬徽章": H+'<defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset=".5" stop-color="#7d8794"/><stop offset="1" stop-color="#eef2f6"/></linearGradient></defs><circle cx="160" cy="100" r="66" fill="none" stroke="url(#mg)" stroke-width="9"/><circle cx="160" cy="100" r="50" fill="none" stroke="#3a4552" stroke-width="2"/><text x="160" y="122" font-family="serif" font-size="56" font-weight="800" text-anchor="middle" fill="url(#mg)">D³</text>'+S,
+ "立體剖面": H+'<g><rect x="70" y="52" width="180" height="24" fill="#2a3340"/><rect x="70" y="76" width="180" height="26" fill="currentColor" opacity=".8"/><rect x="70" y="102" width="180" height="22" fill="#3c4653"/><rect x="70" y="124" width="180" height="30" fill="currentColor" opacity=".45"/></g><line x1="250" y1="89" x2="296" y2="89" stroke="currentColor" stroke-width="2"/><circle cx="296" cy="89" r="5" fill="currentColor"/><rect x="70" y="52" width="180" height="102" fill="none" stroke="#4a5663" stroke-width="2"/>'+S,
+ // 合併條目
+ "相機拍攝 UI": H+'<rect x="48" y="44" width="224" height="112" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="none" stroke="currentColor" stroke-width="3"><path d="M64 62 v-10 h14 M256 62 v-10 h-14 M64 138 v10 h14 M256 138 v10 h-14"/></g><circle cx="80" cy="66" r="6" fill="#e23b3b"/><text x="94" y="71" font-family="monospace" font-size="13" fill="#e23b3b">REC</text><circle cx="160" cy="100" r="22" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="#5a6676" stroke-width="2"><line x1="100" y1="128" x2="100" y2="140"/><line x1="130" y1="128" x2="130" y2="144"/><line x1="160" y1="128" x2="160" y2="140"/><line x1="190" y1="128" x2="190" y2="144"/><line x1="220" y1="128" x2="220" y2="140"/></g>'+S,
+ "版畫線路／圓窗": H+'<g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M50 100 h40 v-34 h50 M90 100 v30 h60"/><circle cx="50" cy="100" r="6"/><circle cx="140" cy="66" r="6"/><circle cx="150" cy="130" r="6"/></g><circle cx="224" cy="100" r="40" fill="currentColor" opacity=".12" stroke="currentColor" stroke-width="3"/><circle cx="224" cy="100" r="22" fill="#2a3340"/>'+S,
+ "爆炸拆解圖": H+'<g fill="currentColor"><rect x="110" y="40" width="100" height="24" rx="4" opacity=".85"/><rect x="118" y="78" width="84" height="24" rx="4" opacity=".6"/><rect x="110" y="116" width="100" height="24" rx="4" opacity=".85"/><circle cx="160" cy="166" r="16" opacity=".5"/></g><g stroke="#5a6676" stroke-width="1.5" stroke-dasharray="3 3"><line x1="160" y1="64" x2="160" y2="78"/><line x1="160" y1="102" x2="160" y2="116"/><line x1="160" y1="140" x2="160" y2="150"/></g><g stroke="currentColor" stroke-width="1.5"><line x1="210" y1="52" x2="250" y2="52"/><circle cx="254" cy="52" r="3" fill="currentColor"/></g>'+S,
+ "網格陳列": H+'<g fill="none" stroke="#3a4552" stroke-width="2"><rect x="56" y="40" width="208" height="120" rx="6"/><path d="M56 80 h208 M56 120 h208 M125 40 v120 M194 40 v120"/></g><g fill="currentColor" opacity=".8"><circle cx="90" cy="60" r="12"/><rect x="146" y="50" width="26" height="20" rx="3"/><circle cx="228" cy="60" r="11"/><rect x="78" y="92" width="24" height="16" rx="3"/><circle cx="159" cy="100" r="12"/><rect x="214" y="92" width="26" height="16" rx="3"/><circle cx="90" cy="140" r="11"/><circle cx="159" cy="140" r="10"/></g>'+S,
+ // 文字標題
+ "殘影拖尾": H+'<g font-family="sans-serif" font-size="78" font-weight="900"><text x="110" y="130" fill="currentColor" opacity=".2">速</text><text x="135" y="130" fill="currentColor" opacity=".45">速</text><text x="160" y="130" fill="currentColor">速</text></g>'+S,
+ "掉落字": H+'<g font-family="sans-serif" font-size="46" font-weight="800" fill="currentColor"><text x="66" y="92">掉</text><text x="128" y="140" transform="rotate(12 128 140)">落</text><text x="188" y="72">字</text><text x="236" y="120" transform="rotate(-8 236 120)">!</text></g><line x1="40" y1="172" x2="280" y2="172" stroke="#2a3340" stroke-width="2"/>'+S,
+ "打字機": H+'<rect x="48" y="78" width="224" height="48" rx="8" fill="#10151b" stroke="#2a3340"/><text x="64" y="112" font-family="monospace" font-size="30" fill="currentColor">輸入中</text><rect x="178" y="88" width="11" height="30" fill="currentColor"/>'+S,
+ "文字遮罩／鏤空字": H+'<defs><linearGradient id="g_mask" x1="0" x2="1"><stop offset="0" stop-color="#ff7a3c"/><stop offset=".5" stop-color="currentColor"/><stop offset="1" stop-color="#22a6ff"/></linearGradient></defs><text x="160" y="136" font-family="sans-serif" font-size="90" font-weight="900" text-anchor="middle" fill="url(#g_mask)">鏤空</text>'+S,
+ "玻璃字": H+'<rect x="40" y="66" width="240" height="68" rx="12" fill="currentColor" opacity=".08"/><text x="160" y="130" font-family="sans-serif" font-size="72" font-weight="800" text-anchor="middle" fill="currentColor" opacity=".5" stroke="currentColor" stroke-opacity=".7" stroke-width="1.5">玻璃</text>'+S,
+ "文字變形": H+'<text x="78" y="130" font-family="sans-serif" font-size="74" font-weight="900" fill="currentColor">A</text><path d="M134 100 l36 0 m-12 -11 l12 11 l-12 11" fill="none" stroke="#5a6676" stroke-width="3"/><rect x="188" y="64" width="70" height="70" rx="12" fill="currentColor" opacity=".8"/>'+S,
+ "環繞字": H+'<ellipse cx="160" cy="100" rx="122" ry="48" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><circle cx="160" cy="100" r="30" fill="#2a3340"/><g font-family="sans-serif" font-size="22" font-weight="800" fill="currentColor"><text x="42" y="107">關</text><text x="150" y="58">鍵</text><text x="252" y="107">字</text><text x="150" y="156">題</text></g>'+S,
+ "震動強調": H+'<g font-family="sans-serif" font-size="74" font-weight="900" text-anchor="middle"><text x="156" y="118" fill="currentColor" opacity=".3">強</text><text x="164" y="122" fill="currentColor">強</text></g><g stroke="currentColor" stroke-width="3"><line x1="44" y1="80" x2="22" y2="80"/><line x1="276" y1="80" x2="298" y2="80"/><line x1="44" y1="124" x2="22" y2="124"/><line x1="276" y1="124" x2="298" y2="124"/></g>'+S,
+ "重點字標亮": H+'<rect x="56" y="88" width="208" height="36" rx="5" fill="currentColor" opacity=".35"/><text x="160" y="116" font-family="sans-serif" font-size="32" font-weight="800" text-anchor="middle" fill="#e8edf2">重點標亮</text>'+S,
+ "動態標題字卡": H+'<text x="160" y="94" font-family="sans-serif" font-size="40" font-weight="900" text-anchor="middle" fill="#e8edf2">段落標題</text><rect x="103" y="110" width="114" height="12" rx="6" fill="currentColor"/>'+S,
+ "像素字": H+'<g fill="currentColor"><rect x="136" y="52" width="22" height="22"/><rect x="162" y="52" width="22" height="22"/><rect x="110" y="76" width="22" height="22"/><rect x="188" y="76" width="22" height="22"/><rect x="110" y="100" width="22" height="22"/><rect x="136" y="100" width="22" height="22"/><rect x="162" y="100" width="22" height="22"/><rect x="188" y="100" width="22" height="22"/><rect x="110" y="124" width="22" height="22"/><rect x="188" y="124" width="22" height="22"/><rect x="110" y="148" width="22" height="22"/><rect x="188" y="148" width="22" height="22"/></g>'+S,
+ "電影字卡": H+'<rect x="0" y="0" width="320" height="34" fill="#05070a"/><rect x="0" y="166" width="320" height="34" fill="#05070a"/><text x="160" y="110" font-family="Georgia,serif" font-size="34" text-anchor="middle" fill="#e8edf2" letter-spacing="5">CHAPTER</text><rect x="124" y="126" width="72" height="2" fill="currentColor"/>'+S,
+ "LED 跑馬燈": H+'<rect x="30" y="74" width="260" height="52" rx="6" fill="#05070a" stroke="#2a3340"/><text x="160" y="110" font-family="monospace" font-size="30" font-weight="700" text-anchor="middle" fill="currentColor" letter-spacing="4">NEWS</text>'+S,
+ "手繪塗鴉／標註": H+'<ellipse cx="148" cy="100" rx="72" ry="48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" transform="rotate(-6 148 100)"/><path d="M252 42 q22 20 -8 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M240 86 l15 4 l-10 9" fill="none" stroke="currentColor" stroke-width="4"/><path d="M66 150 l6 14 l15 2 l-11 10 l3 15 l-13 -8 l-13 8 l3 -15 l-11 -10 l15 -2 z" fill="currentColor" opacity=".8"/>'+S,
+ // 數據圖表
+ "上下分屏圖表": H+'<rect x="40" y="28" width="240" height="66" rx="8" fill="#2a3340"/><rect x="40" y="102" width="240" height="70" rx="8" fill="currentColor" opacity=".12" stroke="currentColor" stroke-opacity=".4"/><g fill="currentColor"><rect x="60" y="140" width="16" height="22" rx="2"/><rect x="86" y="126" width="16" height="36" rx="2"/><rect x="112" y="116" width="16" height="46" rx="2"/><rect x="138" y="134" width="16" height="28" rx="2"/></g>'+S,
+ "長條成長": H+'<g fill="currentColor"><rect x="58" y="130" width="34" height="40" rx="3"/><rect x="108" y="104" width="34" height="66" rx="3"/><rect x="158" y="74" width="34" height="96" rx="3"/><rect x="208" y="44" width="34" height="126" rx="3"/></g><path d="M66 150 L250 40" fill="none" stroke="#e8edf2" stroke-width="2.5"/><path d="M250 40 l-18 2 l6 -17" fill="none" stroke="#e8edf2" stroke-width="2.5"/>'+S,
+ "圓環進度": H+'<circle cx="160" cy="100" r="60" fill="none" stroke="#2a3340" stroke-width="20"/><circle cx="160" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-dasharray="270 380" transform="rotate(-90 160 100)"/><text x="160" y="112" font-family="sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#e8edf2">72%</text>'+S,
+ "秤重讀數": H+'<path d="M160 50 v62 M108 112 h104" stroke="#5a6676" stroke-width="3" fill="none"/><path d="M108 112 l-24 40 h48 z" fill="currentColor" opacity=".3" stroke="currentColor"/><path d="M212 112 l-24 40 h48 z" fill="currentColor" opacity=".6" stroke="currentColor"/><circle cx="160" cy="50" r="6" fill="#5a6676"/><text x="160" y="182" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor">2.4kg</text>'+S,
+ "吸管取色／色票": H+'<g fill="currentColor"><rect x="58" y="58" width="26" height="26" rx="4"/><rect x="90" y="58" width="26" height="26" rx="4" opacity=".7"/><rect x="122" y="58" width="26" height="26" rx="4" opacity=".45"/></g><path d="M232 48 l16 16 l-72 72 l-20 4 l4 -20 z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="240" cy="56" r="10" fill="currentColor"/><text x="71" y="112" font-family="monospace" font-size="14" fill="#5a6676">#C6F24E</text>'+S,
+ "強度旋鈕": H+'<circle cx="160" cy="100" r="54" fill="#10151b" stroke="#2a3340" stroke-width="3"/><circle cx="160" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="170 340" transform="rotate(130 160 100)" stroke-linecap="round"/><line x1="160" y1="100" x2="196" y2="70" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="100" r="8" fill="currentColor"/>'+S,
+ "設定開關": H+'<rect x="80" y="62" width="80" height="40" rx="20" fill="currentColor"/><circle cx="140" cy="82" r="15" fill="#fff"/><rect x="80" y="118" width="80" height="40" rx="20" fill="#2a3340"/><circle cx="100" cy="138" r="15" fill="#5a6676"/><rect x="176" y="72" width="80" height="10" rx="5" fill="#3c4653"/><rect x="176" y="128" width="58" height="10" rx="5" fill="#3c4653"/>'+S,
+ // 卡片介面
+ "影片牆／網格": H+'<g fill="currentColor"><rect x="48" y="46" width="70" height="52" rx="7" opacity=".85"/><rect x="128" y="46" width="70" height="52" rx="7" opacity=".55"/><rect x="208" y="46" width="70" height="52" rx="7" opacity=".85"/><rect x="48" y="108" width="70" height="52" rx="7" opacity=".55"/><rect x="128" y="108" width="70" height="52" rx="7" opacity=".85"/><rect x="208" y="108" width="70" height="52" rx="7" opacity=".55"/></g><path d="M152 124 l22 10 l-22 10 z" fill="#0a0d11"/>'+S,
+ "手機框": H+'<rect x="118" y="28" width="84" height="144" rx="16" fill="#10151b" stroke="currentColor" stroke-width="2.5"/><rect x="126" y="44" width="68" height="110" rx="6" fill="currentColor" opacity=".18"/><rect x="150" y="36" width="20" height="4" rx="2" fill="#3c4653"/><circle cx="160" cy="163" r="4" fill="#3c4653"/>'+S,
+ "假 UI 介面世界": H+'<rect x="40" y="36" width="240" height="128" rx="10" fill="#10151b" stroke="#2a3340"/><rect x="40" y="36" width="240" height="24" rx="10" fill="#1a212a"/><circle cx="56" cy="48" r="4" fill="#5a6676"/><circle cx="70" cy="48" r="4" fill="#5a6676"/><g fill="#2a3340"><rect x="56" y="76" width="208" height="16" rx="4"/><rect x="56" y="124" width="208" height="16" rx="4"/></g><rect x="56" y="100" width="208" height="16" rx="4" fill="currentColor" opacity=".5"/>'+S,
+ "截圖彈出／運鏡": H+'<rect x="68" y="54" width="150" height="100" rx="8" fill="#2a3340" stroke="currentColor" stroke-width="2"/><rect x="90" y="74" width="106" height="10" rx="5" fill="#5a6676"/><rect x="90" y="94" width="80" height="8" rx="4" fill="#3c4653"/><g stroke="currentColor" stroke-width="3" fill="none"><path d="M210 58 h26 v26"/><path d="M236 150 v26 h-26"/></g>'+S,
+ "底片印樣": H+'<rect x="40" y="48" width="240" height="104" fill="#10151b" stroke="#2a3340"/><rect x="40" y="48" width="240" height="12" fill="#05070a"/><rect x="40" y="140" width="240" height="12" fill="#05070a"/><g fill="currentColor" opacity=".7"><rect x="54" y="70" width="60" height="58" rx="3"/><rect x="130" y="70" width="60" height="58" rx="3" opacity=".6"/><rect x="206" y="70" width="60" height="58" rx="3"/></g><g fill="#2a3340"><rect x="50" y="51" width="8" height="6"/><rect x="74" y="51" width="8" height="6"/><rect x="98" y="51" width="8" height="6"/><rect x="122" y="51" width="8" height="6"/><rect x="146" y="51" width="8" height="6"/></g>'+S,
+ "劇本卡": H+'<rect x="80" y="40" width="160" height="120" rx="8" fill="#f4efe4"/><g fill="#5a6676"><rect x="102" y="60" width="118" height="9" rx="4"/><rect x="102" y="82" width="88" height="6" rx="3"/><rect x="102" y="100" width="118" height="6" rx="3"/><rect x="102" y="116" width="70" height="6" rx="3"/></g><rect x="80" y="40" width="6" height="120" fill="currentColor"/>'+S,
+ "收據列印": H+'<path d="M110 36 h100 v128 l-12 -8 l-12 8 l-13 -8 l-12 8 l-13 -8 l-12 8 l-14 -8 z" fill="#f4efe4"/><g fill="#5a6676"><rect x="124" y="54" width="72" height="7"/><rect x="124" y="72" width="72" height="5"/><rect x="124" y="86" width="72" height="5"/><rect x="124" y="100" width="72" height="5"/></g>'+S,
+ "雜誌封面": H+'<rect x="86" y="30" width="148" height="140" rx="4" fill="#1a212a" stroke="#2a3340"/><text x="98" y="66" font-family="Georgia,serif" font-size="30" font-weight="900" fill="currentColor">VOGUE</text><rect x="98" y="130" width="92" height="10" rx="2" fill="#e8edf2"/><rect x="98" y="146" width="60" height="7" rx="2" fill="#5a6676"/>'+S,
+ "打勾清單": H+'<rect x="80" y="54" width="24" height="24" rx="5" fill="currentColor"/><path d="M85 66 l6 6 l10 -12" fill="none" stroke="#0a0d11" stroke-width="3"/><rect x="116" y="60" width="124" height="12" rx="6" fill="#3c4653"/><rect x="80" y="92" width="24" height="24" rx="5" fill="currentColor"/><path d="M85 104 l6 6 l10 -12" fill="none" stroke="#0a0d11" stroke-width="3"/><rect x="116" y="98" width="100" height="12" rx="6" fill="#3c4653"/><rect x="80" y="130" width="24" height="24" rx="5" fill="none" stroke="#5a6676" stroke-width="2"/><rect x="116" y="136" width="124" height="12" rx="6" fill="#2a3340"/>'+S,
+ "拖檔案框": H+'<rect x="70" y="50" width="180" height="104" rx="12" fill="currentColor" opacity=".06" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 8"/><path d="M160 76 v44 M142 102 l18 18 l18 -18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+S,
+ "剪輯時間軸": H+'<rect x="30" y="80" width="260" height="40" rx="6" fill="#10151b" stroke="#2a3340"/><g fill="currentColor"><rect x="40" y="88" width="60" height="24" rx="3" opacity=".8"/><rect x="106" y="88" width="40" height="24" rx="3" opacity=".5"/><rect x="152" y="88" width="80" height="24" rx="3" opacity=".8"/></g><path d="M170 60 l-6 -8 h12 z" fill="#e8edf2"/><line x1="170" y1="60" x2="170" y2="134" stroke="#e8edf2" stroke-width="2"/>'+S,
+ "名牌貼紙": H+'<circle cx="160" cy="62" r="6" fill="#5a6676"/><rect x="90" y="70" width="140" height="60" rx="10" fill="currentColor"/><rect x="90" y="70" width="140" height="20" rx="10" fill="#0a0d11" opacity=".3"/><text x="160" y="118" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#0a0d11">NAME</text>'+S,
+ "貼紙輪播": H+'<rect x="96" y="60" width="110" height="90" rx="12" fill="#2a3340" transform="rotate(-10 150 105)"/><rect x="110" y="55" width="110" height="90" rx="12" fill="currentColor" opacity=".85" transform="rotate(6 165 100)"/><circle cx="165" cy="100" r="22" fill="#0a0d11" opacity=".2"/>'+S,
+ // 通知社群
+ "留言串／留言卡": H+'<rect x="50" y="48" width="220" height="34" rx="10" fill="#1a212a"/><circle cx="68" cy="65" r="10" fill="currentColor"/><rect x="86" y="58" width="120" height="7" rx="3" fill="#5a6676"/><rect x="86" y="70" width="80" height="6" rx="3" fill="#3c4653"/><rect x="70" y="92" width="200" height="34" rx="10" fill="#222b36"/><circle cx="88" cy="109" r="10" fill="currentColor" opacity=".6"/><rect x="106" y="102" width="100" height="7" rx="3" fill="#5a6676"/><rect x="50" y="136" width="210" height="34" rx="10" fill="#1a212a"/><circle cx="68" cy="153" r="10" fill="currentColor"/><rect x="86" y="146" width="140" height="7" rx="3" fill="#5a6676"/>'+S,
+ "追蹤按鈕": H+'<rect x="90" y="80" width="140" height="48" rx="24" fill="currentColor"/><text x="160" y="112" font-family="sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="#0a0d11">追蹤 +</text>'+S,
+ "對話氣泡": H+'<path d="M50 58 h120 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-96 l-18 16 v-16 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 z" fill="#2a3340"/><path d="M270 108 h-108 a12 12 0 0 0 -12 12 v24 a12 12 0 0 0 12 12 h84 l18 14 v-14 a12 12 0 0 0 12 -12 v-24 a12 12 0 0 0 -12 -12 z" fill="currentColor" opacity=".85"/>'+S,
+ // 轉場運鏡
+ "穿越轉場": H+'<g fill="none" stroke="currentColor"><rect x="40" y="30" width="240" height="140" rx="10" stroke-width="2" opacity=".3"/><rect x="80" y="55" width="160" height="90" rx="8" stroke-width="2.5" opacity=".55"/><rect x="118" y="78" width="84" height="44" rx="6" stroke-width="3" opacity=".9"/></g><circle cx="160" cy="100" r="8" fill="currentColor"/>'+S,
+ "拉遠揭曉": H+'<rect x="30" y="26" width="260" height="148" rx="10" fill="currentColor" opacity=".08" stroke="currentColor" stroke-opacity=".4"/><rect x="118" y="78" width="84" height="48" rx="6" fill="#2a3340" stroke="#5a6676"/><g stroke="currentColor" stroke-width="2.5"><path d="M110 70 l-30 -24 M210 70 l30 -24 M110 134 l-30 24 M210 134 l30 24"/></g>'+S,
+ "推近": H+'<rect x="110" y="66" width="100" height="68" rx="8" fill="#2a3340" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="3" fill="none"><path d="M46 40 l34 20 M274 40 l-34 20 M46 160 l34 -20 M274 160 l-34 -20"/></g><circle cx="160" cy="100" r="14" fill="currentColor"/>'+S,
+ "網格俯衝": H+'<g stroke="currentColor" stroke-width="1.5" opacity=".6"><path d="M160 70 L20 180 M160 70 L110 180 M160 70 L210 180 M160 70 L300 180"/><path d="M60 180 h200 M95 140 h130 M120 112 h80 M138 92 h44"/></g><circle cx="160" cy="70" r="6" fill="currentColor"/>'+S,
+ "九宮格分裂": H+'<g fill="currentColor"><rect x="72" y="30" width="56" height="50" rx="4" opacity=".85"/><rect x="134" y="30" width="56" height="50" rx="4" opacity=".55"/><rect x="196" y="30" width="56" height="50" rx="4" opacity=".85"/><rect x="72" y="88" width="56" height="50" rx="4" opacity=".55"/><rect x="134" y="88" width="56" height="50" rx="4" opacity=".85"/><rect x="196" y="88" width="56" height="50" rx="4" opacity=".55"/><rect x="72" y="146" width="56" height="50" rx="4" opacity=".85"/><rect x="134" y="146" width="56" height="50" rx="4" opacity=".55"/><rect x="196" y="146" width="56" height="50" rx="4" opacity=".85"/></g>'+S,
+ "色彩轉場": H+'<defs><linearGradient id="g_cs" x1="0" x2="1" y1="0" y2="1"><stop offset=".45" stop-color="#2a3340"/><stop offset=".55" stop-color="currentColor"/></linearGradient></defs><rect x="30" y="30" width="260" height="140" rx="10" fill="url(#g_cs)"/><path d="M150 30 L210 170" stroke="#0a0d11" stroke-width="3"/>'+S,
+ "滑動轉場": H+'<rect x="20" y="40" width="150" height="120" rx="8" fill="#2a3340"/><rect x="160" y="40" width="150" height="120" rx="8" fill="currentColor" opacity=".7"/><path d="M150 100 h40 m-12 -10 l12 10 l-12 10" fill="none" stroke="#e8edf2" stroke-width="3"/>'+S,
+ "幻燈機換片": H+'<path d="M40 100 L150 60 L150 140 Z" fill="currentColor" opacity=".18"/><rect x="36" y="86" width="20" height="28" rx="3" fill="#5a6676"/><rect x="150" y="56" width="120" height="88" rx="6" fill="#1a212a" stroke="currentColor" stroke-width="2"/><rect x="168" y="74" width="84" height="52" rx="3" fill="currentColor" opacity=".3"/>'+S,
+ // 人物合成
+ "背後大字": H+'<text x="160" y="118" font-family="sans-serif" font-size="96" font-weight="900" text-anchor="middle" fill="currentColor" opacity=".6">名</text><g fill="#1a212a" stroke="#5a6676" stroke-width="2"><circle cx="160" cy="92" r="30"/><path d="M118 170 q42 -56 84 0 z"/></g>'+S,
+ "背後螢幕 Over-shoulder": H+'<g fill="#1a212a" stroke="#5a6676" stroke-width="2"><circle cx="78" cy="118" r="34"/><path d="M28 190 q50 -50 100 0 z"/></g><rect x="150" y="44" width="140" height="92" rx="8" fill="#2a3340" stroke="currentColor" stroke-width="2"/><rect x="166" y="60" width="108" height="10" rx="5" fill="currentColor" opacity=".6"/><rect x="166" y="80" width="80" height="8" rx="4" fill="#5a6676"/>'+S,
+ "分身同框": H+'<g fill="currentColor"><g opacity=".35"><circle cx="80" cy="86" r="24"/><path d="M48 160 q32 -44 64 0 z"/></g><g opacity=".35"><circle cx="240" cy="86" r="24"/><path d="M208 160 q32 -44 64 0 z"/></g><g opacity=".95"><circle cx="160" cy="80" r="28"/><path d="M122 164 q38 -50 76 0 z"/></g></g>'+S,
+ "頭部彈出": H+'<rect x="70" y="70" width="180" height="100" rx="10" fill="none" stroke="#3a4552" stroke-width="3"/><g fill="currentColor"><circle cx="160" cy="62" r="34"/><path d="M118 150 q42 -58 84 0 z"/></g>'+S,
+ "頭旁卡／頭頂拼貼": H+'<g fill="#1a212a" stroke="#5a6676" stroke-width="2"><circle cx="160" cy="110" r="30"/><path d="M120 182 q40 -48 80 0 z"/></g><g fill="currentColor" opacity=".8"><rect x="52" y="44" width="54" height="40" rx="6" transform="rotate(-8 79 64)"/><rect x="212" y="44" width="54" height="40" rx="6" transform="rotate(8 239 64)"/><rect x="134" y="24" width="54" height="36" rx="6"/></g>'+S,
+ "霓虹描邊": H+'<g fill="none" stroke="currentColor" stroke-width="10" opacity=".25" stroke-linejoin="round"><circle cx="160" cy="80" r="28"/><path d="M118 168 q42 -56 84 0"/></g><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><circle cx="160" cy="80" r="28"/><path d="M118 168 q42 -56 84 0"/></g>'+S,
+ "綠幕換景": H+'<rect x="40" y="36" width="110" height="128" rx="8" fill="#19c37d" opacity=".35"/><rect x="170" y="36" width="110" height="128" rx="8" fill="currentColor" opacity=".18"/><g fill="#1a212a" stroke="#5a6676" stroke-width="2"><circle cx="95" cy="86" r="22"/><path d="M62 158 q33 -42 66 0 z"/></g><path d="M150 100 h22 m-9 -9 l9 9 l-9 9" fill="none" stroke="#e8edf2" stroke-width="3"/>'+S,
+ "聚光燈": H+'<path d="M160 20 L90 180 L230 180 Z" fill="currentColor" opacity=".16"/><g fill="currentColor"><circle cx="160" cy="112" r="26"/><path d="M124 178 q36 -48 72 0 z"/></g>'+S,
+ "光芒爆發": H+'<g stroke="currentColor" stroke-width="4" opacity=".6"><line x1="160" y1="100" x2="160" y2="20"/><line x1="160" y1="100" x2="230" y2="40"/><line x1="160" y1="100" x2="280" y2="100"/><line x1="160" y1="100" x2="230" y2="160"/><line x1="160" y1="100" x2="160" y2="180"/><line x1="160" y1="100" x2="90" y2="160"/><line x1="160" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="90" y2="40"/></g><circle cx="160" cy="100" r="30" fill="currentColor"/>'+S,
+ // 環境電影VFX
+ "臉部掃描 HUD": H+'<circle cx="150" cy="100" r="46" fill="#1a212a" stroke="#5a6676" stroke-width="2"/><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M90 60 v-16 h16 M210 60 v-16 h-16 M90 140 v16 h16 M210 140 v16 h-16"/></g><g fill="currentColor"><circle cx="134" cy="92" r="3"/><circle cx="166" cy="92" r="3"/><circle cx="150" cy="108" r="3"/><circle cx="140" cy="122" r="3"/><circle cx="160" cy="122" r="3"/></g><text x="222" y="104" font-family="monospace" font-size="11" fill="currentColor">SCAN</text>'+S,
+ "鏡片代碼": H+'<g fill="none" stroke="#5a6676" stroke-width="3"><circle cx="108" cy="104" r="34"/><circle cx="212" cy="104" r="34"/><path d="M142 100 h36 M74 96 l-20 -8 M246 96 l20 -8"/></g><g font-family="monospace" font-size="11" fill="currentColor"><text x="90" y="100">1010</text><text x="90" y="114">0110</text><text x="194" y="100">1101</text><text x="194" y="114">0011</text></g>'+S,
+ "液態玻璃": H+'<defs><linearGradient id="g_lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity=".1"/></linearGradient></defs><rect x="70" y="56" width="180" height="88" rx="44" fill="url(#g_lg)" stroke="currentColor" stroke-opacity=".5"/><ellipse cx="120" cy="86" rx="34" ry="16" fill="#fff" opacity=".25"/>'+S,
+ "碎裂": H+'<g fill="currentColor" opacity=".8"><path d="M160 40 L120 90 L150 110 Z"/><path d="M160 40 L200 90 L160 100 Z"/><path d="M120 90 L100 150 L150 140 Z" opacity=".5"/><path d="M200 90 L220 150 L165 150 Z" opacity=".6"/><path d="M150 110 L165 150 L150 140 Z" opacity=".9"/></g><g stroke="#0a0d11" stroke-width="2" fill="none"><path d="M160 40 L150 110 M150 110 L150 140 M120 90 L150 110 L200 90"/></g>'+S,
+ "絲帶環繞": H+'<circle cx="160" cy="100" r="40" fill="#2a3340"/><path d="M60 120 C110 60 210 60 260 120" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" opacity=".9"/><path d="M60 90 C110 150 210 150 260 90" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" opacity=".55"/>'+S,
+ "傳送門": H+'<ellipse cx="160" cy="100" rx="70" ry="90" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/><ellipse cx="160" cy="100" rx="58" ry="78" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="3"/><ellipse cx="160" cy="100" rx="40" ry="58" fill="#19c37d" opacity=".25"/>'+S,
+ "前後對比": H+'<defs><clipPath id="g_cp"><rect x="40" y="40" width="120" height="120"/></clipPath></defs><rect x="40" y="40" width="240" height="120" rx="8" fill="#2a3340"/><rect x="40" y="40" width="240" height="120" rx="8" fill="currentColor" opacity=".35" clip-path="url(#g_cp)"/><line x1="160" y1="36" x2="160" y2="164" stroke="#e8edf2" stroke-width="3"/><circle cx="160" cy="100" r="14" fill="#e8edf2"/><path d="M156 94 l-6 6 l6 6 M164 94 l6 6 l-6 6" stroke="#0a0d11" stroke-width="2" fill="none"/>'+S,
+ "景深界面": H+'<rect x="60" y="56" width="150" height="90" rx="10" fill="currentColor" opacity=".2"/><rect x="100" y="76" width="150" height="90" rx="10" fill="currentColor" opacity=".45"/><rect x="130" y="40" width="120" height="70" rx="10" fill="currentColor" opacity=".9"/>'+S,
+ "放大鏡": H+'<rect x="50" y="50" width="220" height="100" rx="8" fill="#2a3340"/><g fill="#5a6676"><rect x="66" y="70" width="90" height="8" rx="4"/><rect x="66" y="90" width="140" height="6" rx="3"/></g><circle cx="190" cy="108" r="40" fill="currentColor" opacity=".12" stroke="currentColor" stroke-width="4"/><line x1="218" y1="136" x2="250" y2="168" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>'+S,
+ "無限畫中畫": H+'<g fill="none" stroke="currentColor"><rect x="40" y="30" width="240" height="140" rx="8" stroke-width="3"/><rect x="90" y="56" width="160" height="94" rx="6" stroke-width="2.5" opacity=".7"/><rect x="128" y="76" width="96" height="56" rx="4" stroke-width="2" opacity=".5"/><rect x="152" y="90" width="52" height="30" rx="3" stroke-width="1.5" opacity=".35"/></g>'+S,
+ "立方體旋轉": H+'<g fill="currentColor"><path d="M160 40 L220 72 L160 104 L100 72 Z" opacity=".9"/><path d="M100 72 L160 104 L160 168 L100 136 Z" opacity=".5"/><path d="M220 72 L160 104 L160 168 L220 136 Z" opacity=".7"/></g>'+S,
+ // 質感擬物
+ "鏡面主視覺": H+'<text x="160" y="94" font-family="sans-serif" font-size="38" font-weight="900" text-anchor="middle" fill="currentColor">HERO</text><g transform="translate(0,224) scale(1,-1)"><text x="160" y="94" font-family="sans-serif" font-size="38" font-weight="900" text-anchor="middle" fill="currentColor" opacity=".18">HERO</text></g><line x1="40" y1="112" x2="280" y2="112" stroke="#2a3340"/>'+S,
+ "霧面方塊": H+'<rect x="70" y="56" width="80" height="80" rx="20" fill="currentColor" opacity=".3"/><rect x="170" y="56" width="80" height="80" rx="20" fill="currentColor" opacity=".55"/><ellipse cx="108" cy="90" rx="22" ry="12" fill="#fff" opacity=".2"/>'+S,
+ "瓷白錶盤": H+'<circle cx="160" cy="100" r="62" fill="#f4efe4" stroke="currentColor" stroke-width="3"/><g stroke="#5a6676" stroke-width="3" stroke-linecap="round"><line x1="160" y1="100" x2="160" y2="60"/><line x1="160" y1="100" x2="192" y2="112"/></g><circle cx="160" cy="100" r="5" fill="currentColor"/><g fill="#5a6676"><circle cx="160" cy="48" r="2.5"/><circle cx="212" cy="100" r="2.5"/><circle cx="160" cy="152" r="2.5"/><circle cx="108" cy="100" r="2.5"/></g>'+S,
+ "3D 擬物成形": H+'<ellipse cx="120" cy="150" rx="54" ry="14" fill="currentColor" opacity=".2"/><path d="M120 60 L166 88 L120 116 L74 88 Z" fill="currentColor" opacity=".9"/><path d="M74 88 L120 116 L120 150 L74 122 Z" fill="currentColor" opacity=".5"/><path d="M166 88 L120 116 L120 150 L166 122 Z" fill="currentColor" opacity=".7"/><g fill="none" stroke="#5a6676" stroke-width="2"><ellipse cx="236" cy="104" rx="34" ry="46"/></g>'+S,
+ "簽名落款": H+'<circle cx="104" cy="70" r="26" fill="#e23b3b"/><path d="M56 140 q30 -34 60 -10 t70 -6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="210" y="118" width="36" height="36" rx="4" fill="#e23b3b"/><text x="228" y="143" font-family="serif" font-size="20" text-anchor="middle" fill="#fff">印</text>'+S,
+ "郵票蓋章": H+'<rect x="88" y="48" width="100" height="110" rx="4" fill="#f4efe4" stroke="#5a6676" stroke-dasharray="4 4" stroke-width="2"/><rect x="102" y="64" width="72" height="60" rx="3" fill="currentColor" opacity=".3"/><g fill="none" stroke="#e23b3b" stroke-width="3" opacity=".85"><circle cx="202" cy="120" r="34"/><circle cx="202" cy="120" r="24"/></g><text x="202" y="125" font-family="serif" font-size="13" text-anchor="middle" fill="#e23b3b">OK</text>'+S,
+ "剪紙": H+'<path d="M40 150 Q90 90 160 120 T280 110 V175 H40 Z" fill="currentColor" opacity=".3"/><path d="M40 160 Q110 110 180 140 T280 135 V175 H40 Z" fill="currentColor" opacity=".55"/><path d="M40 170 Q120 140 200 160 T280 158 V178 H40 Z" fill="currentColor" opacity=".85"/><circle cx="232" cy="60" r="22" fill="currentColor" opacity=".4"/>'+S,
+ "撕紙地層": H+'<rect x="30" y="40" width="260" height="40" fill="currentColor" opacity=".3"/><path d="M30 80 l20 6 l22 -6 l24 7 l20 -6 l26 7 l22 -6 l24 6 l20 -5 l26 6 v34 h-224 z" fill="currentColor" opacity=".55"/><path d="M30 130 l24 6 l22 -6 l26 7 l24 -6 l28 6 l24 -5 l26 6 v26 h-224 z" fill="currentColor" opacity=".85"/>'+S,
+ // 結構解說
+ "綠稿咬合": H+'<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="120" cy="100" r="38"/><circle cx="120" cy="100" r="14"/><path d="M120 54 v-10 M120 146 v10 M74 100 h-10 M166 100 h10 M88 68 l-8 -8 M152 132 l8 8 M152 68 l8 -8 M88 132 l-8 8"/><circle cx="206" cy="122" r="26"/><circle cx="206" cy="122" r="9"/><path d="M206 90 v-10 M206 154 v10 M174 122 h-10 M238 122 h10"/></g>'+S,
+ "等距篩選": H+'<g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M110 70 L160 94 L210 70 L160 46 Z"/><path d="M110 70 V110 L160 134 V94 M210 70 V110 L160 134"/></g><g stroke="currentColor" stroke-width="1.5" opacity=".6"><path d="M124 78 L174 102 M138 86 L188 80 M160 94 L160 120"/></g><g fill="currentColor"><circle cx="150" cy="152" r="4"/><circle cx="168" cy="164" r="4"/><circle cx="158" cy="174" r="4"/></g>'+S,
+ "霓虹章節": H+'<rect x="50" y="50" width="64" height="100" rx="8" fill="currentColor" opacity=".25"/><rect x="128" y="50" width="64" height="100" rx="8" fill="currentColor" opacity=".55"/><rect x="206" y="50" width="64" height="100" rx="8" fill="currentColor" opacity=".9"/><g fill="#0a0d11" font-family="sans-serif" font-size="22" font-weight="800"><text x="75" y="108">1</text><text x="153" y="108">2</text><text x="231" y="108">3</text></g>'+S,
+ "長卷下降": H+'<rect x="100" y="36" width="120" height="18" rx="9" fill="#5a6676"/><path d="M104 54 h112 v96 q-56 20 -112 0 z" fill="#f4efe4"/><g fill="#5a6676"><rect x="120" y="72" width="80" height="6" rx="3"/><rect x="120" y="88" width="80" height="6" rx="3"/><rect x="120" y="104" width="60" height="6" rx="3"/></g><path d="M160 158 v18 m-6 -6 l6 6 l6 -6" stroke="currentColor" stroke-width="3" fill="none"/>'+S,
+ "名額倒數": H+'<circle cx="160" cy="100" r="58" fill="none" stroke="#2a3340" stroke-width="12"/><circle cx="160" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="12" stroke-dasharray="110 365" stroke-linecap="round" transform="rotate(-90 160 100)"/><text x="160" y="102" font-family="sans-serif" font-size="46" font-weight="900" text-anchor="middle" fill="#e8edf2">3</text><text x="160" y="130" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#5a6676">名額</text>'+S,
+ "光刃片頭": H+'<rect x="30" y="30" width="260" height="140" rx="8" fill="#05070a"/><text x="92" y="112" font-family="sans-serif" font-size="30" font-weight="900" fill="currentColor">TITLE</text><rect x="152" y="30" width="138" height="140" fill="#0a0d11"/><line x1="178" y1="20" x2="138" y2="180" stroke="currentColor" stroke-width="5"/>'+S,
+ "金線片尾": H+'<g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="160" cy="100" rx="100" ry="40"/><ellipse cx="160" cy="100" rx="100" ry="40" transform="rotate(60 160 100)"/><ellipse cx="160" cy="100" rx="100" ry="40" transform="rotate(-60 160 100)"/></g><circle cx="160" cy="100" r="18" fill="currentColor"/>'+S
+};
+const TOOLNAME={hf:"HyperFrames",mat:"去背",ai:"AI生成",d3:"3D"};
+/* 舊版 FX 靜態圖示庫已移除，改以下方人物示意版為唯一庫（2026-12-15） */
+
+/* ===== Dae 100 目錄：9:16 口播示意（實景＋分身B＋特效疊加） ===== */
+const AV="data:image/webp;base64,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";
+const DCAT={
+ H:["開場鉤子 Hook","前 1–3 秒，第一幀就要抓住人"],
+ G:["主題片頭 Theme","一整套風格的標題畫面，一支最多一次"],
+ C:["字幕 Caption","你說的話怎麼出現，永遠不蓋臉"],
+ V:["畫面點綴 Visual","解釋或強調某句話，別每句都放"],
+ D:["數據與證據 Proof","證明你說的是真的，只用真實來源"],
+ A:["動畫 B-roll","重現 App 畫面的動畫，私人資料換掉"],
+ L:["版面 Layout","你和畫面怎麼分配空間"],
+ X:["招牌特效 Signature","一秒的大招，一個想法用一次不疊"],
+ E:["結尾 CTA","引導留言、關注、領取"],
+ M:["節奏 Motion","剪輯怎麼動"],
+ T:["轉場 Transition","放在剪輯點前後帶進下一段"]
+};
+const CHIP='position:absolute;background:#fff;color:#111;border-radius:9px;padding:6px 9px;font-weight:800;font-size:11px;box-shadow:0 4px 10px rgba(0,0,0,.3);line-height:1.2';
+const DAE=[
+ {g:"H",c:"H01",n:"粗細雙字重標題",d:"粗體上行＋細襯線下行，置中偏上，約 3 秒後上移消失"},
+ {g:"H",c:"H02",n:"打字大標題",d:"用打字機方式逐行打出大標題，字比一般大一些"},
+ {g:"H",c:"H03",n:"Logo 彈出問句",d:"問句第一幀就在上方，講到品牌時 Logo 一起彈出"},
+ {g:"H",c:"H04",n:"問題鉤子卡",d:"白卡抛出痛點問題，右上角問號徽章彈出",ov:'<div class="ov"><div style="'+CHIP+';top:7%;left:7%;right:22%;font-size:13px;padding:9px 11px">還在自己剪片？</div><div style="position:absolute;top:3.5%;right:7%;width:30px;height:30px;border-radius:50%;background:var(--ova);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 10px rgba(0,0,0,.3)">?</div></div>'},
+ {g:"H",c:"H05",n:"劃掉舊工具",d:"兩個 App 圖標並排，舊的被紅 X 劃掉變灰"},
+ {g:"H",c:"H06",n:"貼紙鉤子",d:"一疊白色貼紙粗黑邊、品牌名用品牌色，適合比較"},
+ {g:"H",c:"H07",n:"頭後大標題",d:"一行小字加超大標題放在你身後",m:1},
+ {g:"H",c:"H21",n:"動態文字海報",d:"三層大小不同超大字縮放旋轉進場疊成海報，末字黃"},
+ {g:"H",c:"H22",n:"計時器",d:"上方大計時器 00:00 跑到終點，紅點閃像錄影，到點放大"},
+ {g:"H",c:"H23",n:"米白標題字卡",d:"整畫面變米白字卡，襯線大標打字出現，你縮成右下圓窗"},
+ {g:"H",c:"H24",n:"粒子聚字",d:"上千小點飛回聚成你的名字／標題，再變實心字"},
+ {g:"H",c:"H25",n:"彩球標題",d:"粗體標題彈上，身邊漂四顆有光澤的立體彩球"},
+
+ {g:"G",c:"G01",n:"金色光芒開幕",d:"深咖底慢轉金色放射光（換到你身後），發光金字縮回",m:1},
+ {g:"G",c:"G02",n:"新聞快報網點",d:"粉紅調＋網點印刷感，深藍粗大字左右滑進合併"},
+ {g:"G",c:"G03",n:"綠色終端機",d:"畫面變墨綠單色＋掃描線，綠框等寬字逐字打出＋游標"},
+ {g:"G",c:"G04",n:"遊戲過關",d:"紫色像素標題條閃兩下，經驗條衝滿，跳「XP +100」"},
+ {g:"G",c:"G05",n:"跑馬燈招牌",d:"深咖招牌、發光金黃大字，上下兩排燈泡接連亮"},
+
+ {g:"C",c:"C01",n:"小字＋大關鍵詞",d:"小字逐詞出現，每句一個黃色大關鍵詞（最常用口播字幕）"},
+ {g:"C",c:"C02",n:"短句＋白色膠囊",d:"短句逐詞彈出，關鍵詞放在白色膠囊裡"},
+ {g:"C",c:"C03",n:"下巴下小字",d:"一行小號大寫字放在下巴下，幾乎不打擾畫面"},
+ {g:"C",c:"C04",n:"貼紙字幕",d:"白底粗黑邊像貼紙啪一下貼上，關鍵詞用主色"},
+ {g:"C",c:"C05",n:"卡拉 OK 跳字",d:"整句先出現，講到哪個字那字變黃跳起",ov:'<div class="ov"><div style="position:absolute;bottom:15%;left:4%;right:4%;text-align:center;font-weight:800;font-size:13px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)">講到哪個<span style="color:var(--ova);font-size:17px;display:inline-block;transform:translateY(-2px)">字</span>就跳起來</div></div>'},
+ {g:"C",c:"C06",n:"霓虹字幕",d:"發光描邊字進場閃兩下，關鍵詞用黃色光"},
+ {g:"C",c:"C21",n:"螢光筆畫重點",d:"整句先出，螢光筆從左刷過關鍵詞畫出重點（如 36 小時）"},
+ {g:"C",c:"C22",n:"滿版超大字幕",d:"超大粗字 2×2 鋪滿整個背景，人物在前面擋住中間"},
+
+ {g:"V",c:"V01",n:"一個大字",d:"問句或笑點時，一個巨大的字壓在畫面上"},
+ {g:"V",c:"V02",n:"重點文字彈出",d:"講到重點，一張白卡片從側邊彈進來"},
+ {g:"V",c:"V03",n:"動態文字卡",d:"整句話一個詞一個詞在白底上出現，可夾 emoji"},
+ {g:"V",c:"V04",n:"Logo 方塊＋角色",d:"官方 Logo 逐個彈出，下面寫它負責什麼"},
+ {g:"V",c:"V05",n:"Logo 快速切換",d:"同位置 Logo 快閃換，最後落下一句話"},
+ {g:"V",c:"V06",n:"Logo 發光彈出",d:"Logo 加名字彈出，白光一閃，有一點回彈"},
+ {g:"V",c:"V07",n:"Logo 玻璃膠囊",d:"深色玻璃膠囊：圖標＋名字＋by 公司，一道光掃過"},
+ {g:"V",c:"V08",n:"警示膠帶",d:"兩條黃黑膠帶交叉橫過畫面，上面的字在跑"},
+ {g:"V",c:"V09",n:"剪紙拼貼字",d:"每個字像從雜誌剪下來的紙片，輕輕抖動"},
+ {g:"V",c:"V10",n:"玻璃大字",d:"超大的透明玻璃字放在你頭後",m:1},
+ {g:"V",c:"V11",n:"聚光燈",d:"畫面其他地方變暗，一個圓圈照著重點",ov:'<div class="ov" style="background:radial-gradient(40% 29% at 50% 40%, transparent 52%, rgba(0,0,0,.74) 100%)"></div>'},
+ {g:"V",c:"V12",n:"手繪箭頭",d:"手繪箭頭從標籤畫過去指重點，繞開臉"},
+ {g:"V",c:"V13",n:"反應貼紙",d:"大 emoji 貼紙加一句反應，彈出後輕輕搖"},
+ {g:"V",c:"V21",n:"思考雲清單",d:"頭上冒出紙質思考雲，編號清單逐行長出"},
+ {g:"V",c:"V22",n:"黏土彈跳字",d:"橘色圓潤立體字逐個彈出，胸前跳一排軟膠小圖標",ov:'<div class="ov"><div style="position:absolute;top:6%;left:0;right:0;text-align:center;font-weight:900;font-size:38px;color:#ff8c3b;text-shadow:0 4px 0 #c6551a,0 9px 14px rgba(0,0,0,.45)">超好用</div><div style="position:absolute;bottom:21%;left:0;right:0;display:flex;gap:7px;justify-content:center">'+["📈","📊","📞","🔍"].map(e=>'<span style="width:30px;height:30px;border-radius:9px;background:var(--ova);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 8px rgba(0,0,0,.3)">'+e+'</span>').join('')+'</div></div>'},
+ {g:"V",c:"V23",n:"翻牌數字卡",d:"米白字卡，左邊像機場看板翻牌數字翻到目標，右小字＋大字"},
+ {g:"V",c:"V24",n:"推入標題欄",d:"上方白色長條，文字逐段從右推進、把舊的推走，末段完整句"},
+ {g:"V",c:"V25",n:"文字掉落",d:"一句話先排成一行，接著每字被重力拉下，邊轉邊掉到肩膀兩側"},
+ {g:"V",c:"V26",n:"文字變形",d:"粗體大字像果凍被拉長、壓扁、扭一下再彈回，約 1.2 秒"},
+ {g:"V",c:"V27",n:"震動強調",d:"兩行大字從大砸下並強烈左右震動，整個畫面也跟著晃"},
+ {g:"V",c:"V28",n:"定格手繪圈注",d:"畫面停格變黑白，手繪圈／箭頭像筆畫畫出，旁手寫字輕抖"},
+ {g:"V",c:"V29",n:"環繞文字",d:"一圈文字像光環繞著你的頭轉，前清後淡，真的繞到身後",m:1},
+ {g:"V",c:"V30",n:"故障大字",d:"畫面紅藍分離、橫向撕裂抖動 0.6 秒，接著跳出帶故障殘影的大字"},
+
+ {g:"D",c:"D01",n:"打勾清單",d:"清單一項項出現並打勾，列步驟或賣點"},
+ {g:"D",c:"D02",n:"巨型數字",d:"數字從 0 跳到目標，放在頭頂",ov:'<div class="ov"><div style="position:absolute;top:5%;left:0;right:0;text-align:center;font-weight:900;font-size:62px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.5);line-height:.95">10×<span style="display:block;font-size:13px;font-weight:800;color:var(--ova);margin-top:4px">剪輯速度</span></div></div>'},
+ {g:"D",c:"D03",n:"圓環計時",d:"毛玻璃圓環 2 秒內數到你說的數字"},
+ {g:"D",c:"D04",n:"長條成長",d:"柱狀圖一根根長高，最後一根最亮"},
+ {g:"D",c:"D05",n:"圖表上升",d:"一條線畫過畫面最後衝上去，亮出數字"},
+ {g:"D",c:"D06",n:"收據打印",d:"單據從上往下打出來，最後一行是總數"},
+ {g:"D",c:"D07",n:"文章截圖＋螢光筆",d:"文章推近到那句話，螢光筆掃過，下面是來源和日期"},
+ {g:"D",c:"D08",n:"社媒貼文卡",d:"真實貼文（X／Threads／LinkedIn）浮成一張卡"},
+ {g:"D",c:"D09",n:"滑鼠指證據",d:"錄屏或截圖上，滑鼠移到重點，紅圈圈起來"},
+ {g:"D",c:"D10",n:"成果網格",d:"成片和原片並排，每秒換一組，證明每支都能用"},
+ {g:"D",c:"D12",n:"前後對比條",d:"兩條橫條：之前灰、之後主色，數字一起跳（只放真實數字）"},
+ {g:"D",c:"D21",n:"毛玻璃數據看板",d:"頭上浮出三張毛玻璃卡：折線、圓環、柱子（只放真實數字）",ov:'<div class="ov"><div style="position:absolute;top:5%;left:6%;right:6%;display:flex;gap:6px">'+[0,1,2].map(i=>'<span style="flex:1;height:50px;border-radius:9px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);display:flex;align-items:flex-end;gap:2px;padding:6px;overflow:hidden">'+(i==0?'<svg viewBox="0 0 40 24" style="width:100%;height:60%"><polyline points="0,20 10,12 20,16 30,4 40,8" fill="none" stroke="var(--ovb)" stroke-width="2.5"/></svg>':i==1?'<span style="width:22px;height:22px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:var(--ovb);margin:auto"></span>':'<span style="flex:1;height:40%;background:var(--ovb);border-radius:2px"></span><span style="flex:1;height:70%;background:var(--ovb);border-radius:2px"></span><span style="flex:1;height:95%;background:var(--ovb);border-radius:2px"></span>')+'</span>').join('')+'</div></div>'},
+ {g:"D",c:"D22",n:"成果卡片漂浮",d:"頭上方一排深色圓角截圖卡逐張彈上、微微傾斜、整組輕飄"},
+ {g:"D",c:"D23",n:"滑桿前後對比",d:"左原始右處理後，中間白線從左滑到右再回，上 before／after"},
+
+ {g:"A",c:"A01",n:"聊天提問＋回覆",d:"你的問題打字送出，AI 回覆一行行出來"},
+ {g:"A",c:"A02",n:"iPhone 群聊",d:"iMessage 風格的群聊在手機裡一條條冒出"},
+ {g:"A",c:"A03",n:"角色登場",d:"一排角色頭像彈出，下面掛名牌"},
+ {g:"A",c:"A04",n:"概念示意圖",d:"方塊和箭頭一步步畫出來，解釋流程"},
+ {g:"A",c:"A05",n:"扁平流程卡",d:"留言 → 私訊 → 領取，扁平卡片、沒有發光"},
+ {g:"A",c:"A06",n:"手機樣機滑入",d:"深色手機從旁滑進，步驟逐行打勾，最後按「完成」"},
+ {g:"A",c:"A07",n:"貼紙輪播",d:"粗邊貼紙一張張貼上來"},
+
+ {g:"L",c:"L02",n:"上下分屏",d:"上面放證據或 B-roll，下面是你"},
+ {g:"L",c:"L03",n:"拍立得旁白",d:"截圖或錄屏是主畫面，你在角落的拍立得裡講"},
+ {g:"L",c:"L04",n:"前後對比並排",d:"小的 Before 和大的 After 一起播"},
+ {g:"L",c:"L05",n:"左右分屏",d:"左邊是你，右邊放截圖、產品或 B-roll"},
+ {g:"L",c:"L21",n:"手機框播放",d:"畫面縮進手機外框，背景是同段放大模糊"},
+ {g:"L",c:"L22",n:"走出畫框",d:"畫面縮成一張白邊卡片、背景變淺模糊，你的頭和手衝出框"},
+ {g:"L",c:"L23",n:"系列進度面板",d:"「N 種特效」清單面板：當前高亮、完成打勾、右上 05/20、進度條"},
+
+ {g:"X",c:"X01",n:"卡片環繞",d:"手機畫面小卡片繞著你轉，一半身後一半身前",m:1},
+ {g:"X",c:"X02",n:"雜誌封面",d:"大刊名在你頭後，旁邊放封面小字",m:1},
+ {g:"X",c:"X03",n:"拉遠揭曉",d:"從你的畫面拉遠，原來是在一個視窗裡播，旁有進度條"},
+ {g:"X",c:"X21",n:"文字遮罩",d:"米白底上一兩個超大字，你的畫面只從筆畫透出，末字放大滿版"},
+ {g:"X",c:"X22",n:"藍圖輪廓",d:"背景變深藍網格，沿身體描一圈白線，四角淡入線條小圖標",m:1},
+ {g:"X",c:"X23",n:"塗鴉描邊",d:"沿身體畫白色手繪塗鴉線＋小星，一筆筆畫出，旁手寫字末擦掉",m:1},
+ {g:"X",c:"X24",n:"去背換景",d:"把你放到新背景，切換時閃白，右上小窗放原始畫面",m:1},
+ {g:"X",c:"X25",n:"背景後退",d:"你不動背景往後退（縮成圓角卡／希區柯克式慢慢縮小）",m:1},
+ {g:"X",c:"X26",n:"作品牆",d:"你身後一張接一張鋪滿 3×4 作品縮圖，可傾斜成回顧照片牆",m:1,ov:'<div class="ovb x26"><div style="position:absolute;inset:5% 7% 20% 7%;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:5px">'+Array.from({length:12}).map((_,i)=>'<span class="tile" style="background:'+(i%3==0?"#38506a":i%3==1?"#4a3f6a":"#3a5a4e")+';border-radius:5px;animation-delay:'+(i*.12)+'s"></span>').join('')+'</div></div>'},
+ {g:"X",c:"X27",n:"滾動標題牆",d:"你身後整面慢慢往上滾的大標題牆，部分句子用主色",m:1},
+ {g:"X",c:"X28",n:"UI 世界",d:"你身後浮進度條和留言卡，身前浮投票卡和愛心，都輕飄",m:1},
+ {g:"X",c:"X29",n:"破框而出",d:"你放大、頭和肩膀衝出白框頂，像從影片裡跳出來"},
+
+ {g:"E",c:"E01",n:"片尾卡",d:"頭像、帳號、一句話、關注按鈕"},
+ {g:"E",c:"E02",n:"漸變留言 CTA",d:"白卡片加 IG 漸變框，打出「留言」再跳出關鍵詞",ov:'<div class="ov"><div style="position:absolute;bottom:13%;left:13%;right:13%;padding:3px;border-radius:14px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)"><div style="background:#fff;border-radius:11px;padding:9px;text-align:center;color:#111;font-weight:800;font-size:12px">💬 留言 <span style="color:#dc2743">Effects</span></div></div></div>'},
+ {g:"E",c:"E03",n:"IG 主頁關注",d:"深色 IG 畫面：關鍵詞打進留言送出按愛心，再切主頁按關注"},
+ {g:"E",c:"E04",n:"置頂留言橫幅",d:"一行小字整支影片釘在上方，從第一秒就有 CTA"},
+ {g:"E",c:"E05",n:"關注按鈕",d:"手指點下「關注」變「已關注 ✓」，鈴鐺搖一下"},
+
+ {g:"M",c:"M01",n:"跳切推近",d:"每句開頭硬切推近 115–120%，畫面一直在變"},
+ {g:"M",c:"M02",n:"雙景別跳切",d:"同一條素材，每句在遠景和近景之間切換，停頓剪緊"},
+ {g:"M",c:"M03",n:"縮放模糊轉場",d:"切到插入畫面時快速縮放加模糊"},
+ {g:"M",c:"M21",n:"平滑推近拉遠",d:"0.3 秒平滑推近到臉停住，結束前拉回（跟硬切不同，順的）"},
+
+ {g:"T",c:"T01",n:"無限畫中畫",d:"畫面縮進白邊相框，框裡又是同畫面，層層往內推循環"},
+ {g:"T",c:"T02",n:"卡片推移",d:"一張圖卡從右滑進，下張再把它推出，最後滑出回你的畫面"},
+ {g:"T",c:"T03",n:"圓形放大",d:"米白底你在中間圓裡，外兩圈同心圓，末圓放大滿版回正常"},
+ {g:"T",c:"T04",n:"撕紙轉場",d:"上一畫面定格像紙沿鋸齒從下往上撕走，露出下一畫面，約 0.6 秒"}
+];
+/* 疊加輔助：分身B 的頭約在 45% 處，疊加一律放頭頂(top)或下巴以下(bottom)，不蓋臉 */
+const _chip=(s,p)=>'<div style="'+CHIP+';'+p+'">'+s+'</div>';
+const _big=(s,p)=>'<div style="position:absolute;left:0;right:0;text-align:center;font-weight:900;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.55);line-height:.98;'+p+'">'+s+'</div>';
+const _sub=(s,b)=>'<div style="position:absolute;bottom:'+(b||15)+'%;left:4%;right:4%;text-align:center;font-weight:800;font-size:12px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.75)">'+s+'</div>';
+const _kw=s=>'<span style="color:var(--ova)">'+s+'</span>';
+const _ov=i=>'<div class="ov">'+i+'</div>';
+const _ovb=i=>'<div class="ovb">'+i+'</div>';
+const OV={
+V25:_ov('<div class="v25" style="position:absolute;inset:0">'+[['別','24%','#fff',-70,250,-28,'.10'],['熬','38%','var(--ova)',-36,300,15,'.26'],['夜','50%','var(--ova)',2,268,-11,'.42'],['剪','62%','#fff',44,300,21,'.58'],['片','74%','#fff',78,250,-16,'.74']].map(a=>'<span class="ch" style="left:'+a[1]+';color:'+a[2]+';--tx:'+a[3]+'px;--ty:'+a[4]+'px;--rot:'+a[5]+'deg;animation-delay:'+a[6]+'s">'+a[0]+'</span>').join('')+'</div>'),
+G01:_ovb('<div style="position:absolute;inset:0;background:radial-gradient(120% 95% at 50% 40%,#5a3a16,#2a1a08 76%)"></div><div class="g01rays"></div>')+_ov('<div style="position:absolute;top:11%;left:0;right:0;text-align:center"><span class="g01t" style="font-size:23px;font-weight:900;color:#ffd27a;text-shadow:0 0 16px rgba(255,180,60,.9)">隆重开幕</span></div>'),
+D04:_ov('<div class="d04" style="position:absolute;top:8%;left:12%;right:12%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);border-radius:12px;padding:9px 11px 8px">'+'<div style="font-size:10px;font-weight:800;color:#fff;margin-bottom:6px">粉絲成長</div>'+'<div style="height:56px;display:flex;align-items:flex-end;gap:7px">'+[[20,'rgba(255,255,255,.45)','.08'],[35,'rgba(255,255,255,.45)','.26'],[55,'rgba(255,255,255,.45)','.44'],[90,'var(--ovb)','.62']].map(b=>'<span style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end">'+'<span class="val" style="font-size:8px;font-weight:800;color:#fff;text-align:center;animation-delay:'+b[2]+'s">'+b[0]+'</span>'+'<span class="bar" style="height:'+b[0]+'%;background:'+b[1]+';border-radius:3px 3px 0 0;margin-top:2px;animation-delay:'+b[2]+'s"></span>'+'</span>').join('')+'</div></div>'),
+X02:_ovb('<div style="position:absolute;top:10.5%;left:0;right:0;text-align:center"><span style="font-family:Georgia,serif;font-size:27px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)">CREATOR</span></div>')+_ov('<div class="x02" style="position:absolute;top:25%;left:6%;font-size:8.5px;line-height:1.7;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75)">'+['一個人的 AI 團隊','每週省下 36 小時','免費工作流'].map((t,i)=>'<div class="ln" style="animation-delay:'+(.3+i*.3)+'s">— '+t+'</div>').join('')+'</div><div style="position:absolute;top:6.5%;right:7%;background:#e23b3b;color:#fff;font-size:8px;font-weight:900;border-radius:50%;width:33px;height:33px;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 3px 8px rgba(0,0,0,.3)">特刊</div><div style="position:absolute;bottom:16%;left:0;right:0;text-align:center;font-style:italic;font-size:8px;color:rgba(255,255,255,.8)">2026 年 11 月號</div>'),
+H01:_ov(_big('<span style="font-size:21px;font-weight:900">一个人的</span><br><span class="fx-fi" style="animation-delay:.3s;font-size:16px;font-weight:500;font-family:Georgia,serif">AI 内容团队</span>','top:8%')),
+H02:_ov(_big('<span class="fx-typc" style="font-size:30px;font-weight:900;color:#f6f1e8;-webkit-text-stroke:1.5px #111;vertical-align:bottom">打造爆款</span><br><span class="fx-typc" style="font-size:30px;font-weight:900;color:#f6f1e8;-webkit-text-stroke:1.5px #111;vertical-align:bottom;animation-delay:.85s">只要三步</span>','top:7%')),
+H03:_ov(_big('<span style="font-size:17px">哪个 AI 最会剪片？</span>','top:7%')+'<div style="position:absolute;top:20%;left:0;right:0;display:flex;gap:9px;justify-content:center">'+[['C','#e5533c'],['C','#1fa98a'],['G','#3b7de0']].map((a,i)=>'<span class="fx-pop" style="animation-delay:'+(.15+i*.12)+'s;width:36px;height:36px;border-radius:9px;background:'+a[1]+';color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3)">'+a[0]+'</span>').join('')+'</div>'),
+H04:_ov('<div style="'+CHIP+';top:7%;left:7%;right:22%;font-size:13px;padding:9px 11px">还在自己剪片？</div><div class="fx-pop" style="position:absolute;top:3.5%;right:7%;width:30px;height:30px;border-radius:50%;background:#ffd24a;color:#e23b3b;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,.3)">?</div>'),
+H05:_ov('<div style="position:absolute;top:9%;left:0;right:0;display:flex;gap:11px;justify-content:center;align-items:center"><span class="gray" style="position:relative;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:17px">P<span style="position:absolute;inset:0;color:#222;font-size:40px;font-weight:900;line-height:38px;text-align:center">✕</span></span><span style="color:#fff;font-size:18px">→</span><span class="fx-pop" style="animation-delay:.3s;width:38px;height:38px;border-radius:10px;background:#e5673c;color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center">C</span></div>'),
+H06:_ov('<div style="position:absolute;top:8%;left:0;right:0;text-align:center"><div style="display:inline-block;background:#fff;border:2px solid #111;border-radius:16px;padding:5px 12px;font-weight:900;font-size:15px;color:#e5533c;transform:rotate(-3deg)">工具A</div><div style="font-weight:900;font-size:12px;color:#333;margin:3px 0">vs</div><div class="fx-pop" style="animation-delay:.25s;display:inline-block;background:#fff;border:2px solid #111;border-radius:16px;padding:5px 12px;font-weight:900;font-size:15px;color:#1fa98a;transform:rotate(3deg)">工具B</div></div>'),
+H07:_ovb(_big('<span style="font-size:13px;letter-spacing:2px;color:#f0ead8">我用 AI</span><br><span style="font-size:52px;font-weight:900;font-family:Georgia,serif;color:#ffd24a;text-shadow:0 4px 14px rgba(0,0,0,.4)">剪片</span>','top:14%')),
+H21:_ov('<div style="position:absolute;inset:0"><span class="fx-pop" style="position:absolute;top:11%;left:10%;font-size:24px;font-weight:900;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.5)">一句话</span><span class="fx-pop" style="animation-delay:.12s;position:absolute;top:9%;right:11%;font-size:16px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)">做出</span><span class="fx-pop" style="animation-delay:.24s;position:absolute;top:23%;left:0;right:0;text-align:center;font-size:38px;font-weight:900;color:#ffd24a;text-shadow:0 3px 10px rgba(0,0,0,.5)">20 个特效</span></div>'),
+H22:_ov(_chip('<span class="fx-blink" style="color:#ff3b3b">●</span> 00:0<span class="cu" style="--cuT:3"></span>.<span class="cu" style="--cuT:9"></span>','top:6%;left:50%;transform:translateX(-50%);font-size:14px;font-family:ui-monospace,monospace;background:rgba(20,20,22,.9);color:#fff')),
+H23:_ov('<div style="position:absolute;inset:0;background:#f4efe6"></div><div style="position:absolute;top:2.5%;left:8%;right:8%;height:3px;background:rgba(0,0,0,.12)"></div><div style="position:absolute;top:10%;left:0;right:0;text-align:center;font-family:Georgia,serif;line-height:1.12"><div style="font-size:26px;font-weight:900;color:#1a1a1a">一个人</div><div class="fx-type" style="display:inline-block;white-space:nowrap;overflow:hidden;font-size:21px;font-weight:900;color:#2f6fe0">也能做出好内容</div></div><div style="position:absolute;top:60%;left:50%;transform:translateX(-50%);width:88px;height:88px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.18);background:#d9d2c4;display:flex;align-items:center;justify-content:center;color:#8a8373;font-size:9px">你</div>'),
+H24:_ov('<div style="position:absolute;inset:0"><div style="position:absolute;top:15%;left:0;right:0;display:flex;justify-content:center">'+Array.from({length:20}).map(function(_,i){var a=i/20*6.283,r=58+((i*37)%42);var gx=Math.cos(a)*r,gy=Math.sin(a)*r*.7;return '<span class="gth" style="position:absolute;width:5px;height:5px;border-radius:50%;background:'+(i%3?'#fff':'#7fe3c0')+';--gx:'+gx.toFixed(0)+'px;--gy:'+gy.toFixed(0)+'px;animation-delay:'+(i*.03).toFixed(2)+'s"></span>'}).join('')+'</div><span class="fx-pop" style="animation-delay:.55s;position:absolute;top:11%;left:0;right:0;text-align:center;font-size:34px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.4)">DAE</span></div>'),
+H25:_ov(_big('<span style="font-size:22px;color:#1fb89a">你的标题</span><br><span style="font-size:11px;font-weight:600;color:rgba(255,255,255,.85)">一句副标题</span>','top:9%')+['10%','76%','14%','72%'].map((l,i)=>'<span class="fx-flt" style="position:absolute;top:'+(i<2?'20%':'40%')+';left:'+l+';width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,'+['#3b7de0','#ffd24a','#e5533c','#4caf50'][i]+');box-shadow:0 3px 8px rgba(0,0,0,.3);animation-delay:'+(i*.2)+'s"></span>').join('')),
+G02:_ov('<div style="position:absolute;inset:0;background-color:rgba(230,90,150,.18);background-image:radial-gradient(rgba(255,120,160,.28) 1.2px,transparent 1.6px);background-size:5px 5px"></div><div style="position:absolute;top:9%;left:0;right:0;text-align:center"><span class="fx-sl" style="display:inline-block;font-style:italic;font-size:22px;font-weight:900;color:#1a2a6c;text-shadow:1px 1px 0 #fff">BREAKING</span></div><div class="fx-sr" style="position:absolute;top:17%;left:0;right:0;text-align:center"><span style="display:inline-block;background:#ffd24a;color:#1a2a6c;font-weight:900;font-size:18px;padding:3px 10px">重大消息</span></div>'),
+G03:_ov('<div style="position:absolute;inset:0;background:linear-gradient(rgba(0,45,10,.45),rgba(0,45,10,.45)),repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,80,.08) 3px)"></div><div style="position:absolute;top:9%;left:8%;right:8%;font-family:ui-monospace,monospace;color:#4dff88;font-size:12px;border:1px solid #2a6;padding:5px 7px;background:rgba(0,20,5,.5)"><span class="fx-type" style="display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom">HELLO WORLD_ 你好 世界</span><span class="fx-blink">▌</span></div>'),
+G04:_ov(_big('<span style="font-size:17px;font-family:ui-monospace,monospace;color:#fff;background:#6b3fbf;padding:4px 10px;border:2px solid #fff">LEVEL UP!</span>','top:8%')+'<div style="position:absolute;top:21%;left:20%;right:20%;height:10px;background:#2a1a4a;border:2px solid #fff;overflow:hidden"><div class="fx-sr" style="width:100%;height:100%;background:linear-gradient(90deg,#4caf50,#ffd24a)"></div></div>'+_chip('XP +100','top:27%;left:50%;transform:translateX(-50%);background:#ffd24a;color:#1a1a1a;font-weight:900;font-size:11px')),
+G05:_ov('<div style="position:absolute;top:9%;left:8%;right:8%;padding:14px 10px;background:#3a2410;border:2px solid #d9a441;border-radius:8px;text-align:center"><span style="color:#ffcf6a;font-weight:900;font-size:20px;text-shadow:0 0 12px rgba(255,180,60,.9)">欢迎光临</span><div style="position:absolute;top:-4px;left:6px;right:6px;display:flex;justify-content:space-between">'+Array.from({length:8}).map((_,i)=>'<span class="fx-blink" style="width:6px;height:6px;border-radius:50%;background:#ffcf6a;box-shadow:0 0 5px #ffcf6a;animation-delay:'+(i*.12)+'s"></span>').join('')+'</div><div style="position:absolute;bottom:-4px;left:6px;right:6px;display:flex;justify-content:space-between">'+Array.from({length:8}).map((_,i)=>'<span class="fx-blink" style="width:6px;height:6px;border-radius:50%;background:#ffcf6a;box-shadow:0 0 5px #ffcf6a;animation-delay:'+(.06+i*.12)+'s"></span>').join('')+'</div></div>'),
+C01:_ov(_sub('一個人做出 <span style="color:#ffd400;font-size:19px;font-weight:900">整個團隊</span>',16)),
+C02:_ov(_sub('剩下的交給 <span style="background:#fff;color:#111;padding:2px 9px;border-radius:20px;font-weight:800">工具A</span>',16)),
+C03:_ov('<div style="position:absolute;bottom:24%;left:0;right:0;text-align:center;font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.82);white-space:nowrap">一個人也能做出好內容</div>'),
+C04:_ov('<div class="fx-pop" style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%);'+CHIP+';font-size:13px;white-space:nowrap">這個方法 <span style="color:#2f6bff;font-weight:900">完全免費</span></div>'),
+C05:_ov('<div style="position:absolute;bottom:15%;left:4%;right:4%;text-align:center;font-weight:900;font-size:14px;white-space:nowrap;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))"><span class="kara">講到哪裡就高亮到哪裡</span></div>'),
+C06:_ov(_sub('<span style="color:#fff;text-shadow:0 0 8px #4df,0 0 14px #4df">像霓虹燈 <span style="color:#ffd400;text-shadow:0 0 8px #ffd400,0 0 14px #ffd400">發光</span> 的字幕</span>',16)),
+C21:_ov('<div style="position:absolute;bottom:18%;left:0;right:0;text-align:center;font-size:16px;font-weight:900"><span style="color:#fff;-webkit-text-stroke:.8px #111">每周省下 </span><span class="c21hl" style="position:relative;color:#1b1b1b">36 小時</span></div>'),
+C22:_ovb('<div style="position:absolute;inset:0;overflow:hidden;font-weight:900;color:#2f6bff;line-height:.78">'+[['滿','left:1%;top:1%'],['版','right:1%;top:1%'],['超','left:1%;top:27%'],['大','right:1%;top:27%']].map(function(w){return '<span style="position:absolute;'+w[1]+';font-size:108px">'+w[0]+'</span>'}).join('')+'</div>'),
+V01:_ov(_big('<span style="font-size:72px;font-weight:900;color:#fff;-webkit-text-stroke:2px rgba(0,0,0,.3)">為什麼?</span>','top:4%')),
+V02:_ov('<div class="fx-sl" style="position:absolute;top:11%;left:6%;'+CHIP+';font-size:12px;white-space:nowrap">'+_kw('一個人')+'也能做團隊</div>'),
+V03:_ov('<div style="position:absolute;inset:0;background:rgba(255,255,255,.92)"></div><div style="position:absolute;top:30%;left:12%;right:12%;color:#111;font-weight:800;font-size:17px;line-height:1.9"><div class="fx-fu">寫腳本 🔥</div><div class="fx-fu" style="animation-delay:.3s">剪片 🎬</div><div class="fx-fu" style="animation-delay:.6s">發布 🚀</div><div class="fx-fu" style="animation-delay:.9s;color:var(--ova)">全自動</div></div>'),
+V04:_ov('<div style="position:absolute;top:9%;left:0;right:0;display:flex;gap:8px;justify-content:center">'+[['C','#f90','寫腳本'],['H','#111','做畫面'],['S','#fb3','配音樂']].map((a,i)=>'<span class="fx-pop" style="text-align:center;animation-delay:'+(i*.25)+'s"><span style="display:flex;width:34px;height:34px;border-radius:10px;background:'+a[1]+';align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff">'+a[0]+'</span><span style="font-size:9px;color:#fff;display:block;margin-top:2px">'+a[2]+'</span></span>').join('')+'</div>'),
+V05:_ov('<div style="position:absolute;top:11%;left:8%;width:36px;height:36px;border-radius:10px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.3)"><div class="lsw" style="display:flex;flex-direction:column">'+[['C','#2a7'],['S','#4aa8ff'],['N','#f59e0b'],['C','#2a7']].map(function(a){return '<span style="flex:none;height:36px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff;background:'+a[1]+'">'+a[0]+'</span>'}).join('')+'</div></div>'+_sub('每周都有 '+_kw('新工具'),16)),
+V06:_ov('<div class="fx-pop" style="position:absolute;top:12%;left:8%;display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:12px;background:rgba(255,255,255,.9);box-shadow:0 0 16px rgba(255,255,255,.75)"><span style="width:28px;height:28px;border-radius:8px;background:#f90"></span><span style="color:#111;font-weight:800;font-size:15px">Brand</span></div>'),
+V07:_ov('<div style="position:absolute;top:12%;left:14%;right:14%;padding:7px 10px;border-radius:20px;background:rgba(20,20,30,.6);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;gap:7px;color:#fff;font-size:11px"><span style="width:18px;height:18px;border-radius:5px;background:#f90"></span>Brand <span style="opacity:.6;font-size:9px">by 公司</span></div>'),
+V08:_ov([['13%',-5],['18%',4]].map(function(r){return '<div style="position:absolute;top:'+r[0]+';left:-8%;right:-8%;height:20px;background:repeating-linear-gradient(45deg,#ffd400,#ffd400 10px,#111 10px,#111 20px);transform:rotate('+r[1]+'deg);overflow:hidden;display:flex;align-items:center"><span class="mq" style="color:#fff;font-weight:800;font-size:10px;text-shadow:0 1px 2px #000">'+'注意 · 注意 · 注意 · 注意 · '.repeat(2)+'</span></div>'}).join('')),
+V09:_ov('<div style="position:absolute;top:10%;left:6%">'+[['免','#fff','#111'],['費','#ffd400','#111'],['領','#e33','#fff'],['取','#39f','#fff']].map((a,i)=>'<span class="fx-flt" style="display:inline-block;background:'+a[1]+';color:'+a[2]+';font-weight:900;font-size:18px;padding:3px 6px;margin:0 1px;transform:rotate('+((i-1.5)*5)+'deg);animation-delay:'+(i*.15)+'s">'+a[0]+'</span>').join('')+'</div>'),
+V10:_ovb(_big('<span style="font-size:72px;font-weight:900;color:rgba(255,255,255,.12);-webkit-text-stroke:1px rgba(255,255,255,.45)">AI</span>','top:14%')),
+V12:_ov('<svg viewBox="0 0 186 330" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M40 70 Q30 150 90 205" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M90 205 l-13 -3 l5 12 z" fill="#fff"/></svg>'+_chip('就是這個','top:16%;left:5%;font-size:10px')),
+V13:_ov('<div class="fx-flt" style="position:absolute;top:11%;right:8%;text-align:center"><div style="width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 2px 8px rgba(0,0,0,.3)">😮</div><div style="background:#ffd400;color:#111;font-weight:800;font-size:10px;padding:2px 7px;border-radius:10px;margin-top:-3px;position:relative">真的假的?</div></div>'),
+V21:_ov('<div style="position:absolute;top:5%;left:6%;width:52%;background:#fdfbf4;border-radius:18px 18px 18px 4px;padding:9px 11px;box-shadow:0 5px 14px rgba(0,0,0,.28);font-size:12px;color:#1b2a5e;line-height:1.95">'+['① 先寫腳本','② 再挑特效','③ 最後渲染'].map((t,i)=>'<div class="fx-fu" style="white-space:nowrap;animation-delay:'+(.3+i*.45)+'s">'+t+'</div>').join('')+'</div>'),
+V22:_ov('<div class="fx-pop" style="position:absolute;top:6%;left:0;right:0;text-align:center;font-weight:900;font-size:30px;color:#ff8c3b;text-shadow:0 4px 0 #c6551a,0 9px 14px rgba(0,0,0,.45)">超好用</div><div style="position:absolute;bottom:24%;left:0;right:0;display:flex;gap:7px;justify-content:center">'+[['#ff8c3b','line'],['#4aa3ff','bars'],['#36c07a','ring'],['#ff5fa2','lens']].map((a,i)=>'<span class="fx-pop" style="width:30px;height:30px;border-radius:9px;background:'+a[0]+';display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px rgba(0,0,0,.3);animation-delay:'+(.9+i*.15)+'s">'+(a[1]=='bars'?'<svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="8" width="3" height="6" fill="#fff"/><rect x="6.5" y="5" width="3" height="9" fill="#fff"/><rect x="11" y="2" width="3" height="12" fill="#fff"/></svg>':a[1]=='ring'?'<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="22 40"/></svg>':a[1]=='lens'?'<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><line x1="10" y1="10" x2="14" y2="14" stroke="#fff" stroke-width="2"/></svg>':'<svg width="18" height="18" viewBox="0 0 18 18"><polyline points="2,13 7,7 10,10 16,3" fill="none" stroke="#fff" stroke-width="2"/></svg>')+'</span>').join('')+'</div>'),
+V23:_ov('<div style="position:absolute;top:57%;left:0;right:0;text-align:center"><span class="fx-pop" style="display:inline-flex;align-items:center;gap:8px;background:#fdfbf4;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.3);padding:7px 11px;white-space:nowrap"><span style="position:relative;display:inline-block;width:26px;height:34px;overflow:hidden;background:#2a2e37;border-radius:5px"><span class="flap" style="position:absolute;left:0;right:0;top:0;color:#fff;font-weight:900;font-size:26px;text-align:center">'+[7,9,0,2,4,5].map(function(d){return '<span style="display:block;height:34px;line-height:34px">'+d+'</span>'}).join('')+'</span><span style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.4)"></span></span><span style="font-size:12px;color:#222;font-weight:800">个剪辑技巧</span><span style="background:#2f6bff;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:20px">超狂</span></span></div>'),
+V24:_ov('<div style="position:absolute;top:7%;left:6%;right:6%;height:34px;background:#fdfbf4;border-radius:22px;box-shadow:0 5px 14px rgba(0,0,0,.25);overflow:hidden"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">'+[['一支影片','sega'],['一个指令','segb'],['一句話搞定','segc']].map(function(a){return '<span class="'+a[1]+'" style="position:absolute;white-space:nowrap;font-weight:800;font-size:14px;color:#2f6bff">'+a[0]+'</span>'}).join('')+'</div></div>'),
+V26:_ov('<div class="jelly" style="position:absolute;top:10%;left:8%;font-weight:900;font-size:30px;color:#111;-webkit-text-stroke:2px #fff;text-shadow:0 3px 8px rgba(0,0,0,.4);white-space:nowrap">太扯了</div>'),
+V27:_ov('<div class="fx-shake" style="position:absolute;top:8%;left:0;right:0;text-align:center;font-weight:900;-webkit-text-stroke:1.5px #111;line-height:1.08"><div style="font-size:28px;color:#fff;white-space:nowrap">別再</div><div style="font-size:28px;color:#ffd633;white-space:nowrap">亂剪了</div></div>'),
+V28:_ov('<svg viewBox="0 0 186 330" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><ellipse cx="96" cy="210" rx="40" ry="34" fill="none" stroke="#ff9a1f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 5" class="fx-fi"/></svg><div class="fx-fi" style="position:absolute;top:56%;left:8%;font-family:Comic Sans MS,cursive;color:#e8352e;font-size:16px;font-weight:800;white-space:nowrap;transform:rotate(-6deg)">重點在這</div>'),
+V29:(function(){var W=['特','效','DAE','EDIT','AI'];function ring(cls){return '<div style="position:absolute;inset:0">'+W.map(function(w,i){return '<span class="v29w '+cls+'" style="font-size:13px;animation-delay:-'+i+'s,-'+i+'s">'+w+'</span>'}).join('')+'</div>';}return _ovb(ring('v29bk'))+_ov(ring('v29fr'));})(),
+V30:_ov('<div class="fx-blink" style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,rgba(0,0,0,.18) 7px 8px);mix-blend-mode:overlay"></div><div style="position:absolute;top:30%;left:-4px;right:0;height:14px;background:rgba(255,0,80,.25)"></div><div style="position:absolute;top:60%;left:4px;right:-4px;height:12px;background:rgba(0,200,255,.22)"></div><div class="fx-shake" style="position:absolute;top:9%;left:0;right:0;text-align:center;font-weight:900;font-size:30px;color:#fff;white-space:nowrap;filter:drop-shadow(3px 0 #ff0050) drop-shadow(-3px 0 #00e5ff)">當機<span style="color:#2f9bff">了</span></div>'),
+M01:_ov('<div class="fx-pop" style="position:absolute;inset:4%;border:2px dashed rgba(255,255,255,.45);border-radius:8px"></div>'+_chip('↗ 硬切推近 118%','top:7%;left:7%;font-size:9px')),
+M02:_ov('<div style="position:absolute;inset:4%;border:2px dashed rgba(255,255,255,.4);border-radius:8px"></div><span class="fx-blink" style="'+CHIP+';top:7%;left:7%;font-size:9px">遠景</span><span class="fx-blink" style="'+CHIP+';top:7%;left:32%;font-size:9px;animation-delay:.5s">近景</span>'),
+M03:_ov('<div style="position:absolute;inset:4%;border:2px dashed rgba(255,255,255,.4);border-radius:8px"></div><div class="fx-fi" style="position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,transparent 26%,rgba(255,255,255,.16) 62%)"></div>'+_chip('⟲ 縮放模糊','top:7%;left:50%;transform:translateX(-50%);font-size:9px')),
+M21:_ov('<div class="fx-flt" style="position:absolute;inset:8%;border:2px solid rgba(255,255,255,.4);border-radius:10px"></div>'+_chip('～ 平滑推近 · 拉回','top:9%;left:50%;transform:translateX(-50%);font-size:9px')),
+T01:(function(){function pic(d){return '<div style="position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#2ba8a0,#15807a)"><img src="'+AV+'" style="position:absolute;left:50%;bottom:0;width:106%;transform:translateX(-50%)">'+(d>0?'<div style="position:absolute;left:19%;top:19%;width:62%;height:62%;border:2px solid #fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 9px rgba(0,0,0,.35)">'+pic(d-1)+'</div>':'')+'</div>';}return _ov('<div class="t01z" style="position:absolute;inset:0;overflow:hidden">'+pic(5)+'</div>'+_chip('∞ 無限畫中畫','bottom:6%;left:6%;font-size:9px'));})(),
+T02:_ov('<div style="position:absolute;top:7%;left:0;right:0;height:34px"><div class="t02a" style="position:absolute;left:0;right:0;text-align:center"><span style="display:inline-block;background:linear-gradient(135deg,#ffd54a,#ffc01e);color:#3a2a00;font-weight:800;font-size:13px;padding:7px 16px;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.3);white-space:nowrap">第一步</span></div><div class="t02b" style="position:absolute;left:0;right:0;text-align:center"><span style="display:inline-block;background:linear-gradient(135deg,#4aa8ff,#2f6bff);color:#fff;font-weight:800;font-size:13px;padding:7px 16px;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.3);white-space:nowrap">第二步</span></div></div>'),
+T03:_ov('<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 19%,#efe9dd 20%)"></div><div style="position:absolute;top:42%;left:50%;width:112px;height:112px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #9fc0e6;box-shadow:0 0 0 10px transparent,0 0 0 11px rgba(159,192,230,.6)"></div>'+_chip('下一個畫面 · SHAPE REVEAL','bottom:8%;left:50%;transform:translateX(-50%);font-size:8px')),
+T04:_ov('<svg class="tear" viewBox="0 0 186 80" preserveAspectRatio="none" style="position:absolute;left:0;right:0;top:0;width:100%;height:22%"><path d="M0 16 l15 -11 l16 10 l18 -11 l15 10 l18 -10 l16 11 l18 -10 l17 10 l19 -11 V64 l-19 11 l-17 -10 l-18 10 l-16 -11 l-18 10 l-15 -10 l-18 11 l-16 -10 l-15 9 Z" fill="#f4f1ea"/></svg>'+_chip('撕紙轉場','bottom:8%;left:50%;transform:translateX(-50%);font-size:9px')),
+D01:_ov('<div style="position:absolute;top:8%;left:12%;right:12%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);border-radius:12px;padding:10px 12px">'+['寫腳本','剪片','做封面'].map((t,i)=>'<div class="fx-fi" style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#fff;padding:3px 0;animation-delay:'+(i*.3)+'s"><span style="width:16px;height:16px;border-radius:50%;background:#22c55e;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center">✓</span>'+t+'</div>').join('')+'</div>'),
+D02:_ov('<div style="position:absolute;top:6%;left:0;right:0;text-align:center;line-height:1"><span style="display:inline-block;font-weight:900;font-size:30px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.5)"><span class="cu" style="--cuT:36"></span><span style="font-size:16px">h</span></span><span style="display:block;font-size:11px;font-weight:800;color:var(--ovb);margin-top:3px;text-shadow:0 2px 8px rgba(0,0,0,.5)">每月省下</span></div>'),
+D03:_ov('<div class="ringfx" style="--rgT:100%;position:absolute;top:7%;left:50%;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--ovb) var(--rg),rgba(255,255,255,.15) 0);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center"><span style="width:54px;height:54px;border-radius:50%;background:rgba(20,20,20,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff"><span style="font-weight:900;font-size:20px"><span class="cu" style="--cuT:10"></span></span><span style="font-size:8px;color:rgba(255,255,255,.8)">分鐘</span></span></div>'),
+D05:_ov('<svg viewBox="0 0 160 70" style="position:absolute;top:9%;left:10%;width:80%;height:60px"><polyline class="draw" style="--len:235" points="0,62 40,48 80,52 120,22 160,6" fill="none" stroke="var(--ovb)" stroke-width="3" stroke-linecap="round"/><circle class="fx-fi" style="animation-delay:.9s" cx="160" cy="6" r="4" fill="var(--ovb)"/></svg>'+_chip('<span class="fx-pop">+500%</span>','top:8%;right:8%;background:var(--ovb);color:#111;font-size:11px;font-weight:800')),
+D06:_ov('<div style="position:absolute;top:7%;left:26%;right:26%;background:#fff;color:#111;font-family:ui-monospace,monospace;border-radius:3px;padding:8px 9px;box-shadow:0 4px 14px rgba(0,0,0,.25)"><div class="fx-fi" style="font-size:9px;font-weight:800;text-align:center;margin-bottom:4px;animation-delay:0s">我的 AI 工具</div>'+[['工具A','RM 0'],['工具B','RM 0'],['工具C','RM 0']].map((r,i)=>'<div class="fx-fi" style="display:flex;justify-content:space-between;font-size:8px;animation-delay:'+((i+1)*.25)+'s"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')+'<div class="fx-fi" style="display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#2563eb;border-top:1px dashed #bbb;margin-top:4px;padding-top:3px;animation-delay:1s"><span>每月花費</span><span>RM 0</span></div></div>'),
+D07:_ov('<div style="position:absolute;top:8%;left:9%;right:9%;background:#fff;color:#333;border-radius:5px;padding:9px 10px;line-height:1.6;box-shadow:0 4px 14px rgba(0,0,0,.25)"><div style="font-size:10px;font-weight:800;color:#111;margin-bottom:4px">AI 剪輯工具一年成長三倍</div><div style="font-size:9px"><span class="fx-fi" style="background:#fef08a;padding:1px 2px;animation-delay:.4s">超過一半的創作者已用 AI 剪片</span></div><div style="font-size:8px;color:#999;margin-top:5px">來源 · 2026</div></div>'),
+D08:_ov('<div class="fx-pop" style="position:absolute;top:9%;left:10%;right:10%;background:#fff;color:#111;border-radius:12px;padding:9px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25)"><div style="display:flex;align-items:center;gap:6px"><span style="width:20px;height:20px;border-radius:50%;background:#1d9bf0"></span><span style="font-size:10px;font-weight:800">名字</span><span style="font-size:8px;color:#888">@帳號 · 平台</span></div><div style="font-size:10px;margin-top:5px">這工具真的改變我的工作流 🔥</div><div style="font-size:8px;color:#888;margin-top:5px">❤ 128　💬 24</div></div>'),
+D09:_ov('<div style="position:absolute;top:9%;left:9%;right:9%;height:92px;background:#eef1f5;border-radius:6px;box-shadow:0 5px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;color:#9aa3ad;font-size:9px">放你的錄屏／截圖</div><div class="fx-pop" style="position:absolute;top:13%;left:36%;width:40px;height:30px;border:3px solid #ff3b3b;border-radius:50%;animation-delay:.5s"></div><div style="position:absolute;top:20%;left:46%;font-size:15px">🖱</div>'),
+D10:_ov('<div style="position:absolute;top:8%;left:10%;right:10%"><div style="font-size:10px;font-weight:800;color:#fff;text-align:center;margin-bottom:5px;text-shadow:0 2px 8px rgba(0,0,0,.5)">每支都能用</div><div style="display:flex;gap:8px;justify-content:center">'+[['原片','#2e6a9a'],['成片','#2e8a5e']].map(c=>'<span class="d10c" style="position:relative;width:42px;aspect-ratio:9/16;background:'+c[1]+';border-radius:5px;box-shadow:0 4px 12px rgba(0,0,0,.3)"><span style="position:absolute;top:3px;left:3px;font-size:7px;color:#fff;background:rgba(0,0,0,.5);border-radius:2px;padding:0 3px">'+c[0]+'</span></span>').join('')+'</div><div style="font-size:9px;color:#fff;text-align:center;margin-top:4px;text-shadow:0 2px 8px rgba(0,0,0,.5)"><span style="display:inline-block;height:11px;overflow:hidden;vertical-align:bottom"><span class="d10n" style="display:block">'+[1,2,3,4].map(function(n){return '<span style="display:block;height:11px;line-height:11px">'+n+'</span>'}).join('')+'</span></span> / 4</div></div>'),
+D12:_ov('<div style="position:absolute;top:8%;left:11%;right:11%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);border-radius:12px;padding:9px 11px;color:#fff"><div style="font-size:10px;font-weight:800;margin-bottom:7px">前一支影片要多久</div><div style="display:flex;align-items:center;gap:6px;font-size:9px;margin-bottom:6px">以前<span style="flex:1;height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden"><span class="barg" style="display:block;width:100%;height:100%;background:#8a8f99;border-radius:5px"></span></span><span style="font-weight:800"><span class="cu" style="--cuT:6"></span> 小時</span></div><div style="display:flex;align-items:center;gap:6px;font-size:9px">現在<span style="flex:1;height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden"><span class="barg" style="display:block;width:17%;height:100%;background:var(--ovb);border-radius:5px"></span></span><span style="font-weight:800;color:var(--ovb)"><span class="cu" style="--cuT:1"></span> 小時</span></div></div>'),
+D21:_ov('<div style="position:absolute;top:6%;left:7%;right:7%"><div class="fx-fi" style="background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);border-radius:10px;padding:7px 9px;margin-bottom:6px;animation-delay:0s"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:9px;font-weight:800;color:#fff">本月成長</span><span style="font-size:11px;font-weight:900;color:var(--ovb)">+128%</span></div><svg viewBox="0 0 120 26" style="width:100%;height:22px;margin-top:3px"><polyline class="draw" style="--len:135" points="0,22 30,15 60,18 90,6 120,2" fill="none" stroke="var(--ovb)" stroke-width="2.5" stroke-linecap="round"/></svg></div><div style="display:flex;gap:6px"><div class="fx-fi" style="flex:1;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);border-radius:10px;padding:7px;height:46px;display:flex;align-items:flex-end;gap:4px;animation-delay:.3s">'+[40,60,75,95].map((h,i)=>'<span class="fx-gw" style="flex:1;height:'+h+'%;background:'+(i==3?'var(--ovb)':'rgba(255,255,255,.4)')+';border-radius:2px 2px 0 0;animation-delay:'+(.3+i*.12)+'s"></span>').join('')+'</div><div class="fx-fi" style="width:52px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.32);border-radius:10px;display:flex;align-items:center;justify-content:center;animation-delay:.5s"><span class="ringfx" style="--rgT:78%;width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--ovb) var(--rg),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center"><span style="width:26px;height:26px;border-radius:50%;background:rgba(20,20,20,.5);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff"><span class="cu" style="--cuT:78"></span>%</span></span></div></div></div>'),
+D22:_ov('<div style="position:absolute;top:8%;left:6%;right:6%;display:flex;gap:5px;justify-content:center">'+[['學員1','+6k','#facc15',-6],['學員2','+9k','#38bdf8',4],['學員3','+12k','#f472b6',-4],['學員4','+15k','#4ade80',6]].map((c,i)=>'<span class="fx-flt" style="flex:1;background:#232a35;border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:7px 4px;text-align:center;transform:rotate('+c[3]+'deg);animation-delay:'+(i*.2)+'s"><span style="display:block;font-size:7px;color:#9aa3ad">'+c[0]+'</span><span style="display:block;font-size:12px;font-weight:900;color:'+c[2]+';margin-top:2px">'+c[1]+'</span></span>').join('')+'</div>'),
+D23:_ov('<div style="position:absolute;top:9%;left:10%;right:10%;height:70px;border-radius:7px;overflow:hidden;background:#5a5a5a;box-shadow:0 4px 14px rgba(0,0,0,.25)"><div class="revx" style="position:absolute;top:0;bottom:0;left:0;width:50%;background:var(--ovb)"><span style="position:absolute;top:0;bottom:0;right:0;width:3px;background:#fff"><span style="position:absolute;top:50%;right:-7px;transform:translateY(-50%);width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4)"></span></span></div><span style="position:absolute;top:4px;left:5px;font-size:8px;color:#fff;background:rgba(0,0,0,.45);border-radius:3px;padding:1px 4px;z-index:2">before</span><span style="position:absolute;top:4px;right:5px;font-size:8px;color:#fff;background:var(--ovb);border-radius:3px;padding:1px 4px;z-index:2">after</span></div>'),
+A01:_ov('<div style="position:absolute;top:5%;bottom:5%;left:6%;right:6%;background:#fff;border-radius:12px;overflow:hidden;color:#111;font-size:10px;box-shadow:0 8px 22px rgba(0,0,0,.35)"><div style="display:flex;align-items:center;gap:6px;padding:7px 9px;border-bottom:1px solid #eee"><span style="width:16px;height:16px;border-radius:4px;background:var(--ova)"></span><b style="font-size:10px;white-space:nowrap">AI 助手</b></div><div style="padding:9px"><div class="fx-sr" style="background:#4a6cff;color:#fff;padding:5px 8px;border-radius:10px 10px 2px 10px;margin-left:34%;margin-bottom:6px;white-space:nowrap">幫我把影片加字幕</div><div class="fx-fu" style="background:#f1f1f3;padding:6px 8px;border-radius:10px 10px 10px 2px;margin-right:22%">'+['好的！我先聽寫字幕','再套你選的特效','最後輸出 1080×1920'].map((t,i)=>'<div class="fx-type" style="white-space:nowrap;animation-delay:'+(.3+i*.3)+'s">'+t+'</div>').join('')+'</div></div></div>'),
+A02:_ov('<div class="fx-fu" style="position:absolute;bottom:6%;left:14%;right:14%;background:#fff;border:3px solid #111;border-radius:16px;padding:8px 8px 10px;box-shadow:0 6px 16px rgba(0,0,0,.4)"><div style="text-align:center;font-size:8px;font-weight:800;color:#333;margin-bottom:6px;white-space:nowrap">AI 內容團隊 · 4 人</div>'+[['Brooke','剪好了嗎？','.2'],['Eddie','求工作流 🙏','.5'],['Cathy','這套太強了','.9']].map(a=>'<div class="fx-fu" style="animation-delay:'+a[2]+'s;margin-bottom:5px"><div style="font-size:7px;color:#999;margin:0 0 1px 5px;white-space:nowrap">'+a[0]+'</div><span style="display:inline-block;background:#e5e5ea;color:#111;padding:4px 8px;border-radius:12px;font-size:9px;white-space:nowrap">'+a[1]+'</span></div>').join('')+'</div>'),
+A03:_ov('<div style="position:absolute;top:7%;left:4%;right:4%;display:flex;gap:5px;justify-content:center">'+[['#f59e0b','✋','Brooke','編劇','.1'],['#4a6cff','🎬','Eddie','剪輯','.3'],['#ef4444','🎨','Cathy','設計','.5'],['#22c55e','🔍','Lucy','研究','.7']].map(a=>'<span class="fx-pop" style="animation-delay:'+a[4]+'s;text-align:center"><span style="display:flex;width:30px;height:30px;border-radius:50%;background:'+a[0]+';align-items:center;justify-content:center;font-size:14px">'+a[1]+'</span><span style="display:block;background:#fff;color:#111;font-size:8px;font-weight:800;border-radius:5px;margin-top:3px;padding:1px 0;white-space:nowrap">'+a[2]+'</span><span style="display:block;font-size:8px;color:#fff;margin-top:1px;white-space:nowrap">'+a[3]+'</span></span>').join('')+'</div>'),
+A04:_ov('<div style="position:absolute;top:5%;bottom:7%;left:8%;right:8%;background:#f7f7f4;border-radius:12px;padding:10px;color:#111;box-shadow:0 8px 22px rgba(0,0,0,.3)"><div style="text-align:center;font-weight:900;font-size:13px;margin-bottom:8px;white-space:nowrap">它是怎麼運作的</div>'+[['你的影片','#fff','#111','.2'],['AI 處理','#fff','#111','.45'],['特效包','#fff','#111','.7'],['成片','#4a6cff','#fff','.95']].map((a,i)=>'<div class="fx-fu" style="animation-delay:'+a[3]+'s"><div style="background:'+a[1]+';color:'+a[2]+';border-radius:8px;padding:6px;text-align:center;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.12)">'+a[0]+'</div>'+(i<3?'<div style="text-align:center;color:#999;font-size:12px;line-height:1.1">↓</div>':'')+'</div>').join('')+'</div>'),
+A05:_ov('<div style="position:absolute;top:7%;left:6%;right:6%;display:flex;flex-direction:column;gap:6px">'+[['1','留言'],['2','私訊'],['3','領取']].map((a,i)=>'<div class="fx-sl" style="animation-delay:'+(.2+i*.3)+'s;background:#fff;border-radius:9px;padding:7px 9px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.18)"><span style="flex:none;width:20px;height:20px;border-radius:6px;background:#8b5cf6;color:#fff;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center">'+a[0]+'</span><b style="color:#111;font-size:10px;white-space:nowrap">第'+a[0]+'步 · '+a[1]+'</b></div>').join('')+'</div>'),
+A06:_ov('<div class="fx-sr" style="position:absolute;bottom:6%;right:6%;width:88px;background:#111;border-radius:12px;border:2px solid #333;padding:8px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.5)"><div style="font-size:9px;font-weight:800;margin-bottom:6px;white-space:nowrap">剪輯進度</div>'+[['撰寫字幕','.3'],['套用動畫','.5'],['加特效','.7'],['輸出影片','.9']].map(a=>'<div class="fx-fi" style="animation-delay:'+a[1]+'s;font-size:8px;margin-bottom:4px;white-space:nowrap"><span style="color:#22c55e">✓</span> '+a[0]+'</div>').join('')+'<div class="fx-pop" style="animation-delay:1.1s;background:#ffd84d;color:#3a2a00;text-align:center;font-size:8px;font-weight:800;border-radius:6px;padding:4px;margin-top:4px;white-space:nowrap">完成 ✓</div></div>'),
+A07:_ov('<div style="position:absolute;inset:0">'+[['50+ 款特效','#ffd84d','#111','8%','left:6%',-6,'.1'],['中文字幕','#fff','#111','7%','right:5%',5,'.35'],['免費下載','#4a6cff','#fff','30%','left:4%',-4,'.6'],['一句話就會用','#ff4d6d','#fff','31%','right:5%',6,'.85']].map(a=>'<span class="fx-pop" style="animation-delay:'+a[6]+'s;position:absolute;top:'+a[3]+';'+a[4]+';background:'+a[1]+';color:'+a[2]+';border:2px solid #111;border-radius:9px;padding:4px 8px;font-size:10px;font-weight:900;white-space:nowrap;transform:rotate('+a[5]+'deg);box-shadow:0 3px 7px rgba(0,0,0,.3)">'+a[0]+'</span>').join('')+'</div>'),
+E01:_ov('<div style="position:absolute;inset:0;background:#eef0f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#111"><div class="fx-pop" style="width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)"><span style="display:flex;width:100%;height:100%;border-radius:50%;background:#4a6cff;color:#fff;font-weight:900;font-size:26px;align-items:center;justify-content:center;border:2px solid #eef0f2">D</span></div><div class="fx-fu" style="font-weight:900;font-size:15px;white-space:nowrap">@bryanlin_531</div><div class="fx-fu" style="animation-delay:.2s;font-size:10px;color:#555;white-space:nowrap">每週分享一個 AI 內容工作流</div><div class="fx-pop" style="animation-delay:.4s;background:#4a6cff;color:#fff;font-weight:800;font-size:12px;padding:6px 20px;border-radius:8px;white-space:nowrap">關注我</div></div>'),
+E02:_ov('<div style="position:absolute;top:7%;left:12%;right:12%;padding:3px;border-radius:16px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)"><div style="background:#fff;border-radius:13px;padding:10px 8px;text-align:center;color:#111"><div class="fx-fi" style="font-size:12px;font-weight:800;white-space:nowrap">💬 留言</div><div class="fx-pop" style="animation-delay:.3s;font-size:26px;font-weight:900;line-height:1.1;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap">特效</div><div class="fx-fu" style="animation-delay:.6s;font-size:9px;color:#555;white-space:nowrap">我私訊你完整教程</div></div></div>'),
+E03:_ov('<div style="position:absolute;bottom:10%;left:8%;right:8%;background:#000;border:1px solid #2a2a2a;border-radius:10px;padding:8px;color:#fff"><div style="display:flex;align-items:center;gap:6px"><span style="width:22px;height:22px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f09433,#bc1888)"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#4a6cff"></span></span><b style="font-size:10px;white-space:nowrap">@bryanlin_531</b><span class="fx-pop" style="animation-delay:.6s;margin-left:auto;background:#1d9bf0;color:#fff;font-size:9px;font-weight:800;padding:3px 10px;border-radius:6px;white-space:nowrap">關注</span></div><div class="fx-fu" style="animation-delay:.3s;margin-top:6px;display:flex;align-items:center;gap:6px;font-size:9px;color:#ccc"><span style="flex:1;background:#1a1a1a;border-radius:12px;padding:4px 8px;white-space:nowrap">留言：特效</span><span style="color:#ff3b5c;font-size:13px">❤</span></div></div>'),
+E04:_ov('<div style="position:absolute;top:4%;left:6%;right:6%;background:rgba(255,255,255,.92);color:#111;font-size:10px;font-weight:800;text-align:center;padding:6px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.25);white-space:nowrap"><span style="color:#ff3b3b">📌</span> 留言「特效」拿免費教程</div>'),
+E05:_ov('<div style="position:absolute;top:12%;left:8%;display:flex;align-items:center;gap:7px"><span style="position:relative;display:inline-block;min-width:74px;height:28px"><span class="ff1" style="position:absolute;inset:0;background:#2f6bff;color:#fff;font-weight:800;font-size:12px;border-radius:8px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)">關注</span><span class="ff2" style="position:absolute;inset:0;background:#fff;color:#111;font-weight:800;font-size:12px;border-radius:8px;display:flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.3)">已關注 ✓</span></span><span style="font-size:18px">🔔</span><span class="fx-flt" style="font-size:18px">👆</span></div>'),
+L02:_ov('<div style="position:absolute;top:0;left:0;right:0;height:38%;background:#eef0f2;border-bottom:3px solid #fff;display:flex;align-items:center;justify-content:center;color:#8a93a0;font-size:11px;font-weight:700;white-space:nowrap">上半部：截圖 / B-roll</div>'),
+L03:_ov('<div style="position:absolute;top:5%;bottom:5%;left:6%;right:6%;background:#eef0f2;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#8a93a0;font-size:11px;font-weight:700;white-space:nowrap">主畫面：視窗 / 錄屏</div><div class="fx-pop" style="position:absolute;bottom:9%;right:8%;width:52px;background:#fff;border-radius:3px;padding:3px 3px 0;box-shadow:0 5px 12px rgba(0,0,0,.4);transform:rotate(4deg)"><span style="display:block;width:100%;height:44px;background:#3a5a4e;border-radius:2px"></span><span style="display:block;font-size:8px;color:#111;text-align:center;padding:2px 0;white-space:nowrap">我在這裡講解</span></div>'),
+L04:_ov('<div style="position:absolute;top:5%;left:0;right:0;text-align:center;font-weight:900;font-size:12px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);white-space:nowrap">用 AI 剪完</div><div style="position:absolute;top:13%;left:7%;width:30%;height:40px;background:#777;filter:grayscale(1);border-radius:5px"><span style="position:absolute;top:2px;left:3px;font-size:8px;font-weight:800;color:#dbe4ff;background:rgba(0,0,0,.4);padding:0 3px;border-radius:3px">Before</span></div><div style="position:absolute;top:13%;right:7%;width:46%;height:64px;border:3px solid #4a6cff;border-radius:6px"><span style="position:absolute;top:3px;left:4px;font-size:9px;font-weight:800;color:#fff;background:#4a6cff;padding:1px 5px;border-radius:3px">After</span></div>'),
+L05:_ov('<div style="position:absolute;top:0;bottom:0;right:0;width:44%;background:linear-gradient(#5b7fd1,#20336b);border-left:3px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;padding:0 6px"><span style="width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:13px">🖼</span><span style="font-size:10px;font-weight:700;text-align:center;line-height:1.4">放截圖<br>或 B-roll</span></div>'),
+L21:_ov('<div style="position:absolute;inset:0;overflow:hidden"><img src="'+AV+'" alt="" style="position:absolute;left:50%;top:48%;width:165%;transform:translate(-50%,-50%);filter:blur(7px) brightness(.82)"><div style="position:absolute;top:5%;bottom:5%;left:18%;right:18%;border-radius:20px;overflow:hidden;border:3px solid #0a0a0a;box-shadow:0 12px 30px rgba(0,0,0,.55)"><div style="position:absolute;inset:0;background:linear-gradient(#c7d0dc,#9aa6b6)"></div><img src="'+AV+'" alt="" style="position:absolute;left:50%;bottom:-2%;width:150%;transform:translateX(-50%)"><div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:9px;background:#0a0a0a;border-radius:0 0 9px 9px"></div></div></div>'),
+L22:'<div class="pbg"></div><div class="frm"></div><div class="per"><img src="'+AV+'" alt=""></div>',
+L23:_ov('<div style="position:absolute;top:7%;left:8%;right:8%;background:rgba(26,22,16,.88);border:1px solid rgba(255,210,120,.35);border-radius:9px;padding:8px;color:#fff;font-size:9px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:10px;white-space:nowrap">特效清單</b><span style="color:var(--ova);font-weight:800;white-space:nowrap">01/18</span></div><div style="margin-top:6px;display:flex;gap:5px"><span style="flex:1;border:1px solid var(--ova);color:var(--ova);border-radius:5px;padding:3px 5px;white-space:nowrap">01 動態文字</span><span style="flex:1;background:rgba(255,255,255,.08);border-radius:5px;padding:3px 5px;color:#bbb;white-space:nowrap">02 標題字卡</span></div><div style="height:4px;background:#3a3222;border-radius:2px;margin-top:6px"><div style="width:10%;height:100%;background:var(--ova);border-radius:2px"></div></div></div>'),
+X01:(function(){var C=[['#ff9ec7','#ff6ba6'],['#8fd0ff','#4aa8ff'],['#ffd36b','#ff9f45'],['#b89cff','#8a6bff'],['#9ff0b4','#55d98a'],['#ff8fae','#ff5f8f']];function ring(cls){return '<div style="position:absolute;inset:0">'+C.map(function(c,i){var d=(i*5/6).toFixed(2);return '<span class="x01o '+cls+'" style="left:50%;background:linear-gradient(150deg,'+c[0]+','+c[1]+');animation-delay:-'+d+'s,-'+d+'s"></span>'}).join('')+'</div>';}return _ovb(ring('x01bk'))+_ov(ring('x01fr'));})(),
+X03:_ov('<div style="position:absolute;top:7%;bottom:9%;left:9%;right:9%;border:2px solid rgba(255,255,255,.5);border-radius:9px;box-shadow:0 12px 30px rgba(0,0,0,.45)"></div><div style="position:absolute;top:7%;left:9%;right:9%;height:15px;background:rgba(40,42,48,.82);border-radius:9px 9px 0 0;display:flex;align-items:center;padding:0 7px;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:#ff5f57"></span><span style="width:6px;height:6px;border-radius:50%;background:#febc2e"></span><span style="width:6px;height:6px;border-radius:50%;background:#28c840"></span><span style="margin-left:6px;font-size:7px;color:rgba(255,255,255,.7)">剪輯器</span></div><div class="fx-fu" style="position:absolute;top:11%;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)">這支片是 '+_kw('AI')+' 剪的</div><div style="position:absolute;bottom:13%;left:14%;right:14%"><div style="height:7px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden"><div style="width:62%;height:100%;background:#4aa8ff;border-radius:4px"></div></div><div style="font-size:8px;color:#fff;margin-top:3px;text-align:center">渲染中…</div></div>'),
+X21:_ov('<div style="position:absolute;inset:0;overflow:hidden"><svg viewBox="0 0 186 330" preserveAspectRatio="none" style="width:100%;height:100%"><defs><mask id="x21m"><rect width="186" height="330" fill="#fff"/><text x="93" y="190" text-anchor="middle" font-size="82" font-weight="900" font-family="Georgia,serif" fill="#000">剪輯</text></mask></defs><rect width="186" height="330" fill="#f3efe6" mask="url(#x21m)"/></svg></div>'+_chip('文字','top:5%;left:6%;font-size:9px;background:#2a2320;color:#f3efe6')),
+X22:_ovb('<div style="position:absolute;inset:0;background:linear-gradient(rgba(10,30,70,.6),rgba(10,30,70,.6)),repeating-linear-gradient(0deg,transparent 0 11px,rgba(120,170,255,.28) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(120,170,255,.28) 11px 12px)"></div>')+_ov('<svg viewBox="0 0 186 330" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="fx-fi" style="animation-delay:.2s"><rect x="14" y="20" width="26" height="20" rx="2"/><circle cx="27" cy="30" r="5"/></g><g class="fx-fi" style="animation-delay:.6s"><rect x="146" y="20" width="26" height="22" rx="2"/><path d="M149 37 l6 -7 l5 4 l5 -5 l6 7"/></g><g class="fx-fi" style="animation-delay:1s"><circle cx="27" cy="300" r="11"/><path d="M27 293 v14 M20 300 h14"/></g><g class="fx-fi" style="animation-delay:1.4s"><rect x="148" y="288" width="24" height="24" rx="2"/><path d="M148 300 h24 M160 288 v24"/></g></svg>'),
+X23:_ovb('<svg viewBox="0 0 186 330" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="fx-fi" style="animation-delay:.2s" d="M40 108 Q26 180 44 262"/><path class="fx-fi" style="animation-delay:.5s" d="M146 108 Q160 180 142 262"/><path class="fx-fi" style="animation-delay:.8s" d="M52 74 Q93 50 134 74"/></g></svg>')+_ov('<svg viewBox="0 0 186 330" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><text class="fx-pop" style="animation-delay:1s" x="30" y="150" fill="var(--ova)" font-size="15">✦</text><text class="fx-pop" style="animation-delay:1.3s" x="150" y="120" fill="#fff" font-size="14">✦</text><text class="fx-pop" style="animation-delay:1.6s" x="42" y="250" fill="#fff" font-size="12">✦</text></svg><div class="fx-fu" style="position:absolute;top:6%;left:6%;font-family:Comic Sans MS,cursive;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)">就是我！</div>'),
+X24:'<div class="ovb" style="background:linear-gradient(155deg,#3a2a1e,#1a1410 60%,#05040a)"></div>'+_ov('<div style="position:absolute;top:5%;right:5%;width:46px;height:60px;border:2px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.4)"><div style="position:absolute;inset:0;background:linear-gradient(160deg,#3a5a4e,#2e6f55)"></div><div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:7px;text-align:center;padding:1px">原始畫面</div></div>'),
+X25:_ovb('<div class="x25void"></div><div class="x25bg"></div>'),
+X27:_ovb('<div style="position:absolute;inset:0;background:#0e1220;overflow:hidden"><div class="fx-scrl" style="position:absolute;top:0;left:0;right:0;text-align:center">'+(function(){var t=['一個人的 AI 團隊','每週省下 36 小時','剪輯交給 AI','特效一鍵套用','從零到第一支片'];var one=t.map(function(s,i){return '<div style="font-size:19px;font-weight:900;line-height:1.95;color:'+(i%2?'var(--ova)':'#fff')+'">'+s+'</div>'}).join('');return one+one})()+'</div></div>'),
+X29:'<div class="pbg"></div><div class="frm"></div><div class="per"><img src="'+AV+'" alt=""></div><svg class="bl" viewBox="0 0 90 160" style="position:absolute;inset:0;width:100%;height:100%;z-index:4;overflow:visible"><line x1="45" y1="16" x2="45" y2="7"/><line x1="31" y1="19" x2="24" y2="11"/><line x1="59" y1="19" x2="66" y2="11"/></svg>',
+X28:'<div class="ovb"><div class="fx-flt" style="position:absolute;top:9%;left:6%;right:40%;background:rgba(255,255,255,.92);border-radius:8px;padding:5px 7px"><div style="font-size:8px;font-weight:800;color:#111">上傳中</div><div style="height:5px;background:#e3e6ea;border-radius:3px;margin-top:3px;overflow:hidden"><div style="width:62%;height:100%;background:#4aa8ff;border-radius:3px"></div></div></div><div class="fx-flt" style="position:absolute;top:22%;right:5%;background:rgba(255,255,255,.92);border-radius:8px;padding:5px 7px;display:flex;align-items:center;gap:5px;animation-delay:.5s"><span style="width:14px;height:14px;border-radius:50%;background:#ff5d6c"></span><span style="font-size:8px;color:#111;white-space:nowrap">這個特效怎麼做的？</span></div></div>'+_ov('<div class="fx-flt" style="position:absolute;bottom:17%;left:7%;background:#fff;border-radius:9px;padding:6px 8px;font-size:8px;color:#111;box-shadow:0 4px 10px rgba(0,0,0,.3);animation-delay:.8s"><div style="font-weight:800;margin-bottom:3px;white-space:nowrap">你最想學哪個？</div><div style="display:flex;gap:4px"><span style="background:var(--ova);color:#fff;padding:2px 6px;border-radius:5px">字幕</span><span style="background:#e3e6ea;padding:2px 6px;border-radius:5px">轉場</span></div></div><div class="fx-flt" style="position:absolute;bottom:30%;right:9%;font-size:22px;animation-delay:1.1s">❤️</div>'),
+};
+/* 生命週期分型（照逐格記錄）：B＝進場後留到結尾，C＝本來就持續動；其餘預設 A＝進→持→退 */
+const LIFE={
+  H23:'b',H22:'c',
+  G02:'b',G03:'c',G05:'c',T04:'c',T01:'c',
+  C01:'b',C02:'b',C03:'b',C04:'b',C05:'b',C06:'b',C21:'b',C22:'b',H02:'b',
+  V08:'b',V26:'b',V29:'c',
+  D01:'b',D02:'b',D03:'b',D04:'b',D05:'b',D06:'b',D07:'b',D08:'b',D10:'b',D12:'b',D21:'b',D22:'b',D23:'b',
+  A01:'b',A02:'b',A03:'b',A04:'b',A05:'b',A06:'b',
+  L02:'b',L03:'b',L04:'b',L05:'b',L21:'b',L22:'c',L23:'b',
+  X01:'c',X02:'b',X22:'b',X24:'b',X26:'b',X28:'b',X27:'c',X29:'c',X25:'c',
+  E01:'b',E02:'b',E03:'b',E04:'b',E05:'b'
+};
+/* 人物動作分型：讓人物效果真的動（照片加動作，不花點數） */
+const AVM={
+  V10:'pop', H07:'pop',           // 頭後大字類：人微彈強調
+  M01:'zoom', M21:'zoom', X03:'zoom',  // 推近/拉遠運鏡
+  V26:'sway', V27:'shake'         // 誇張/震動
+};
+function daeCard(f){
+  const mat=f.m?'<span class="mat">🧍 去背</span>':'';
+  const src=OV[f.c]||f.ov;
+  const layer=src||'<div class="ph">特效疊加（製作中）</div>';
+  const lf=LIFE[f.c]||'a';
+  const BRK={X29:'',L22:' brk-lite'};
+  const am=((f.c in BRK)?(' brk'+BRK[f.c]):'')+(f.c==='L21'?' noav':'')+(AVM[f.c]?(' av-'+AVM[f.c]):'');
+  // z-index 自動分層：ovb(z1) 在身後、av(z2)、ov(z3) 在身前
+  return `<div class="dcard"><div class="scene life-${lf}${am}"><div class="desk"></div><img class="av" src="${AV}" alt="分身B">${layer}</div>`+
+    `<div class="dmeta"><div class="top"><span class="code">${f.c}</span><span class="dn">${f.n}</span>${mat}</div><div class="dd">${f.d}</div></div></div>`;
+}
+(function renderDae(){
+  const root=document.getElementById('dae-cats'); if(!root) return;
+  const fc=document.getElementById('fxCount'); if(fc) fc.textContent=DAE.length;
+  const order=["H","G","C","V","D","A","L","X","E","M","T"];
+  root.innerHTML=order.map(g=>{
+    const items=DAE.filter(f=>f.g===g);
+    const cards=items.map(daeCard).join('');
+    return `<div class="catblk"><div class="ch"><span class="L">${g}</span><h3>${DCAT[g][0]}</h3><span>${DCAT[g][1]} · ${items.length} 款</span></div><div class="dgrid">${cards}</div></div>`;
+  }).join('');
+})();
+
+/* ===== 配色切換（記住選擇） ===== */
+(function(){const K='fxlib-theme';
+ function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem(K,t)}catch(e){}
+  document.querySelectorAll('#themesw button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));}
+ document.querySelectorAll('#themesw button').forEach(b=>b.onclick=()=>set(b.dataset.t));
+ let cur='ig';try{cur=localStorage.getItem(K)||'ig'}catch(e){}
+ set(cur);})();
+</script>
+</body>
+</html>
