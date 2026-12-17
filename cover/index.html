@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>封面風格鎖死三步｜Bryan 的 AI 工作流</title>
+<meta name="description" content="發了幾十篇，卻沒人記得你長什麼樣？把封面的主色、版型、記號鎖死，一整排都是你。附風格清單和可以直接貼給 AI 的封面模板指令。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  code{background:var(--gold-soft);color:var(--gold-deep);border-radius:6px;padding:2px 7px;font-family:"SFMono-Regular",Consolas,"Noto Sans TC",monospace;font-size:13.5px;display:inline-block;margin:2px 0}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:transparent;color:var(--gold-deep);font-weight:700;text-decoration:underline;padding:4px 0;font-size:15px}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.1;margin:2px 0 2px}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--grn-soft)}.pn .good b{color:var(--grn)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  img.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:640px){.two{grid-template-columns:1fr}}
+  .sw{display:inline-flex;align-items:center;gap:8px;margin:2px 10px 2px 0}.sw i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid var(--line)}
+  .cap{color:var(--sub);font-size:14px;margin:8px 0 0;text-align:center}
+  table.kv{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15.5px}
+  table.kv th,table.kv td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  table.kv th{font-size:14px;color:var(--sub);font-weight:700}
+  table.kv td:first-child{font-weight:700;white-space:nowrap}
+  .mini{font:inherit;font-size:15px;font-weight:700;background:var(--card);color:var(--gold-deep);border:1.5px solid var(--gold);border-radius:10px;padding:8px 16px;cursor:pointer;margin-top:8px}
+  .mini:hover{background:var(--gold-soft)}
+  h3{font-size:18px;margin:20px 0 4px;font-weight:900}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">把封面風格<em>鎖死</em>，一整排都是你</h1>
+    <p class="lead">發了幾十篇，卻沒人記得你長什麼樣？問題通常不在內容，而在每張封面都像不同人做的。我把自己的封面鎖成一套：一個主色、一個重點色、固定版型、固定記號。下面是我的風格清單，和一段可以直接貼給 AI 的模板指令，照著填就能做出你自己的那一套。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+    <section>
+      <h2><span class="n serif">前</span>先看結果：一整排都是同一個人</h2>
+      <p class="sub">這是我現在的主頁：九支不同主題的 Reel，一眼看得出是同一個人。</p>
+      <img class="shot" src="grid.jpg" alt="Bryan 的 IG 主頁九張封面，同一套風格" loading="lazy">
+      <div class="pn" style="margin-top:14px">
+        <div class="bad"><b>✗ 沒鎖</b>：每支換一個配色、換一種版型，觀眾每次都要重新認你。</div>
+        <div class="good"><b>✓ 鎖死</b>：主題換了，顏色、版型、記號都不變，滑到就知道是你。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">識</span>封面，就是你的品牌識別度</h2>
+      <p class="sub">別人點進你的主頁，第一眼看到的不是自介，是一整排封面。封面一致，人家還沒讀到名字，就知道是你。</p>
+      <img class="shot" src="three.jpg" alt="三支不同主題的 Reel 封面：配音、3D 生成、技能包，同一套風格" loading="lazy">
+      <p class="cap">三支題目完全不同：配音 AI、3D 灰模生成、IG 技能包。放在一起，還是同一個人。</p>
+      <table class="kv">
+        <tr><th>每支都換</th><th>每支都不換</th></tr>
+        <tr><td>大標寫什麼</td><td>大標的字級、粗細、顏色</td></tr>
+        <tr><td>黃底標哪幾個字</td><td>重點一律用黃底標</td></tr>
+        <tr><td>說明卡的內容</td><td>白色說明卡的位置和樣子</td></tr>
+        <tr><td>中間要不要放圖</td><td>上方品牌列＋右上三條虛線</td></tr>
+        <tr><td>留言的口令</td><td>「留言「口令」」放在同一區</td></tr>
+        <tr><td>分身的手勢</td><td>分身固定在右下角</td></tr>
+      </table>
+      <div class="note"><b>這就是識別度：</b>觀眾記住的不是哪一張封面，而是「每次都一樣」的那幾樣東西。題目讓他點進來，固定的那幾樣讓他下次滑到就認出你。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">色</span>鎖主色：一個主色＋一個重點色</h2>
+      <p class="sub">所有封面只用這兩個顏色，再加一個底色。顏色越少，越好認。</p>
+      <p><span class="sw"><i style="background:#17B3CF"></i><b>主色</b> 青綠 <code>#17B3CF</code></span><span class="sw"><i style="background:#F5C518"></i><b>重點色</b> 黃 <code>#F5C518</code></span></p>
+      <div class="note">重點色只拿來標「最想讓人看到的那幾個字」，不要整片塗。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">版</span>鎖版型：位置固定，每次只換字</h2>
+      <div class="two">
+        <img class="shot" src="example.jpg" alt="這支 Reel 的封面：同一套版型" loading="lazy">
+        <ol class="check">
+          <li><span class="st">1</span><b>上方品牌列</b><span class="tip">左邊頭像＋「Bryan 的 AI 工作流」，右邊三條虛線。</span></li>
+          <li><span class="st">2</span><b>大標字級固定</b><span class="tip">我鎖在 128px，每支都一樣大，最多三行，重點字用黃底。</span></li>
+          <li><span class="st">3</span><b>白色說明卡</b><span class="tip">一到兩行，說這支講什麼。</span></li>
+          <li><span class="st">4</span><b>留言口令</b><span class="tip">卡片下面固定寫「留言「口令」」。</span></li>
+          <li><span class="st">5</span><b>右下人像</b><span class="tip">每支換一個手勢，位置不變。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">記</span>鎖記號：留一個一眼認出的東西</h2>
+      <p class="sub">選一到兩個，每張都放在同一個位置。我的是頂部的三條虛線、背景的青色和黃色光暈，還有右下的分身。</p>
+      <div class="note">判斷方法：把名字遮起來，別人還認得出是你嗎？認得出，記號就鎖對了。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">調</span>鎖死之後，還可以怎麼調整</h2>
+      <p class="sub">鎖死不是永遠不能改。重點是：改的時候整套一起改，不要只改一張。</p>
+
+      <h3>1．同一套裡留「可替換的區塊」</h3>
+      <p>內容不一樣，版型可以有幾種變化，但都在同一個系統裡。我的封面有兩種：</p>
+      <ul class="use">
+        <li><b>指令型</b>：大標＋說明卡＋口令，只有字。講方法、講結論的用這種（上圖左、右）。</li>
+        <li><b>影片型</b>：說明卡下面多放一組對照圖，例如「灰模 → 成片」。要讓人看到前後差別的用這種（上圖中）。</li>
+      </ul>
+      <p>兩種的品牌列、大標、黃底、口令位置、分身都一樣，所以換了版型，還是認得出來。</p>
+
+      <h3>2．要換風格，整套一起換</h3>
+      <img class="shot" src="old.jpg" alt="改版前的深色封面" loading="lazy">
+      <p class="cap">這是我改版前的封面：深色底。</p>
+      <p>後來我把整套改成現在的亮色底，所有封面一次重出，沒有新舊混在一起。改的是底色和字色；分身、品牌列、大標加重點色、留言口令都留著，所以老觀眾不會覺得換了一個人。</p>
+
+      <h3>3．怎麼知道該調了</h3>
+      <ol class="check">
+        <li><span class="st">1</span><b>看主頁九宮格</b><span class="tip">有一張跳出來、不像你，問題通常在模板沒鎖好，要改模板，不是只改那一張。</span></li>
+        <li><span class="st">2</span><b>大標老是塞不下</b><span class="tip">代表字級或行數定得太緊。先改模板規則（例如最多三行），再全部重出。</span></li>
+        <li><span class="st">3</span><b>想換顏色</b><span class="tip">先做一張樣板，跟舊的九張並排看，確定了再整套換。</span></li>
+      </ol>
+
+      <h3>4．貼給 AI 的調整指令</h3>
+      <p class="sub">模板做好之後，要調整就把這幾段貼給 AI，它只改你說的地方。</p>
+      <p><b>換主色</b></p>
+      <pre id="p2" hidden>幫我把封面模板的主色換成＿＿＿＿（色碼），重點色、版型、字級、記號都不要動。改完用我之前的三個主題各出一張，跟舊版並排給我看。</pre>
+      <button class="mini" id="b2" type="button">📋 複製「換主色」指令</button>
+      <p style="margin-top:16px"><b>加一種版型變化</b></p>
+      <pre id="p3" hidden>幫我在封面模板裡加一種「對照型」版型：說明卡下面放兩張圖左右並排，中間一個箭頭，圖上方各有一個小標籤（例：之前／之後）。品牌列、大標、重點色、口令位置、人像都跟原本的版型一樣。加一個切換，讓我選要用「純文字型」還是「對照型」。</pre>
+      <button class="mini" id="b3" type="button">📋 複製「加版型」指令</button>
+      <p style="margin-top:16px"><b>整套改版前先並排檢查</b></p>
+      <pre id="p4" hidden>我想把封面風格改成＿＿＿＿（描述你想改的地方）。先不要全部改，只做一張改版樣板，再把它跟我現在的封面排成 3×3 主頁格子給我看。告訴我改版後還保留了哪些識別記號、少了哪些。我確認之後，再用新模板把全部封面重出。</pre>
+      <button class="mini" id="b4" type="button">📋 複製「改版檢查」指令</button>
+    </section>
+
+    <section>
+      <h2><span class="n serif">錯</span>最常見的五個錯</h2>
+      <div class="pn">
+        <div class="bad"><b>✗ 每支換一個配色</b>：這支紅、下支紫，主頁看起來像好幾個帳號。</div>
+        <div class="bad"><b>✗ 大標忽大忽小</b>：字多就縮小、字少就放大，整排高低不齊。</div>
+        <div class="bad"><b>✗ 記號跑位</b>：頭像有時左上、有時右下，觀眾找不到固定的錨點。</div>
+        <div class="bad"><b>✗ 大標字太多</b>：超過三行就不是標題了，改寫短，不要縮字。</div>
+        <div class="bad"><b>✗ 為一支改版型</b>：某支想特別一點就整個重排，最後每支都是特例。</div>
+      </div>
+    </section>
+
+    <section class="action">
+      <h2 class="serif">模板：貼給 AI，做出你自己的封面產生器</h2>
+      <div class="steps"><span>1　填風格清單</span><span>2　貼指令給 AI</span><span>3　三張並排驗收</span></div>
+      <ul class="use">
+        <li>先在下載的指令檔裡填好你的主色、重點色、字體、字級和記號。</li>
+        <li>把下面這段貼給 Claude 或 ChatGPT，它會做出一個打開就能用的封面網頁，改字就出新封面，可以下載 PNG。</li>
+        <li>先出三張不同主題的示範並排看，像同一個人做的，再把模板定下來。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製封面模板指令</button>
+      <pre id="aiPrompt" hidden>幫我做一個「IG Reel 封面模板」，要求如下：
+
+1. 做成單一個 HTML 檔，打開就能用，不用安裝任何東西。
+2. 尺寸 1080×1920（9:16），重要內容放在中間 1080×1440 的範圍內（主頁格子會裁成 3:4）。
+3. 版面固定，每張只換字：
+   - 上方：頭像＋品牌名（左）、識別記號（右）
+   - 大標：最多 3 行，字級固定，用我的主色深色字；重點字用重點色當底色標出來
+   - 說明卡：白色圓角卡片，1～2 行
+   - 留言口令：「留言「口令」」＋一行小字說明拿到什麼
+   - 右下：放我的人像（我會提供去背圖，沒有就先留空位）
+4. 顏色只准用我風格清單裡的主色、重點色、底色，不要自己加別的顏色。
+5. 頁面旁邊做一個輸入區：大標、重點字、說明卡、口令四個欄位，改了即時更新封面。
+6. 做一個「下載 PNG」按鈕，輸出 1080×1920 的圖。
+7. 做好之後，用我下面三個主題各出一張示範，讓我確認三張放在一起像不像同一個人做的。
+
+我的風格清單：
+（把第一部分填好的貼在這裡）
+
+我的三個示範主題：
+1. ＿＿＿＿
+2. ＿＿＿＿
+3. ＿＿＿＿</pre>
+      <p class="sub" style="margin:14px 0 0">含風格清單與驗收題的完整版：<a class="dl" href="封面模板指令.md" download>⬇ 下載指令（.md）</a></p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>驗收：三張並排看這四題</h2>
+      <ol class="check">
+        <li><span class="st">1</span><b>大標字級一樣大？</b></li>
+        <li><span class="st">2</span><b>除了主色、重點色、底色，沒有多出別的顏色？</b></li>
+        <li><span class="st">3</span><b>識別記號都在同一個位置？</b></li>
+        <li><span class="st">4</span><b>遮住名字，還認得出是你？</b></li>
+      </ol>
+      <div class="note">四題都過，就把模板鎖死。之後每支 Reel 只換字，不要再為單支換顏色或改版型。</div>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">鎖一次，之後每支都是你</h2>
+      <p class="sub">我每支 Reel 的封面都是這套做出來的，追蹤看更多 AI 工作流實測。</p>
+      <a class="btn" href="https://www.instagram.com/bryanlin_531/">追蹤 ＠bryanlin_531 →</a>
+    </section>
+
+    <footer>覺得有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var pairs=[['copyBtn','aiPrompt'],['b2','p2'],['b3','p3'],['b4','p4']];pairs.forEach(function(p){var b=document.getElementById(p[0]);var src=document.getElementById(p[1]);if(!b||!src)return;var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給 AI';setTimeout(function(){b.textContent=label;},2500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}});});})();
+</script>
+</body>
+</html>
