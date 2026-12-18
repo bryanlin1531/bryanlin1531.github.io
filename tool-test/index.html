@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新工具先實測再裝｜Bryan 的 AI 工作流</title>
+<meta name="description" content="網傳 Sculta 能取代 Blender？我出同一題給兩邊做，結果是分工，不是取代。附一段貼給 AI 的新舊工具實測指令：它幫你出題、定驗收條件、做比較表、下結論。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  code{background:var(--gold-soft);color:var(--gold-deep);border-radius:6px;padding:2px 7px;font-family:"SFMono-Regular",Consolas,"Noto Sans TC",monospace;font-size:13.5px;display:inline-block;margin:2px 0}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:transparent;color:var(--gold-deep);font-weight:700;text-decoration:underline;padding:4px 0;font-size:15px}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.1;margin:2px 0 2px}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--grn-soft)}.pn .good b{color:var(--grn)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  img.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:640px){.two{grid-template-columns:1fr}}
+  .sw{display:inline-flex;align-items:center;gap:8px;margin:2px 10px 2px 0}.sw i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid var(--line)}
+  .cap{color:var(--sub);font-size:14px;margin:8px 0 0;text-align:center}
+  table.kv{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15.5px}
+  table.kv th,table.kv td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  table.kv th{font-size:14px;color:var(--sub);font-weight:700}
+  table.kv td:first-child{font-weight:700;white-space:nowrap}
+  .mini{font:inherit;font-size:15px;font-weight:700;background:var(--card);color:var(--gold-deep);border:1.5px solid var(--gold);border-radius:10px;padding:8px 16px;cursor:pointer;margin-top:8px}
+  .mini:hover{background:var(--gold-soft)}
+  h3{font-size:18px;margin:20px 0 4px;font-weight:900}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+  table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15.5px}table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}table.cmp th{font-size:14px;color:var(--sub)}table.cmp td.y{color:var(--grn);font-weight:900}table.cmp td.n{color:var(--red);font-weight:900}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.three{grid-template-columns:1fr 1fr}}
+</style>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">新工具再紅，先拿<em>同一題</em>測一次</h1>
+    <p class="lead">網傳 Sculta 能取代 Blender。我沒急著換，而是出同一題給兩邊做。結果不是誰取代誰，是分工。下面是我的實測過程，和一段可以直接貼給 AI 的實測指令：它幫你出題、定驗收條件、做比較表、下結論。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+    <section>
+      <h2><span class="n serif">一</span>第一題：收納盒</h2>
+      <p class="sub">新工具的主場：做一個可以 3D 列印的收納盒。</p>
+      <div class="two">
+        <div><img class="shot" src="box.jpg" alt="Sculta 做的收納盒" loading="lazy"><p class="cap">Sculta：四行就做好，還直接出列印檔（STL）。</p></div>
+        <div><img class="shot" src="blender-black.jpg" alt="Blender 第一版渲染全黑" loading="lazy"><p class="cap">Blender：我第一版寫了三十四行，畫面全黑。</p></div>
+      </div>
+      <div class="note"><b>要分清楚：</b>Blender 全黑是我漏寫的，熟手修得好，不算 Blender 做不到。實測時，自己操作錯的要另外記，不要算到工具頭上。</div>
+      <h3>加一題：我短片裡的狗角色</h3>
+      <div class="two">
+        <img class="shot" src="dog.jpg" alt="Sculta 做的狗，像木偶" loading="lazy">
+        <p>再叫 Sculta 做嘎造這隻狗（我短片裡的狗角色）。出來像木偶，也不能動。<span class="tip">做得出形狀，不代表做得出角色。</span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">二</span>第二題：鐵鎚、鐵釘、一面牆</h2>
+      <p class="sub">難一點：物件要做出來，還要拍成「敲三下，把釘子整根釘進牆」。</p>
+      <div class="two">
+        <div><img class="shot" src="hammer.jpg" alt="Sculta 做的鐵鎚、鐵釘、牆" loading="lazy"><p class="cap">Sculta 寫六行，三樣都做出來了。</p></div>
+        <div><p><b>接著叫它拍</b>：它直接報錯。</p><code>ERR: camera(): unknown function</code><p style="margin-top:10px">不能運鏡，也不能做動畫。</p></div>
+      </div>
+      <h3>換 Blender 拍</h3>
+      <img class="shot" src="onetake.jpg" alt="Blender 一鏡到底：鐵鎚敲三下，釘子整根進牆" loading="lazy">
+      <p class="cap">把 Sculta 做好的三樣丟進 Blender，加兩隻手，一鏡到底：鏡頭跟著鐵鎚揮下去、移到旁邊看第二下、再穿進牆裡看釘子整根沒入。</p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">表</span>結果：不是取代，是分工</h2>
+      <table class="cmp">
+        <tr><th>驗收條件</th><th>Sculta</th><th>Blender</th></tr>
+        <tr><td>做出收納盒</td><td class="y">✓ 4 行</td><td>✓ 第一版全黑是我漏寫，補上就做出來</td></tr>
+        <tr><td>直接出列印檔</td><td class="y">✓ STL</td><td>沒測</td></tr>
+        <tr><td>做出會動的狗角色</td><td class="n">✗ 像木偶、不能動</td><td>沒測</td></tr>
+        <tr><td>做出鐵鎚、鐵釘、牆</td><td class="y">✓ 6 行</td><td>用 Sculta 做好的</td></tr>
+        <tr><td>運鏡、動畫</td><td class="n">✗ 報錯</td><td class="y">✓ 一鏡到底</td></tr>
+      </table>
+      <div class="note"><b>分工：</b>Sculta 做物件，Blender 搭場景、拍鏡頭。兩邊怎麼接：Sculta 做好的物件匯出，丟進 Blender 用。</div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">法</span>為什麼要「同一題」</h2>
+      <ul class="use">
+        <li><b>各做各的，比不出來</b>：新工具挑它擅長的展示，你看到的永遠是它最好的一面。</li>
+        <li><b>出兩題</b>：一題是新工具的主場，一題是你工作裡最常卡住的那一步。只測第一題，就只會看到「好厲害」。</li>
+        <li><b>先定「做到什麼才算過」</b>：檔案打得開、畫面不是全黑、釘子整根進牆。看得到的條件，才不會憑感覺下結論。</li>
+        <li><b>沒測的寫「沒測」</b>：表格裡空著的格子，比亂打勾誠實。</li>
+      </ul>
+    </section>
+
+    <section class="action">
+      <h2 class="serif">指令：貼給 AI，它幫你比新舊工具</h2>
+      <div class="steps"><span>1　填五格</span><span>2　貼指令給 AI</span><span>3　照它出的題，兩邊各做一次</span></div>
+      <ul class="use">
+        <li>先填：新工具、你現在用的工具、網路上怎麼說它、你手上的工作、你最常卡住的那一步。</li>
+        <li>把下面這段貼給 Claude 或 ChatGPT，它會帶你：拆說法、出兩題、給兩邊做法，等你回報結果後，做比較表、下結論。</li>
+        <li>它沒看到你的結果，不會幫你打勾；沒驗的格子會寫「沒驗」。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製實測指令</button>
+      <pre id="aiPrompt" hidden>我想實測一個新工具，看它在我的工作裡能不能取代我現在用的工具。請照下面六步帶我做。第 1～3 步可以一次回完；第 4 步開始，等我回報再往下。
+
+1. 拆說法：把「網路上怎麼說它」拆成 2～4 個可以檢查的能力（例：能做 3D 物件、能出列印檔、能做動畫）。每一個標「官方文件有寫」「只是網傳」或「查不到」。你沒辦法上網查證時，一律標「查不到」，請我貼官方說明的原文給你再改；不要拿印象補。「以後都不用舊工具」這種結論句不算能力，標「只是網傳」。
+2. 出兩題，兩個工具做同一題：
+   - 第一題：新工具的主場，一般難度，是我工作裡真的會遇到的事。
+   - 第二題：難一點，要包含我填的「最常卡住的一步」。
+   每題寫清楚：題目一句話、做到什麼才算過（2～3 條看得到的條件，例：檔案打得開、畫面不是全黑、釘子整根進牆）。限時多久不要自己定，問我。
+3. 給我兩邊的做法：新工具和舊工具各給我照著做的步驟，或可以直接貼上的程式／指令。你沒有實際跑過，就不要寫成你跑過；你不熟新工具，就直接說不熟，請我貼官方範例給你。要我執行的，講清楚貼到哪裡、看到什麼要回報給你。
+4. 等我回報結果（截圖、報錯訊息、花了多久、寫了幾行；沒寫花多久就問我）。你只照我回報的內容判斷，沒有證據的格子寫「沒驗」，不要猜。
+5. 出比較表：每一列是一條驗收條件，兩欄是新工具、舊工具，格子填 ✓ 做到、✗ 做不到、△ 做到但要繞路、沒驗。表下面附每一格的證據（我回報的哪一句）。我多測的、不在兩題裡的，放表下「補充證據」，不算驗收條件。
+6. 下結論，只能三選一：
+   - A 可以取代：兩題的條件新工具全部 ✓，而且沒有比舊工具慢（速度沒驗，就不能選 A）。
+   - B 分工：兩邊各有做得到的 → 寫「新工具負責＿＿、舊工具負責＿＿」，再寫兩邊怎麼接（例：新工具輸出什麼格式，丟進舊工具）。
+   - C 先不用：新工具在我最常用的那一題 ✗。
+   如果失敗是我操作錯（例：漏寫一行），要另外寫「是我漏的，不算工具做不到」。
+   最後用一句話告訴我：下次要再測什麼，才能把「沒驗」的格子補完。
+
+我的資料：
+（把第一部分填好的五格貼在這裡）</pre>
+      <p class="sub" style="margin:14px 0 0">含填空格與驗收題的完整版：<a class="dl" href="新舊工具實測指令.md" download>⬇ 下載指令（.md）</a></p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>驗收：看 AI 有沒有做到這四件事</h2>
+      <ol class="check">
+        <li><span class="st">1</span><b>兩題都是兩個工具做同一題？</b></li>
+        <li><span class="st">2</span><b>每題都有看得到、量得到的「算過」條件？</b></li>
+        <li><span class="st">3</span><b>比較表每一格都有證據，沒證據的寫「沒驗」？</b></li>
+        <li><span class="st">4</span><b>結論是「取代／分工／先不用」其中一個？選分工時有寫誰負責什麼、怎麼接？</b></li>
+      </ol>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">工具再紅，先拿同一題測一次</h2>
+      <p class="sub">下一個想看我實測哪款工具？追蹤看更多 AI 工作流實測。</p>
+      <a class="btn" href="https://www.instagram.com/bryanlin_531/">追蹤 ＠bryanlin_531 →</a>
+    </section>
+
+    <footer>覺得有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var b=document.getElementById('copyBtn'),src=document.getElementById('aiPrompt');var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給 AI';setTimeout(function(){b.textContent=label;},2500);}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}});})();
+</script>
+</body>
+</html>
