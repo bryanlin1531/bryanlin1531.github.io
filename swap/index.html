@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爆紅動物片，換成你的角色｜換角提示詞模板｜Bryan</title>
+<meta name="description" content="網路上爆紅的動物短片，三步換成你自己的角色：拆逐秒動作、給參考圖、收片逐格檢查。附一段貼給 AI 的換角提示詞指令，和送出前／收片後檢查清單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2e9;--card:#fffdf8;--ink:#2b2420;--sub:#62574d;--line:#e6dccb;--gold:#9a6c27;--gold-soft:#f3e6cc;--gold-deep:#7a521a;--band:#2b2420;--band-ink:#f7f2e9;--band-sub:#d9ccb9;--band-gold:#e8bf78;--red:#b3261e;--red-soft:#fbe9e7;--grn:#1f7a4d;--grn-soft:#e4f3ea;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--card:#27221e;--ink:#f2ebe1;--sub:#c2b5a6;--line:#3d352e;--gold:#e0b46a;--gold-soft:#3a2f20;--gold-deep:#f0cf96;--band:#0f0c0a;--band-ink:#f7f2e9;--band-sub:#c9bba8;--band-gold:#e8bf78;--red:#ff8a80;--red-soft:#3b2220;--grn:#7fd3a3;--grn-soft:#1e2f26;}}
+  *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7;font-size:18px}
+  .serif{font-family:"Noto Serif TC","PingFang TC",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  a{color:var(--gold-deep);text-underline-offset:3px}
+  .hero{background:var(--band);color:var(--band-ink);padding:48px 0 44px}
+  .hero .in{max-width:980px;margin:0 auto;padding:0 16px}
+  .hero .label{font-size:19px;font-weight:700;color:var(--band-gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.18;margin:0 0 16px;font-weight:900;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--band-gold)}
+  .hero .lead{font-size:clamp(19px,2.4vw,23px);color:var(--band-sub);margin:0;max-width:42em}
+  .hero .by{margin:20px 0 0;color:var(--band-sub);font-size:15px}.hero .by b{color:var(--band-ink)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px;margin:20px 0}
+  section:first-of-type{margin-top:26px}
+  h2{font-size:23px;margin:0 0 4px;font-weight:900;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-family:"Noto Serif TC",serif;font-weight:900;font-size:36px;line-height:1;color:var(--gold)}
+  .sub{color:var(--sub);font-size:15.5px;margin:4px 0 16px}
+  ol.check{list-style:none;padding:0;margin:0}
+  ol.check li{position:relative;padding:13px 0 13px 44px;border-top:1px solid var(--line)}
+  ol.check li:first-child{border-top:none}
+  ol.check li .st{position:absolute;left:0;top:12px;min-width:30px;height:28px;padding:0 6px;border-radius:14px;background:var(--gold-soft);color:var(--gold-deep);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-family:"Noto Serif TC",serif}
+  li b{color:var(--ink)}.tip{color:var(--sub);font-size:14.5px;display:block;margin-top:2px}
+  code{background:var(--gold-soft);color:var(--gold-deep);border-radius:6px;padding:2px 7px;font-family:"SFMono-Regular",Consolas,"Noto Sans TC",monospace;font-size:13.5px;display:inline-block;margin:2px 0}
+  .note{background:var(--gold-soft);border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14.5px;color:var(--ink)}
+  .note b{color:var(--ink)}
+  .dl{display:inline-flex;align-items:center;gap:8px;margin-top:4px;background:transparent;color:var(--gold-deep);font-weight:700;text-decoration:underline;padding:4px 0;font-size:15px}
+  section.action{background:var(--gold-soft);border:2px solid var(--gold)}
+  section.action h2{color:var(--gold-deep)}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+  .steps span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  ul.use{list-style:none;padding:0;margin:0 0 16px}
+  ul.use li{position:relative;padding:7px 0 7px 24px;font-size:15.5px;color:var(--ink)}
+  ul.use li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  pre{white-space:pre-wrap;word-wrap:break-word;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:"Noto Sans TC",monospace;font-size:15px;line-height:1.7;margin:0 0 4px}
+  .copy{font:inherit;font-size:18px;font-weight:900;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:15px 30px;cursor:pointer}
+  .copy:hover{background:var(--gold-deep)}
+  .big{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--gold);font-family:"Noto Serif TC",serif;line-height:1.1;margin:2px 0 2px}
+  .pn{display:grid;grid-template-columns:1fr;gap:12px;margin:6px 0 0}
+  .pn div{border-radius:12px;padding:12px 16px;font-size:15.5px}
+  .pn .bad{background:var(--red-soft)}.pn .bad b{color:var(--red)}
+  .pn .good{background:var(--grn-soft)}.pn .good b{color:var(--grn)}
+  .cta{background:var(--band);color:var(--band-ink);text-align:center;border:0}
+  .cta h2{justify-content:center;color:var(--band-ink)}.cta .sub{color:var(--band-sub)}
+  .btn{display:inline-block;background:var(--band-gold);color:#2b2420;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:14px;margin-top:6px;font-size:18px}
+  .btn:hover{background:#f3d29c}
+  img.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:640px){.two{grid-template-columns:1fr}}
+  .sw{display:inline-flex;align-items:center;gap:8px;margin:2px 10px 2px 0}.sw i{width:22px;height:22px;border-radius:6px;display:inline-block;border:1px solid var(--line)}
+  .cap{color:var(--sub);font-size:14px;margin:8px 0 0;text-align:center}
+  table.kv{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15.5px}
+  table.kv th,table.kv td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  table.kv th{font-size:14px;color:var(--sub);font-weight:700}
+  table.kv td:first-child{font-weight:700;white-space:nowrap}
+  .mini{font:inherit;font-size:15px;font-weight:700;background:var(--card);color:var(--gold-deep);border:1.5px solid var(--gold);border-radius:10px;padding:8px 16px;cursor:pointer;margin-top:8px}
+  .mini:hover{background:var(--gold-soft)}
+  h3{font-size:18px;margin:20px 0 4px;font-weight:900}
+  footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
+  footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
+  table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15.5px}table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}table.cmp th{font-size:14px;color:var(--sub)}table.cmp td.y{color:var(--grn);font-weight:900}table.cmp td.n{color:var(--red);font-weight:900}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.three{grid-template-columns:1fr 1fr}}
+</style>
+</style>
+<body>
+  <div class="hero"><div class="in">
+    <p class="label">Bryan 的 AI 工作流</p>
+    <h1 class="serif">爆紅動物片，<em>換成你的角色</em></h1>
+    <p class="lead">網路上那種狗狗在田裡種錢的爆紅短片，三步就能換成你自己的角色：拆逐秒動作、給參考圖、收片逐格檢查。下面是我實際做的過程，和一段可以直接貼給 AI 的換角指令。</p>
+    <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
+  </div></div>
+  <div class="wrap">
+    <section>
+      <h2><span class="n serif">果</span>我做出來的樣子</h2>
+      <div class="two">
+        <img class="shot" src="result.jpg" alt="AI 換角成品：白飯和嘎造在田裡種台幣一千元" loading="lazy">
+        <div>
+          <p>嘎造、白飯是我短片裡的狗角色。這支是用 AI「影片轉影片」換出來的：原片提供動作，參考圖提供角色長相，田裡的鈔票也一起換成台幣一千元。</p>
+          <table class="kv">
+            <tr><td>工具</td><td>Higgsfield 的 Muse（影片轉影片）</td></tr>
+            <tr><td>長度</td><td>10 秒</td></tr>
+            <tr><td>參考圖</td><td>4 張：白飯、嘎造四視圖、嘎造臉部特寫、台幣一千元正反面</td></tr>
+            <tr><td>生成</td><td>2 次，共 20 點（第 2 次是為了修錯）</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n serif">1</span>把原片拆成逐秒動作</h2>
+      <p class="sub">AI 會照你寫的時間軸動。寫得越細，越不會亂。</p>
+      <ul class="use">
+        <li><b>先看原片幾秒</b>：生成長度一定設成一樣的秒數。沒設的話可能只出 5 秒，點數照扣。</li>
+        <li><b>一段一段寫「幾秒到幾秒，誰在做什麼」</b>：我這支 10 秒切成 8 段，例如「7.0～10.0 秒：嘎造用兩隻後腳直立走向鏡頭」。</li>
+        <li><b>走路、拿東西、碰到別人的段落寫最細</b>：這幾段最容易出錯。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n serif">2</span>給參考圖</h2>
+      <p class="sub">每個角色、每樣要換的東西，都給 AI 看。</p>
+      <ul class="use">
+        <li><b>角色：四視圖＋臉部特寫</b>。只給四視圖，毛色和臉常常會跑掉。</li>
+        <li><b>要換的東西也給一張</b>：例如台幣一千元，正反面都要就兩面都放。</li>
+        <li><b>原片角色身上的衣服、配件</b>（褲子、髮夾、項鍊），提示詞裡一樣一樣寫「NO」拿掉。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n serif">3</span>收片後逐格檢查</h2>
+      <p class="sub">第一版看起來很順，一格一格看才抓到錯。</p>
+      <img class="shot" src="v1-extra-leg.jpg" alt="第一版逐 0.25 秒：嘎造前腳踩地，又有一隻掌握噴槍，多一隻腳" loading="lazy">
+      <p class="cap">第一版，每 0.25 秒一格：嘎造兩隻前腳踩地，又有一隻掌握著噴槍，等於多一隻腳。每 0.5 秒看根本看不出來。</p>
+      <div class="note"><b>怎麼修：</b>把錯的地方寫成一句加進提示詞：「全程用兩隻後腳站著走，總共四條腿，兩隻前掌一起握噴槍」，再生一次。</div>
+      <h3>第二版</h3>
+      <img class="shot" src="v2-four-legs.jpg" alt="第二版逐 0.25 秒：嘎造直立，四條腿正常" loading="lazy">
+      <p class="cap">第二版第 4～10 秒逐格看 24 格，腿數和站姿都正常。前掌近看還有點像手指，剪片時就避開特寫。</p>
+    </section>
+
+    <section class="action">
+      <h2 class="serif">指令：貼給 AI，它幫你寫換角提示詞</h2>
+      <div class="steps"><span>1　填六格</span><span>2　貼指令給 AI</span><span>3　拿英文提示詞去生成</span></div>
+      <ul class="use">
+        <li><b>先填六格</b>：原片幾秒、原片裡有誰（連衣服配件）、要換成誰（長相＋參考圖）、兩個角色的大小比例、還要換什麼東西、原片一段一段的動作。</li>
+        <li>把下面這段貼給 Claude 或 ChatGPT，附上六格和參考圖。它會寫出英文提示詞，再列出你收片後要逐格看的秒數。</li>
+        <li>它沒看過你的原片，只會照你寫的寫；你沒寫到的動作，它會標「待確認」。</li>
+      </ul>
+      <button class="copy" id="copyBtn" type="button">📋 複製換角指令</button>
+      <pre id="aiPrompt" hidden>我要用「影片轉影片」的 AI 影片工具，把一支動物短片裡的角色換成我的角色。請照下面步驟幫我寫英文提示詞。
+
+1. 先讀我填的六格。有缺的格子，先問我，不要自己補。
+2. 寫一段英文提示詞，照這個順序：
+   a. 第一句：要換掉誰、留下什麼場景（例：Replace the two dogs and the money, keep the farm scene.）
+   b. 每個角色一段：原片的誰 → 換成參考圖第幾張的誰，寫出毛色、鼻子、眼睛、花紋、體型。寫明兩個角色的大小比例。
+   c. 寫明原片角色身上的衣服和配件全部拿掉：NO shorts, NO hair clip ……（照我第 2 格列的，一樣一樣寫 NO）。
+   d. 寫明「只能是真的動物腳掌，不准人手或手指」：real furry paws with toe pads, never human hands or fingers. 每個角色只有一個頭、一張嘴。
+   e. 要換的東西一段：換成參考圖第幾張，寫明「每一個都換、位置大小角度照原片」，原本的東西一個都不能留。
+   f. 時間軸：寫「Follow the original video&#x27;s timing exactly, real-time speed, ＿＿ seconds:」，接著照我第 6 格，一段一行「0.0-0.5s: 誰做什麼」。
+      - 有走路的段落：寫幾隻腳站、身體直不直，並寫「exactly four legs in total」，拿東西的是哪兩隻腳。
+      - 有碰撞、拍打的段落：寫往哪邊揮、碰到誰、誰完全沒被碰到。
+      - 有流出、噴出、灑出的東西：寫份量（例：only a thin thread），不寫會變很多。
+   g. 最後一句：其他全部照原片（背景、鏡頭），No text, no watermark, no captions.
+3. 提示詞寫完，再列一張「我要逐格檢查的清單」：哪幾秒有走路、拿東西、碰撞，收片後要放大看。
+4. 你沒看過原片，只能照我寫的內容寫；我沒寫到的動作，標「待確認」，不要猜。
+
+我的資料：
+（把六格填好貼在這裡，再附上參考圖）</pre>
+      <p class="sub" style="margin:14px 0 0">含六格填空和兩份檢查清單的完整版：<a class="dl" href="換角提示詞模板.md" download>⬇ 下載模板（.md）</a></p>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>送出前檢查</h2>
+      <ol class="check">
+        <li><span class="st">1</span><b>生成長度設成原片秒數了嗎？</b></li>
+        <li><span class="st">2</span><b>每個角色都有四視圖＋臉部特寫？要換的東西每樣一張圖？</b></li>
+        <li><span class="st">3</span><b>提示詞有逐段動作、「總共四條腿」「只能是腳掌」、衣服配件寫 NO？</b></li>
+        <li><span class="st">4</span><b>原片有好幾個鏡頭？照鏡頭分段生成，每段至少 4 秒。</b></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2><span class="n serif">✓</span>收片後檢查</h2>
+      <ol class="check">
+        <li><span class="st">1</span><b>數腳</b>：走路、拿東西的那幾秒，下半身放大，每 0.25 秒看一格。</li>
+        <li><span class="st">2</span><b>和原片並排</b>：同一秒並排，每 0.5 秒一格，對動作時間點。</li>
+        <li><span class="st">3</span><b>全身毛色</b>：肚子、腿、腳掌有沒有變成粉紅裸皮或別的顏色。</li>
+        <li><span class="st">4</span><b>沒換乾淨</b>：原片的角色、配件、浮水印、字幕有沒有跑回來；每一鏡都要看。</li>
+        <li><span class="st">5</span><b>近看的瑕疵</b>：腳掌像手指、小字不正確，修不掉就剪片時避開特寫。</li>
+      </ol>
+    </section>
+
+    <section class="cta">
+      <h2 class="serif">我用的工具：Higgsfield</h2>
+      <p class="sub">這支用的是 Higgsfield 裡的 Muse，影片轉影片。</p>
+      <a class="btn" href="https://higgsfield.ai?fpr=bryan-7672a6">打開 Higgsfield →</a>
+    </section>
+
+    <footer>覺得有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
+  </div>
+<script>
+  (function(){var b=document.getElementById('copyBtn'),src=document.getElementById('aiPrompt');var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給 AI';setTimeout(function(){b.textContent=label;},2500);}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}});})();
+</script>
+</body>
+</html>
