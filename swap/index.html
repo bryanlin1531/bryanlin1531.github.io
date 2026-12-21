@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>爆紅動物片，換成你的角色｜換角提示詞模板｜Bryan</title>
-<meta name="description" content="網路上爆紅的動物短片，三步換成你自己的角色：拆逐秒動作、給參考圖、收片逐格檢查。附一段貼給 AI 的換角提示詞指令，和送出前／收片後檢查清單。">
+<meta name="description" content="網路上爆紅的動物短片，三步換成你自己的角色：拆逐秒動作、給參考圖、收片逐格檢查。附貼給 AI 的換角指令、Higgsfield 網頁版操作步驟、完整英文提示詞範例，和送出前／收片後檢查清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -83,13 +83,23 @@
   .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.acts .mini{margin-top:0}
   #aiPrompt{margin-top:14px;user-select:text;-webkit-user-select:text}
   .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.three{grid-template-columns:1fr 1fr}}
+  .go{list-style:none;padding:0;margin:0;counter-reset:g}
+  .go li{position:relative;padding:11px 0 11px 44px;border-top:1px solid var(--line);font-size:16.5px;counter-increment:g}
+  .go li:first-child{border-top:0}
+  .go li::before{content:counter(g);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--band-gold);color:#2b2420;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .panel{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}@media(max-width:760px){.panel{grid-template-columns:1fr}.panel>div:first-child{max-width:340px;margin:0 auto}}
+  details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0 0}
+  summary{cursor:pointer;font-weight:900;font-size:16.5px;padding:13px 16px;color:var(--gold-deep)}
+  details .d{padding:0 16px 16px}details pre{font-size:14.5px;max-height:420px;overflow:auto}
+  .tag{display:inline-block;background:var(--band);color:var(--band-gold);border-radius:8px;padding:3px 12px;font-size:14px;font-weight:900;margin:0 0 8px}
+  a.mini{display:inline-block;text-decoration:none}
 </style>
-</style>
+</head>
 <body>
   <div class="hero"><div class="in">
     <p class="label">Bryan 的 AI 工作流</p>
     <h1 class="serif">爆紅動物片，<em>換成你的角色</em></h1>
-    <p class="lead">網路上那種狗狗在田裡種錢的爆紅短片，三步就能換成你自己的角色：拆逐秒動作、給參考圖、收片逐格檢查。下面是我實際做的過程，和一段可以直接貼給 AI 的換角指令。</p>
+    <p class="lead">網路上那種狗狗在田裡種錢的爆紅短片，三步就能換成你自己的角色：拆逐秒動作、給參考圖、收片逐格檢查。下面是我實際做的過程，一段可以直接貼給 AI 的換角指令，和 Higgsfield 網頁版要按哪裡。</p>
     <p class="by">作者：<b>Bryan</b>｜IG ＠bryanlin_531</p>
   </div></div>
   <div class="wrap">
@@ -100,21 +110,33 @@
         <div>
           <p>嘎兆是我姊目前養的狗，白飯是已經去天上的狗。這支是用 AI「影片轉影片」換出來的：原片提供動作，參考圖提供角色長相，田裡的鈔票也一起換成台幣一千元。</p>
           <table class="kv">
-            <tr><td>工具</td><td>Higgsfield 的 Muse（影片轉影片）</td></tr>
+            <tr><td>工具</td><td>Higgsfield 的 Muse Video 2.0（影片轉影片）</td></tr>
             <tr><td>長度</td><td>10 秒</td></tr>
             <tr><td>參考圖</td><td>4 張：白飯、嘎兆四視圖、嘎兆臉部特寫、台幣一千元正反面</td></tr>
-            <tr><td>生成</td><td>2 次，共 20 點（第 2 次是為了修錯）</td></tr>
+            <tr><td>生成</td><td>2 次，共 20 點（第 2 次是為了修錯；當時有優惠價）</td></tr>
+            <tr><td>怎麼生成</td><td>我是在 Claude 裡送出的（最下面進階課）。用同一個模型、同一個模式，網頁版也能做，主要步驟教網頁版。</td></tr>
           </table>
         </div>
       </div>
     </section>
 
     <section>
+      <h2><span class="n serif">備</span>先準備好這些</h2>
+      <ol class="check">
+        <li><span class="st">1</span><b>原片一支</b>：4 到 30 秒。太短 Muse 不收，太長要先剪。<span class="tip">原片是別人的作品，發布前先確認能不能用，並標明原作者。原片的音樂也一樣，不確定就換成有授權的。</span></li>
+        <li><span class="st">2</span><b>角色參考圖</b>：每個角色四視圖＋臉部特寫。</li>
+        <li><span class="st">3</span><b>要換的東西</b>：每樣一張圖。沒有要換東西就不用。</li>
+        <li><span class="st">4</span><b>兩個帳號</b>：Higgsfield（要有點數），和一個聊天 AI（Claude 或 ChatGPT）幫你寫英文提示詞。</li>
+      </ol>
+    </section>
+
+    <section>
       <h2><span class="n serif">1</span>把原片拆成逐秒動作</h2>
       <p class="sub">AI 會照你寫的時間軸動。寫得越細，越不會亂。</p>
       <ul class="use">
-        <li><b>先看原片幾秒</b>：生成長度一定設成一樣的秒數。沒設的話可能只出 5 秒，點數照扣。</li>
+        <li><b>先看原片幾秒</b>：生成長度一定設成一樣的秒數。沒設的話，網頁預設是 5 秒，點數照扣。</li>
         <li><b>一段一段寫「幾秒到幾秒，誰在做什麼」</b>：我這支 10 秒切成 8 段，例如「7.0～10.0 秒：嘎兆用兩隻後腳直立走向鏡頭」。</li>
+        <li><b>不知道怎麼切</b>：每 0.5 秒暫停看一次，動作有變化的地方就切開。</li>
         <li><b>走路、拿東西、碰到別人的段落寫最細</b>：這幾段最容易出錯。</li>
       </ul>
     </section>
@@ -126,26 +148,36 @@
         <li><b>角色：四視圖＋臉部特寫</b>。只給四視圖，毛色和臉常常會跑掉。</li>
         <li><b>要換的東西也給一張</b>：例如台幣一千元，正反面都要就兩面都放。</li>
         <li><b>原片角色身上的衣服、配件</b>（褲子、髮夾、項鍊），提示詞裡一樣一樣寫「NO」拿掉。</li>
+        <li><b>沒有四視圖</b>：拿幾張清楚的照片，請會畫圖的 AI 照著畫正面、側面、背面、四分之三。畫完先比對毛色和花紋，錯的不要用。</li>
+        <li><b>把圖排好順序</b>：圖 1、圖 2、圖 3……下面填表和上傳都照同一個順序。</li>
       </ul>
     </section>
 
-    <section>
-      <h2><span class="n serif">3</span>收片後逐格檢查</h2>
-      <p class="sub">第一版看起來很順，一格一格看才抓到錯。</p>
-      <img class="shot" src="v1-extra-leg.jpg" alt="第一版逐 0.25 秒：嘎兆前腳踩地，又有一隻掌握噴槍，多一隻腳" loading="lazy">
-      <p class="cap">第一版，每 0.25 秒一格：嘎兆兩隻前腳踩地，又有一隻掌握著噴槍，等於多一隻腳。每 0.5 秒看根本看不出來。</p>
-      <div class="note"><b>怎麼修：</b>把錯的地方寫成一句加進提示詞：「全程用兩隻後腳站著走，總共四條腿，兩隻前掌一起握噴槍」，再生一次。</div>
-      <h3>第二版</h3>
-      <img class="shot" src="v2-four-legs.jpg" alt="第二版逐 0.25 秒：嘎兆直立，四條腿正常" loading="lazy">
-      <p class="cap">第二版第 4～10 秒逐格看 24 格，腿數和站姿都正常。前掌近看還有點像手指，剪片時就避開特寫。</p>
-    </section>
-
     <section class="action">
+      <span class="tag">第 2 步接著做</span>
       <h2 class="serif">指令：貼給 AI，它幫你寫換角提示詞</h2>
-      <div class="steps"><span>1　填六格</span><span>2　貼指令給 AI</span><span>3　拿英文提示詞去生成</span></div>
+      <div class="steps"><span>1　填六格</span><span>2　貼指令給 AI</span><span>3　拿英文提示詞去網頁版生成</span></div>
       <p class="sub">直接在下面填。填的內容只存在你自己的瀏覽器，不會上傳。</p>
+      <details style="margin:0 0 14px"><summary>不知道怎麼填？看我這支的六格</summary><div class="d"><pre>1. 原片幾秒：10 秒
+2. 原片裡有誰：
+左邊黑棕色迷你品，穿綠短褲
+右邊英國鬥牛犬，穿紅花短褲，背黃色噴霧器
+3. 要換成誰：
+左邊換成白飯：白色長毛、小圓臉、黑鼻子、黑眼睛、小型犬（參考圖 1）
+右邊換成嘎兆：淺米色毛、粉紅鼻子、琥珀色眼睛、額頭一條細白線、臉上皺紋多、短耳朵、胸口一大塊白、身體很寬壯（參考圖 2、3）
+4. 角色的大小比例：白飯明顯比嘎兆小
+5. 還要換什麼東西：田裡每一張鈔票都換成台幣一千元（參考圖 4）
+6. 原片的動作：
+0.0～0.5 秒：白飯用後腳站在中間，捧著白碗；嘎兆拿噴槍站在右後方
+0.5～1.5 秒：白飯往右撒一把白粉，粉霧飄過鈔票
+1.5～2.0 秒：白飯往左再撒一把
+2.0～3.5 秒：白飯捧碗看鏡頭；嘎兆開始往後排噴水霧
+3.5～4.5 秒：白飯轉一圈撒粉，身邊一大圈白粉
+4.5～5.5 秒：粉霧散開；嘎兆用兩隻後腳站著往前走，邊走邊噴
+5.5～7.0 秒：白飯再撒一次；噴出的水霧短暫蓋住兩隻狗
+7.0～10.0 秒：嘎兆用兩隻後腳直立走向鏡頭，越來越近，最後看著鏡頭；白飯留在原地，9 秒時再撒一小把</pre></div></details>
       <form class="six" id="six" autocomplete="off">
-        <div class="f"><label for="f_sec"><i>1</i>原片幾秒</label><p class="ex" id="e_sec">生成長度也要設成這個數字。</p><div class="sec"><input id="f_sec" type="text" inputmode="decimal" maxlength="6" aria-describedby="e_sec"><span>秒</span></div></div>
+        <div class="f"><label for="f_sec"><i>1</i>原片幾秒</label><p class="ex" id="e_sec">寫整數，要在 4 到 30 之間。生成長度也要設成這個數字。</p><div class="sec"><input id="f_sec" type="text" inputmode="decimal" maxlength="6" aria-describedby="e_sec"><span>秒</span></div></div>
         <div class="f"><label for="f_who"><i>2</i>原片裡有誰</label><p class="ex" id="e_who">每個角色一行，穿的衣服、配件也寫。例：白狗，頭上有髮夾</p><textarea id="f_who" rows="3" aria-describedby="e_who"></textarea></div>
         <div class="f"><label for="f_to"><i>3</i>要換成誰</label><p class="ex" id="e_to">寫毛色、鼻子、眼睛、花紋、體型，和參考圖第幾張。例：白狗換成白飯：白色長毛、黑鼻子、小型犬（參考圖 1）</p><textarea id="f_to" rows="4" aria-describedby="e_to"></textarea></div>
         <div class="f"><label for="f_size"><i>4</i>角色的大小比例</label><p class="ex" id="e_size">例：A 比 B 高大約 1.5 倍。只有一個角色就寫「只有一個」。</p><textarea id="f_size" rows="1" aria-describedby="e_size"></textarea></div>
@@ -166,7 +198,7 @@
       <pre id="aiPrompt" hidden>我要用「影片轉影片」的 AI 影片工具，把一支動物短片裡的角色換成我的角色。請照下面步驟幫我寫英文提示詞。
 
 1. 先讀我填的六格。有缺的格子，先問我，不要自己補。
-2. 寫一段英文提示詞，照這個順序：
+2. 寫一段英文提示詞，照這個順序，參考圖一律寫 image 1、image 2（號碼照我給的順序）：
    a. 第一句：要換掉誰、留下什麼場景（例：Replace the two dogs and the money, keep the farm scene.）
    b. 每個角色一段：原片的誰 → 換成參考圖第幾張的誰，寫出毛色、鼻子、眼睛、花紋、體型。寫明兩個角色的大小比例。
    c. 寫明原片角色身上的衣服和配件全部拿掉：NO shorts, NO hair clip ……（照我第 2 格列的，一樣一樣寫 NO）。
@@ -188,11 +220,68 @@
     <section>
       <h2><span class="n serif">✓</span>送出前檢查</h2>
       <ol class="check">
-        <li><span class="st">1</span><b>生成長度設成原片秒數了嗎？</b></li>
+        <li><span class="st">1</span><b>生成長度和比例，都和原片一樣嗎？</b></li>
         <li><span class="st">2</span><b>每個角色都有四視圖＋臉部特寫？要換的東西每樣一張圖？</b></li>
         <li><span class="st">3</span><b>提示詞有逐段動作、「總共四條腿」「只能是腳掌」、衣服配件寫 NO？</b></li>
         <li><span class="st">4</span><b>原片有好幾個鏡頭？照鏡頭分段生成，每段至少 4 秒。</b></li>
       </ol>
+    </section>
+
+    <section>
+      <span class="tag">第 2 步最後一段</span>
+      <h2><span class="n serif">生</span>到 Higgsfield 網頁版生成</h2>
+      <p class="sub">建議用電腦操作。圖上的號碼對照右邊的步驟（手機在下面）。</p>
+      <div class="panel">
+        <div><img class="shot" src="hf-panel.jpg" alt="Higgsfield 網頁版的 Muse Video 2.0 編輯影片面板，標出七個要操作的位置" loading="lazy"><p class="cap">2026/12/21 的畫面，中間空白已剪掉。之後改版，位置可能不同。</p></div>
+        <div>
+          <p style="margin:0 0 8px">登入後，點最上面選單的<b>「視頻 Video」</b>，再照號碼做：</p>
+          <ol class="go">
+            <li><b>模型</b>：選 <b>Muse Video 2.0</b>。</li>
+            <li><b>模式</b>：選<b>「編輯視頻 Edit video」</b>。<span class="tip">要按模型下面這一排的，不是最上面那個同名分頁。沒切的話會停在「全能參考」。</span></li>
+            <li><b>放原片</b>：只能放 1 支，至少 4 秒。</li>
+            <li><b>放參考圖</b>：照圖 1、圖 2 的順序放，最多 20 張。</li>
+            <li><b>貼英文提示詞</b>：貼上後，對一次 image 1、image 2 是不是你要的那張。<span class="tip">也可以在框裡打 @，直接指定哪一張圖。</span></li>
+            <li><b>改三個設定</b>：秒數改成原片秒數（預設 5 秒）、比例改成和原片一樣（預設 16:9，直式選 9:16）、批量留 1。</li>
+            <li><b>先看點數再按生成</b>：黃色按鈕上會寫這次扣幾點，按下去就扣。<span class="tip">我查的時候，10 秒原價 27.5 點、優惠價 10 點。優惠會結束，以按鈕上的數字為準。</span></li>
+          </ol>
+        </div>
+      </div>
+      <a class="btn" href="https://higgsfield.ai?fpr=bryan-7672a6">打開 Higgsfield →</a>
+      <h3>沒成功，先看這裡</h3>
+      <table class="kv">
+        <tr><td>影片放不進去</td><td>看長度有沒有在 4 到 30 秒之間。</td></tr>
+        <tr><td>動作和原片不一樣</td><td>看模式是不是「編輯視頻」、秒數有沒有設成原片秒數。</td></tr>
+        <tr><td>兩個角色換反了</td><td>提示詞寫清楚「左邊那隻、右邊那隻」，再對圖片號碼。</td></tr>
+        <tr><td>毛色或臉不像</td><td>補一張臉部特寫，把毛色寫得更細。</td></tr>
+        <tr><td>多一隻腳、像人手</td><td>照第 3 步的方法，補一句再生一次。</td></tr>
+      </table>
+      <details><summary>看我這支的完整英文提示詞（第 2 版，成品用的）</summary><div class="d"><p class="sub" style="margin:0 0 10px">這是照我的原片和角色寫的，拿來參考寫法。直接貼去用，會換成我的狗。</p><pre id="exPrompt">Replace the two dogs and the money, keep the farm scene. LEFT dog (black-and-tan miniature pinscher in green shorts) becomes the small white Maltese from image 1: fluffy pure white long coat, small round face, black button nose, dark eyes, clearly smaller than the right dog. RIGHT dog (English bulldog in red floral shorts) becomes EXACTLY the American Bully in images 2 and 3: light beige-tan lilac-fawn coat (pale, warm, not grey), pink nose, pink skin around the eyes, amber eyes, thin white blaze on the forehead, heavy face wrinkles, short cropped ears, big white chest patch, very broad muscular body. BOTH DOGS WEAR NO CLOTHES: no shorts, no pants, no shirt, bare natural fur. The bully keeps the yellow backpack sprayer and its hose wand. Both dogs have real furry dog paws with toe pads, never human hands or fingers. One head and one mouth each, correct anatomy.
+
+THE MONEY: every banknote planted in the soil, in every row from the foreground to the far background, becomes the Taiwan NT$1000 banknote from image 4: light blue and purple note, large "1000" numerals, the front with the children around a globe, the back with the mountain and the pheasant. No US dollars anywhere. The notes keep the same positions, sizes, angles and gentle bends as in the original, standing upright in the dirt rows.
+
+Follow the original video's timing exactly, real-time speed, 10 seconds:
+0.0-0.5s: The Maltese stands on its hind legs in the middle row holding a white bowl of fertilizer powder. The bully stands far behind on the right with the sprayer.
+0.5-1.5s: The Maltese throws a scoop of white powder in an arc to the right; a white cloud drifts over the notes.
+1.5-2.0s: The Maltese throws another scoop to the left.
+2.0-3.5s: The Maltese holds the bowl and looks at the camera. The bully starts spraying a fine mist over the rows behind.
+3.5-4.5s: The Maltese spins around throwing powder in a full circle; a big white swirl of powder surrounds it.
+4.5-5.5s: The cloud settles. The bully starts walking forward upright on his two hind legs, spraying.
+5.5-7.0s: The Maltese throws once more; a big mist cloud from the sprayer briefly covers both dogs.
+7.0-10.0s: The bully keeps walking UPRIGHT ON HIS TWO HIND LEGS toward the camera on the right, like a person, body vertical, never dropping onto four legs. He has exactly four legs in total: two hind legs walking on the soil, two front legs held up in front of his chest, both front paws holding the sprayer wand. No extra leg, no third front leg. He sprays the notes, getting closer and bigger until he is near the lens, looking straight into the camera, serious face. The Maltese stays in place holding the bowl and throws one last small scoop at 9.0s.
+
+Keep everything else exactly the same: red barn, trees, wooden fence, soil rows, white powder on the soil, mist, camera. No text, no watermark, no captions.</pre><button class="mini" id="exBtn" type="button">📋 複製這段範例</button></div></details>
+    </section>
+
+    <section>
+      <h2><span class="n serif">3</span>收片後逐格檢查</h2>
+      <p class="sub">第一版看起來很順，一格一格看才抓到錯。</p>
+      <img class="shot" src="v1-extra-leg.jpg" alt="第一版逐 0.25 秒：嘎兆前腳踩地，又有一隻掌握噴槍，多一隻腳" loading="lazy">
+      <p class="cap">第一版，每 0.25 秒一格：嘎兆兩隻前腳踩地，又有一隻掌握著噴槍，等於多一隻腳。每 0.5 秒看根本看不出來。</p>
+      <div class="note"><b>怎麼修：</b>把錯的地方寫成一句加進提示詞：「全程用兩隻後腳站著走，總共四條腿，兩隻前掌一起握噴槍」，再生一次。</div>
+      <details><summary>看實際加進去的英文句子</summary><div class="d"><pre>The bully keeps walking UPRIGHT ON HIS TWO HIND LEGS toward the camera, like a person, body vertical, never dropping onto four legs. He has exactly four legs in total: two hind legs walking on the soil, two front legs held up in front of his chest, both front paws holding the sprayer wand. No extra leg, no third front leg.</pre></div></details>
+      <h3>第二版</h3>
+      <img class="shot" src="v2-four-legs.jpg" alt="第二版逐 0.25 秒：嘎兆直立，四條腿正常" loading="lazy">
+      <p class="cap">第二版第 4～10 秒逐格看 24 格，腿數和站姿都正常。前掌近看還有點像手指，剪片時就避開特寫。</p>
     </section>
 
     <section>
@@ -206,9 +295,33 @@
       </ol>
     </section>
 
+    <section id="advanced">
+      <span class="tag">進階課</span>
+      <h2 class="serif">不開網頁，直接在 Claude 裡生成</h2>
+      <p class="sub">我這支就是這樣做的。先把 Higgsfield 接進 Claude，之後寫提示詞、送出、修錯都在同一個對話裡。</p>
+      <h3>先接一次，之後不用再接</h3>
+      <ol class="go">
+        <li>打開 Claude 的<b>「連接器 Connectors」</b>設定頁。</li>
+        <li>按<b>新增自訂連接器</b>，名稱填 <code>Higgsfield</code>，網址填 <code>https://mcp.higgsfield.ai/mcp</code></li>
+        <li>按<b>新增 → 連接</b>，用你的 Higgsfield 帳號登入。</li>
+      </ol>
+      <p style="margin:10px 0 0"><a class="mini" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">打開 Claude 連接器設定</a></p>
+      <h3>每次換角這樣做</h3>
+      <ol class="go">
+        <li>上面的六格先填好。</li>
+        <li>按下面的按鈕，複製進階版指令，貼到 Claude。六格會一起帶過去。</li>
+        <li>附上原片和參考圖。<span class="tip">Claude 收不了影片時，請它打開 Higgsfield 的上傳視窗，再把檔案放進去。</span></li>
+        <li>它會先給你看提示詞、設定和點數。<b>你同意了才生成。</b></li>
+        <li>收片後逐格看，把「第幾秒、哪裡錯」告訴它，它改完提示詞再問你要不要重生。</li>
+      </ol>
+      <div class="acts" style="margin-top:14px"><button class="copy" id="advBtn" type="button">📋 複製進階版指令</button><button class="mini" id="advSee" type="button" aria-expanded="false" aria-controls="advPre">看完整內容</button></div>
+      <pre id="advPre" hidden style="margin-top:14px;user-select:text;-webkit-user-select:text"></pre>
+      <div class="note"><b>和網頁版差在哪：</b>省掉搬提示詞和重新設定的時間。但網站上的免費生成和無限方案，在 Claude 裡不能用，每次都會扣點。</div>
+    </section>
+
     <section class="cta">
       <h2 class="serif">我用的工具：Higgsfield</h2>
-      <p class="sub">這支用的是 Higgsfield 裡的 Muse，影片轉影片。</p>
+      <p class="sub">這支用的是 Higgsfield 裡的 Muse Video 2.0，影片轉影片。</p>
       <a class="btn" href="https://higgsfield.ai?fpr=bryan-7672a6">打開 Higgsfield →</a>
     </section>
 
@@ -216,21 +329,23 @@
   </div>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)},pre=$('aiPrompt'),btn=$('copyBtn'),see=$('seeBtn'),left=$('left'),label=btn.textContent,KEY='swap-six';
+  var $=function(i){return document.getElementById(i)},apre=$('advPre'),pre=$('aiPrompt'),btn=$('copyBtn'),see=$('seeBtn'),left=$('left'),KEY='swap-six';
   var base=pre.textContent.split('我的資料：')[0];
   var F=[['sec','原片幾秒'],['who','原片裡有誰'],['to','要換成誰'],['size','角色的大小比例'],['thing','還要換什麼東西'],['act','原片的動作']];
   function val(k){return $('f_'+k).value.trim()}
-  function build(){
+  var ADV='\n5. 你已經接上 Higgsfield。提示詞寫好後，照下面做，不要跳步：\n   a. 確認拿到原片和每一張參考圖。拿不到檔案，就打開 Higgsfield 的上傳視窗讓我放。\n   b. 用 Muse Video 2.0 的 video_edit 模式（編輯影片）。原片當參考影片，參考圖照順序放，長度設成原片秒數，比例和原片一樣，一次只生成 1 支。\n   c. 送出前，先給我看完整提示詞、設定、這次要扣幾點。我說可以才生成。\n   d. 生成完把影片給我，列出我要逐格檢查的秒數。\n   e. 我回報錯誤後，只改提示詞裡相關的句子，給我看改了什麼、要扣幾點，我同意才重生。不要自己重生。\n\n';
+  function build(adv){
     var sec=val('sec').replace(/\s*秒$/,''),t=sec?base.replace('＿＿ seconds',function(){return sec+' seconds'}):base;
+    if(adv)t=t.replace(/\s+$/,'')+ADV;
     return t+'我的資料：\n'+F.map(function(f,i){
       var v=f[0]==='sec'?(sec&&sec+' 秒'):val(f[0]);
       return (i+1)+'. '+f[1]+'：'+(v?(v.indexOf('\n')>-1?'\n'+v:v):'（還沒填，請先問我）');
-    }).join('\n')+'\n\n參考圖我會一起附上。';
+    }).join('\n')+(adv?'\n\n原片和參考圖我會一起附上。':'\n\n參考圖我會一起附上。');
   }
   function show(){
     var n=F.filter(function(f){return !val(f[0])}).length;
     left.textContent=n===0?'六格都填好了，可以複製。':n===6?'六格都還沒填。也可以先複製，AI 會一格一格問你。':'還有 '+n+' 格沒填。也可以先複製，沒填的 AI 會問你。';
-    pre.textContent=build();
+    pre.textContent=build();apre.textContent=build(true);
   }
   function save(){try{var o={};F.forEach(function(f){o[f[0]]=$('f_'+f[0]).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
   try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');F.forEach(function(f){if(typeof o[f[0]]==='string')$('f_'+f[0]).value=o[f[0]]})}catch(e){}
@@ -239,14 +354,22 @@
   function open(v){pre.hidden=!v;see.textContent=v?'收起完整內容':'看完整內容';see.setAttribute('aria-expanded',v)}
   see.addEventListener('click',function(){open(pre.hidden)});
   $('clrBtn').addEventListener('click',function(){if(!confirm('要清空六格嗎？'))return;F.forEach(function(f){$('f_'+f[0]).value=''});save();show()});
-  function say(t){btn.textContent=t;setTimeout(function(){btn.textContent=label},2500)}
-  function ok(){say('✓ 已複製，去貼給 AI')}
-  function old(t){
-    var a=document.createElement('textarea'),r=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
-    document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{r=document.execCommand('copy')}catch(e){}a.remove();
-    if(r)ok();else{open(true);say('請長按下面文字複製')}
+  function wire(b,get,done,reveal){
+    var label=b.textContent,tm;
+    function say(t){b.textContent=t;clearTimeout(tm);tm=setTimeout(function(){b.textContent=label},2500)}
+    function ok(){say(done)}
+    function old(t){
+      var a=document.createElement('textarea'),r=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
+      document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{r=document.execCommand('copy')}catch(e){}a.remove();
+      if(r)ok();else{reveal();say('請長按文字複製')}
+    }
+    b.addEventListener('click',function(){var t=get();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){old(t)});else old(t)});
   }
-  btn.addEventListener('click',function(){var t=build();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){old(t)});else old(t)});
+  function openAdv(v){apre.hidden=!v;$('advSee').textContent=v?'收起完整內容':'看完整內容';$('advSee').setAttribute('aria-expanded',v)}
+  $('advSee').addEventListener('click',function(){openAdv(apre.hidden)});
+  wire(btn,function(){return build()},'✓ 已複製，去貼給 AI',function(){open(true)});
+  wire($('advBtn'),function(){return build(true)},'✓ 已複製，去貼到 Claude',function(){openAdv(true)});
+  wire($('exBtn'),function(){return $('exPrompt').textContent},'✓ 已複製',function(){});
   show();
 })();
 </script>
