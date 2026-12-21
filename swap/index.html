@@ -70,6 +70,18 @@
   footer{text-align:center;color:var(--sub);font-size:14px;margin:30px 0;padding-bottom:56px}
   footer a{color:var(--gold-deep);font-weight:700;text-decoration:none}
   table.cmp{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:15.5px}table.cmp th,table.cmp td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}table.cmp th{font-size:14px;color:var(--sub)}table.cmp td.y{color:var(--grn);font-weight:900}table.cmp td.n{color:var(--red);font-weight:900}
+  .six{margin:0 0 18px}
+  .six .f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+  .six label{display:block;font-weight:900;font-size:17px}
+  .six label i{font-style:normal;color:var(--gold);font-family:"Noto Serif TC",serif;margin-right:8px}
+  .six .ex{color:var(--sub);font-size:14.5px;line-height:1.6;margin:2px 0 8px}
+  .six input,.six textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+  .six textarea{resize:vertical;display:block}
+  .six input:focus,.six textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .six .sec{display:flex;align-items:center;gap:10px}.six .sec input{width:110px}
+  .left{font-size:15px;color:var(--sub);margin:0 0 12px}
+  .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.acts .mini{margin-top:0}
+  #aiPrompt{margin-top:14px;user-select:text;-webkit-user-select:text}
   .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:640px){.three{grid-template-columns:1fr 1fr}}
 </style>
 </style>
@@ -131,12 +143,26 @@
     <section class="action">
       <h2 class="serif">指令：貼給 AI，它幫你寫換角提示詞</h2>
       <div class="steps"><span>1　填六格</span><span>2　貼指令給 AI</span><span>3　拿英文提示詞去生成</span></div>
+      <p class="sub">直接在下面填。填的內容只存在你自己的瀏覽器，不會上傳。</p>
+      <form class="six" id="six" autocomplete="off">
+        <div class="f"><label for="f_sec"><i>1</i>原片幾秒</label><p class="ex" id="e_sec">生成長度也要設成這個數字。</p><div class="sec"><input id="f_sec" type="text" inputmode="decimal" maxlength="6" aria-describedby="e_sec"><span>秒</span></div></div>
+        <div class="f"><label for="f_who"><i>2</i>原片裡有誰</label><p class="ex" id="e_who">每個角色一行，穿的衣服、配件也寫。例：白狗，頭上有髮夾</p><textarea id="f_who" rows="3" aria-describedby="e_who"></textarea></div>
+        <div class="f"><label for="f_to"><i>3</i>要換成誰</label><p class="ex" id="e_to">寫毛色、鼻子、眼睛、花紋、體型，和參考圖第幾張。例：白狗換成白飯：白色長毛、黑鼻子、小型犬（參考圖 1）</p><textarea id="f_to" rows="4" aria-describedby="e_to"></textarea></div>
+        <div class="f"><label for="f_size"><i>4</i>角色的大小比例</label><p class="ex" id="e_size">例：A 比 B 高大約 1.5 倍。只有一個角色就寫「只有一個」。</p><textarea id="f_size" rows="1" aria-describedby="e_size"></textarea></div>
+        <div class="f"><label for="f_thing"><i>5</i>還要換什麼東西</label><p class="ex" id="e_thing">例：鈔票換成台幣一千元（參考圖 4）。沒有就寫「沒有」。</p><textarea id="f_thing" rows="2" aria-describedby="e_thing"></textarea></div>
+        <div class="f"><label for="f_act"><i>6</i>原片的動作</label><p class="ex" id="e_act">一行一段，寫「幾秒到幾秒，誰在做什麼」。例：7.0～10.0 秒：嘎兆用兩隻後腳直立走向鏡頭</p><textarea id="f_act" rows="7" aria-describedby="e_act"></textarea></div>
+      </form>
       <ul class="use">
-        <li><b>先填六格</b>：原片幾秒、原片裡有誰（連衣服配件）、要換成誰（長相＋參考圖）、兩個角色的大小比例、還要換什麼東西、原片一段一段的動作。</li>
-        <li>把下面這段貼給 Claude 或 ChatGPT，附上六格和參考圖。它會寫出英文提示詞，再列出你收片後要逐格看的秒數。</li>
+        <li>按「複製」，你填的六格會自動接在指令後面。貼給 Claude 或 ChatGPT，再附上參考圖。</li>
+        <li>它會寫出英文提示詞，再列出你收片後要逐格看的秒數。</li>
         <li>它沒看過你的原片，只會照你寫的寫；你沒寫到的動作，它會標「待確認」。</li>
       </ul>
-      <button class="copy" id="copyBtn" type="button">📋 複製換角指令</button>
+      <p class="left" id="left" aria-live="polite"></p>
+      <div class="acts">
+        <button class="copy" id="copyBtn" type="button">📋 複製換角指令</button>
+        <button class="mini" id="seeBtn" type="button" aria-expanded="false" aria-controls="aiPrompt">看完整內容</button>
+        <button class="mini" id="clrBtn" type="button">清空六格</button>
+      </div>
       <pre id="aiPrompt" hidden>我要用「影片轉影片」的 AI 影片工具，把一支動物短片裡的角色換成我的角色。請照下面步驟幫我寫英文提示詞。
 
 1. 先讀我填的六格。有缺的格子，先問我，不要自己補。
@@ -155,8 +181,8 @@
 4. 你沒看過原片，只能照我寫的內容寫；我沒寫到的動作，標「待確認」，不要猜。
 
 我的資料：
-（把六格填好貼在這裡，再附上參考圖）</pre>
-      <p class="sub" style="margin:14px 0 0">含六格填空和兩份檢查清單的完整版：<a class="dl" href="換角提示詞模板.md" download>⬇ 下載模板（.md）</a></p>
+（六格填在上面，複製時會自動帶進來）</pre>
+      <p class="sub" style="margin:14px 0 0">想存起來慢慢填，這份含六格和兩份檢查清單：<a class="dl" href="換角提示詞模板.md" download>⬇ 下載模板（.md）</a></p>
     </section>
 
     <section>
@@ -189,7 +215,40 @@
     <footer>覺得有用就追蹤 <a href="https://www.instagram.com/bryanlin_531/">＠bryanlin_531</a><br>Bryan 的 AI 工作流</footer>
   </div>
 <script>
-  (function(){var b=document.getElementById('copyBtn'),src=document.getElementById('aiPrompt');var label=b.textContent;b.addEventListener('click',function(){var t=src.textContent;function d(){b.textContent='✓ 已複製，去貼給 AI';setTimeout(function(){b.textContent=label;},2500);}function f(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d).catch(f);}else{f();}});})();
+(function(){
+  var $=function(i){return document.getElementById(i)},pre=$('aiPrompt'),btn=$('copyBtn'),see=$('seeBtn'),left=$('left'),label=btn.textContent,KEY='swap-six';
+  var base=pre.textContent.split('我的資料：')[0];
+  var F=[['sec','原片幾秒'],['who','原片裡有誰'],['to','要換成誰'],['size','角色的大小比例'],['thing','還要換什麼東西'],['act','原片的動作']];
+  function val(k){return $('f_'+k).value.trim()}
+  function build(){
+    var sec=val('sec').replace(/\s*秒$/,''),t=sec?base.replace('＿＿ seconds',function(){return sec+' seconds'}):base;
+    return t+'我的資料：\n'+F.map(function(f,i){
+      var v=f[0]==='sec'?(sec&&sec+' 秒'):val(f[0]);
+      return (i+1)+'. '+f[1]+'：'+(v?(v.indexOf('\n')>-1?'\n'+v:v):'（還沒填，請先問我）');
+    }).join('\n')+'\n\n參考圖我會一起附上。';
+  }
+  function show(){
+    var n=F.filter(function(f){return !val(f[0])}).length;
+    left.textContent=n===0?'六格都填好了，可以複製。':n===6?'六格都還沒填。也可以先複製，AI 會一格一格問你。':'還有 '+n+' 格沒填。也可以先複製，沒填的 AI 會問你。';
+    pre.textContent=build();
+  }
+  function save(){try{var o={};F.forEach(function(f){o[f[0]]=$('f_'+f[0]).value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');F.forEach(function(f){if(typeof o[f[0]]==='string')$('f_'+f[0]).value=o[f[0]]})}catch(e){}
+  $('six').addEventListener('input',function(){save();show()});
+  $('six').addEventListener('submit',function(e){e.preventDefault()});
+  function open(v){pre.hidden=!v;see.textContent=v?'收起完整內容':'看完整內容';see.setAttribute('aria-expanded',v)}
+  see.addEventListener('click',function(){open(pre.hidden)});
+  $('clrBtn').addEventListener('click',function(){if(!confirm('要清空六格嗎？'))return;F.forEach(function(f){$('f_'+f[0]).value=''});save();show()});
+  function say(t){btn.textContent=t;setTimeout(function(){btn.textContent=label},2500)}
+  function ok(){say('✓ 已複製，去貼給 AI')}
+  function old(t){
+    var a=document.createElement('textarea'),r=false;a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{r=document.execCommand('copy')}catch(e){}a.remove();
+    if(r)ok();else{open(true);say('請長按下面文字複製')}
+  }
+  btn.addEventListener('click',function(){var t=build();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){old(t)});else old(t)});
+  show();
+})();
 </script>
 </body>
 </html>
